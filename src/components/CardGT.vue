@@ -1,11 +1,10 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { dataGuruTugas } from '../stores/data'
-import QrcodeVue from 'qrcode.vue'
 // import { ref } from 'vue'
 
 // Variabel reaktif untuk menyimpan URL gambar (sesuaikan jika sudah ada sebelumnya)
-const img = ref('')
+// const img = ref('')
 const fileInput = ref(null)
 
 // 1. Memicu klik pada input file tersembunyi saat lingkaran foto diklik

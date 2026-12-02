@@ -1,9 +1,24 @@
 <script setup>
-import { useLaporanStore } from '../stores/data'
+import { useLaporanStore, useRekapLaporan } from '../stores/data'
 import { useRouter } from 'vue-router'
+import { onMounted } from 'vue'
+// import Laporan from '../model/Laporan'
+
+// const laporan = ref([])
 
 const store = useLaporanStore()
+const rekapStore = useRekapLaporan()
 const router = useRouter()
+
+// async function fetchData() {
+//   const response = await Laporan.getAll()
+//   laporan.value = response.data.laporan
+//   console.log('Data rekap laporan berhasil diambil:', response)
+// }
+
+onMounted(async () => {
+  await rekapStore.getTotalLaporan()
+})
 </script>
 
 <template>
@@ -31,51 +46,82 @@ const router = useRouter()
               Kembali
             </button>
           </div>
-
-          <!-- Tombol Tambah -->
-          <RouterLink to="/form">
-            <button
-              class="bg-primary hover:bg-[#152a21] text-white text-[clamp(10px,2cqw,12px)] font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition duration-200 cursor-pointer"
-            >
-              <span>+</span> Tambah
-            </button>
-          </RouterLink>
         </div>
 
         <!-- LIST KARTU LAPORAN -->
         <div class="space-y-3 w-full">
           <div
-            v-for="laporan in store.daftarLaporan"
-            :key="laporan.id"
+            v-for="(item, index) in rekapStore.daftarLaporan"
+            :key="index"
             class="flex items-stretch border border-base-content rounded-xl overflow-hidden shadow-sm"
           >
             <!-- Badge Angka Index/ID -->
             <div
-              class="w-[12%] max-w-[56px] min-w-[40px] bg-primary text-white flex items-center justify-center font-bold text-[clamp(14px,3cqw,18px)] flex-shrink-0"
+              :class="
+                item.id == null && item.locked === true
+                  ? 'bg-red-500'
+                  : item.id == null
+                    ? 'bg-yellow-500'
+                    : item.locked === true && item.id !== null
+                      ? 'bg-green-900'
+                      : 'bg-green-600'
+              "
+              class="w-[12%] max-w-[56px] min-w-[40px] text-white flex items-center justify-center font-bold text-[clamp(14px,3cqw,18px)] flex-shrink-0"
             >
-              {{ laporan.id }}
+              {{ item.laporan_ke }}
             </div>
 
             <!-- Isi Konten Laporan -->
             <div class="flex-1 p-3 flex justify-between items-center bg-base-100 min-w-0">
               <div class="truncate pr-4">
                 <h3 class="font-bold text-base-content text-[clamp(12px,2.5cqw,16px)] truncate">
-                  Laporan Bulan: {{ laporan.config_id }}
+                  Laporan Bulan: {{ item.bulan_hijri }}
                 </h3>
                 <p class="text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-0.5 truncate">
-                  {{ laporan.created_at }}
+                  Tanggal Lapor : {{ item.tgl_lapor || 'Belum lapor' }}
                 </p>
               </div>
-
-              <!-- Tombol Detail -->
-              <RouterLink
-                :to="`/laporan/${laporan.id}`"
-                class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
-              >
-                Detail
-              </RouterLink>
+              <div class="flex flex-wrap gap-2 items-end justify-end">
+                <!-- Tombol Edit -->
+                <RouterLink
+                  v-if="item.locked === false && item.id"
+                  :to="`/form/${item.id}`"
+                  class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
+                >
+                  Edit
+                </RouterLink>
+                <!-- Tombol Detail -->
+                <RouterLink
+                  v-if="item.id"
+                  :to="`/laporan/${item.id}`"
+                  class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
+                >
+                  Detail
+                </RouterLink>
+                <!-- Tombol Tambah -->
+                <RouterLink
+                  to="/form"
+                  v-if="item.id === null && item.locked === false"
+                  class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
+                >
+                  Tambah
+                </RouterLink>
+              </div>
             </div>
           </div>
+        </div>
+        <div>
+          <p class="text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-3">
+            Keterangan warna:
+          </p>
+          <ul
+            class="list-disc list-inside text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-1"
+          >
+            <li class="text-green-900">HIJAU TUA : sudah dilaporkan & sudah terkunci</li>
+            <li class="text-green-600">HIJAU MUDA : sudah dilaporkan & belum terkunci</li>
+            <li class="text-yellow-500">KUNING : belum dilaporkan & belum terkunci</li>
+            <li class="text-red-500">MERAH : belum dilaporkan & sudah terkunci</li>
+          </ul>
         </div>
       </div>
     </div>

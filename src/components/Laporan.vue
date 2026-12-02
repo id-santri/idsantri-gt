@@ -32,8 +32,8 @@ const detail = computed(() => {
 // Jika halaman di-refresh langsung di URL detail dan store kosong,
 // pastikan data rekap di-fetch ulang terlebih dahulu
 onMounted(async () => {
-  if (store.daftarLaporan.length === 0 && store.fetchDaftarLaporan) {
-    await store.fetchDaftarLaporan()
+  if ((!store.daftarLaporan || store.daftarLaporan.length === 0) && store.getTotalLaporan) {
+    await store.getTotalLaporan()
   }
 })
 
