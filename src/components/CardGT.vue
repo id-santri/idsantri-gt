@@ -34,7 +34,7 @@ const handleImageUpload = (event) => {
 
 <template>
   <div
-    class="w-full max-h-[200px] bg-gradient-to-br from-green-600 to-green-800 text-white rounded-[25px] shadow-xl p-[5%] flex flex-col justify-between overflow-hidden relative"
+    class="w-full h-[200px] bg-gradient-to-br from-green-600 to-green-800 text-white rounded-[25px] shadow-xl p-[5%] flex flex-col justify-between overflow-hidden relative"
   >
     <!-- Bagian Atas / Header Kartu -->
     <div class="flex justify-between items-start z-1">
@@ -64,50 +64,51 @@ const handleImageUpload = (event) => {
 
       <!-- Detail Teks -->
       <div class="flex-1 min-w-0">
-        <div class="grid grid-cols-[70px_9px_1fr] items-baseline">
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">Id</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">:</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">
+        <div class="grid grid-cols-[75px_9px_1fr] items-baseline">
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">Id</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">:</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">
             {{ idGuru }}
           </p>
         </div>
-        <div class="grid grid-cols-[70px_9px_1fr] items-baseline font-medium tracking-wide">
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">Nama</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">:</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">
+        <div class="grid grid-cols-[75px_9px_1fr] items-baseline font-medium tracking-wide">
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">Nama</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">:</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">
             {{ namaGuru }}
           </p>
         </div>
-        <div class="grid grid-cols-[70px_9px_1fr] items-baseline">
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">Umur</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">:</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">
+        <div class="grid grid-cols-[75px_9px_1fr] items-baseline">
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">Umur</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">:</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">
             {{ umurGuru }}
           </p>
         </div>
+        <div class="grid grid-cols-[75px_9px_1fr] items-baseline">
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">Alamat</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">:</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">
+            {{ alamatGuru }}
+          </p>
+        </div>
 
-        <div class="grid grid-cols-[70px_9px_1fr] items-baseline">
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">Tahun Ajaran</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">:</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">
+        <div class="grid grid-cols-[75px_9px_1fr] items-baseline">
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">Tahun Ajaran</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">:</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">
             {{ tahunAjaranGuru }}
           </p>
         </div>
 
-        <div class="grid grid-cols-[70px_9px_2fr] items-baseline">
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">Tempat Tugas</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">:</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">
+        <div class="grid grid-cols-[75px_9px_2fr] items-baseline">
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">Tempat Tugas</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">:</p>
+          <p class="mt-1 text-[clamp(9px,2.8vw,8px)] font-mono">
             {{ tempatTugasGuru }}
           </p>
         </div>
-        <div class="grid grid-cols-[70px_9px_1fr] items-baseline">
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">Alamat</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">:</p>
-          <p class="mt-1 text-[clamp(10px,2.8vw,8px)] font-mono">
-            {{ alamatGuru }}
-          </p>
-        </div>
+        
       </div>
     </div>
     <!-- 🎨 Dekorasi Motif Lingkaran Latar Belakang -->

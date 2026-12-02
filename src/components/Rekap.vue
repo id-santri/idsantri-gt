@@ -1,7 +1,9 @@
 <script setup>
 import { useLaporanStore } from '../stores/data'
+import { useRouter } from 'vue-router'
 
 const store = useLaporanStore()
+const router = useRouter()
 </script>
 
 <template>
@@ -11,19 +13,32 @@ const store = useLaporanStore()
         class="card p-2.5 min-h-screen pt-10 pb-20 mt-3 mb-6 relative bg-base-100 rounded-3xl w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col items-center sm:items-start gap-6 font-san"
       >
         <!-- HEADER -->
-        <div class="flex justify-between items-center mb-6 w-full ">
-          
+        <h1 class="text-[clamp(16px,4cqw,24px)] font-bold text-base-content">Rekap Laporan</h1>
+        <div class="flex justify-between items-center mb-6 w-full">
           <div class="flex items-baseline">
-            <h1 class="text-[clamp(16px,4cqw,24px)] font-bold text-base-content">Rekap Laporan</h1>
-            <!-- Menampilkan panjang list array dari Store -->
+            <button
+              @click="router.back()"
+              type="button"
+              class="bg-primary hover:bg-[#152a21] text-white text-[clamp(10px,2cqw,12px)] font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition duration-200 cursor-pointer"
+            >
+              <svg xmlns="http://w3.org" viewBox="0 0 20 20" fill="currentColor" class="size-4">
+                <path
+                  fill-rule="evenodd"
+                  d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Kembali
+            </button>
           </div>
 
           <!-- Tombol Tambah -->
-          <RouterLink
-            to="/form"
-            class="bg-primary hover:bg-[#152a21] text-white text-[clamp(10px,2cqw,12px)] font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition duration-200 cursor-pointer"
-          >
-            <span>+</span> Tambah
+          <RouterLink to="/form">
+            <button
+              class="bg-primary hover:bg-[#152a21] text-white text-[clamp(10px,2cqw,12px)] font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition duration-200 cursor-pointer"
+            >
+              <span>+</span> Tambah
+            </button>
           </RouterLink>
         </div>
 
@@ -54,8 +69,8 @@ const store = useLaporanStore()
 
               <!-- Tombol Detail -->
               <RouterLink
-                to="/laporan"
-                class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition duration-200 flex-shrink-0 cursor-pointer"
+                :to="`/laporan/${laporan.id}`"
+                class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
               >
                 Detail
               </RouterLink>
