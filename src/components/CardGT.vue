@@ -2,6 +2,24 @@
 import { ref, computed } from 'vue'
 import { dataGuruTugas } from '../stores/data'
 import QrcodeVue from 'qrcode.vue'
+// import { ref } from 'vue'
+
+// Variabel reaktif untuk menyimpan URL gambar (sesuaikan jika sudah ada sebelumnya)
+const img = ref('')
+const fileInput = ref(null)
+
+// 1. Memicu klik pada input file tersembunyi saat lingkaran foto diklik
+const pilihFoto = () => {
+  fileInput.value.click()
+}
+
+// Mengirim file ke action Pinia
+const ubahFoto = (event) => {
+  const file = event.target.files[0]
+  if (file) {
+    data.updateFoto(file)
+  }
+}
 
 const data = dataGuruTugas()
 const idGuru = ref(data.detailData.id || '')
@@ -10,7 +28,7 @@ const umurGuru = ref(data.detailData.umur || '')
 const tahunAjaranGuru = ref(data.detailData.th_ajaran_h || '')
 const tempatTugasGuru = ref(data.detailData.pjgt_nama_lembaga || '')
 const alamatGuru = ref(data.detailData.alamat_pendek || '')
-const img = ref(data.detailData.image_url || '')
+// const img = ref(data.detailData.image_url || '')
 const qrSize = ref(200)
 
 // Menggunakan optional chaining yang aman untuk mengambil ID guru
@@ -52,14 +70,19 @@ const handleImageUpload = (event) => {
     <div class="flex items-center gap-[2%] my-auto z-1">
       <!-- Wadah Foto Profil -->
       <div
-        class="w-[22%] aspect-square bg-gray-700 rounded-full border-2 border-white overflow-hidden flex-shrink-0 flex items-center justify-center relative"
+        @click="pilihFoto"
+        title="Klik untuk ganti foto"
+        class="w-[22%] aspect-square bg-gray-700 rounded-full border-2 border-white overflow-hidden flex-shrink-0 cursor-pointer flex items-center justify-center relative"
       >
         <!-- Binding source gambar ke variable reactive avatarUrl -->
         <img
-          :src="img ? img : '/src/assets/default.png'"
+          :src="data.detailData?.image_url ? data.detailData.image_url : '/src/assets/default.png'"
           alt="Foto Profil"
           class="w-full h-full object-cover"
         />
+
+        <!-- Input file tersembunyi -->
+        <input ref="fileInput" type="file" accept="image/*" class="hidden" @change="ubahFoto" />
       </div>
 
       <!-- Detail Teks -->
@@ -108,7 +131,6 @@ const handleImageUpload = (event) => {
             {{ tempatTugasGuru }}
           </p>
         </div>
-        
       </div>
     </div>
     <!-- 🎨 Dekorasi Motif Lingkaran Latar Belakang -->

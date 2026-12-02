@@ -51,90 +51,58 @@ const tahunAjaran = ref('1448-1449 H')
               class="flex-1 w-full space-y-3 text-base-content text-sm sm:text-base justify-center items-center"
             >
               <!-- Detail Teks -->
-              <div v-for="guru in data.detailData" :key="guru.id" class="flex-1 min-w-0">
+              <div class="flex-1 min-w-0">
                 <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
                   <p class="text-[14px] opacity-60 mt-1 font-mono">Id</p>
                   <p class="text-[14px] opacity-60 mt-1 font-mono">:</p>
-                  <p class="text-[14px] opacity-60 mt-1 font-mono">{{ guru.id }}</p>
+                  <!-- <p class="text-[14px] opacity-60 mt-1 font-mono">{{ guru.id }}</p> -->
                 </div>
                 <div
                   class="grid grid-cols-[80px_12px_1fr] items-baseline font-medium tracking-wide"
                 >
                   <p class="text-[14px] opacity-60 mt-1 font-mono">Nama</p>
                   <p class="text-[14px] opacity-60 mt-1 font-mono">:</p>
-                  <h3 class="text-[14px] font-bold opacity-100 truncate leading-tight font-mono">
+                  <!-- <h3 class="text-[14px] font-bold opacity-100 truncate leading-tight font-mono">
                     {{ guru.nama }}
-                  </h3>
+                  </h3> -->
                 </div>
                 <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    Umur
-                  </p>
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    :
-                  </p>
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
+                  <p class="text-[14px] mt-1 opacity-75 font-mono">Umur</p>
+                  <p class="mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono">:</p>
+                  <!-- <p
+                    class="mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
                   >
                     {{ guru.umur }}
-                  </p>
+                  </p> -->
                 </div>
 
                 <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    Tahun Ajaran
-                  </p>
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    :
-                  </p>
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
+                  <p class="mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono">Tahun Ajaran</p>
+                  <p class="mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono">:</p>
+                  <!-- <p
+                    class="opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] font-mono"
                   >
                     {{ guru.tahunAjaran }}
-                  </p>
+                  </p> -->
                 </div>
 
                 <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    Tempat Tugas
-                  </p>
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    :
-                  </p>
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    {{ guru.tempatTugas }}
-                  </p>
+                  <p class="opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] font-mono">Tempat Tugas</p>
+                  <p class="opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] font-mono">:</p>
+                  <!-- <p
+                        class="opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] font-mono"
+                      >
+                        {{ guru.tempatTugas }}
+                      </p> -->
                 </div>
                 <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    Alamat
-                  </p>
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    :
-                  </p>
-                  <p
-                    class="text-[14px] opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
+                  <p class="text-[14px] opacity-60 mt-1 font-mono">Alamat</p>
+                  <p class="text-[14px] opacity-60 mt-1 font-mono">:</p>
+                  <!-- <p
+                    class="text-[14px] opacity-60 mt-1 font-mono"
                   >
                     {{ guru.alamat }}
-                  </p>
+                  </p> -->
                 </div>
               </div>
             </div>

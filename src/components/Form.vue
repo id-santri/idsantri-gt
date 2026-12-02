@@ -5,8 +5,10 @@ import { dataGuruTugas } from '../stores/data'
 import { useLaporanStore } from '@/stores/data'
 import { toast } from 'vue3-toastify'
 import FormTingkatKelas from './FormTingkatKelas.vue'
+import { useRouter } from 'vue-router'
 
 const laporanStore = useLaporanStore()
+const router = useRouter()
 
 // Mengambil bulan terkini secara otomatis dengan format YYYY-MM
 const currentMonth = computed(() => {
@@ -93,9 +95,28 @@ const handleSubmitLaporan = async () => {
 
       <form class="mt-3 space-y-2.5" @submit.prevent="handleSubmitLaporan">
         <div class="card p-2.5 bg-base-200">
-          <h2 class="mt-1 mb-3 text-15px] font-extrabold uppercase tracking-wide text-base-content">
-            Buat Laporan Baru
-          </h2>
+          <!-- Header & Tombol Kembali -->
+          <div class="flex justify-between items-center gap-3 mb-2 w-full">
+            <button
+              @click="router.back()"
+              type="button"
+              class="bg-primary hover:bg-[#152a21] text-white text-[clamp(10px,2cqw,12px)] font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition duration-200 cursor-pointer"
+            >
+              <svg xmlns="http://w3.org" viewBox="0 0 20 20" fill="currentColor" class="size-4">
+                <path
+                  fill-rule="evenodd"
+                  d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Kembali
+            </button>
+            <h2
+              class="mt-1 mb-3 text-15px] font-extrabold uppercase tracking-wide text-base-content"
+            >
+              Buat Laporan Baru
+            </h2>
+          </div>
           <div class="flex items-start justify-between gap-2">
             <div>
               <h2 class="section-title mb-3 text-accent-content">Form Laporan Guru Tugas</h2>
