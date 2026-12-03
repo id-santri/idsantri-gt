@@ -17,8 +17,8 @@ onMounted(() => {
     <div class="flex items-center gap-2">
       <div class="flex items-center gap-2">
         <img
-          src="../assets/logo-pondok.png"
-          class="flex h-8.75 w-8.75 items-center justify-center rounded-[7px] bg-primary-content text-[12px] font-black text-[#1e4032]"
+          src="../assets/logo-c.png"
+          class="flex h-8.75 w-8.75 items-center justify-center rounded-[100%] text-[12px] font-black text-[#1e4032]"
         />
       </div>
 
