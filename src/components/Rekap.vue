@@ -2,19 +2,13 @@
 import { useLaporanStore, useRekapLaporan } from '../stores/data'
 import { useRouter } from 'vue-router'
 import { onMounted } from 'vue'
-// import Laporan from '../model/Laporan'
 
-// const laporan = ref([])
 
 const store = useLaporanStore()
 const rekapStore = useRekapLaporan()
 const router = useRouter()
 
-// async function fetchData() {
-//   const response = await Laporan.getAll()
-//   laporan.value = response.data.laporan
-//   console.log('Data rekap laporan berhasil diambil:', response)
-// }
+
 
 onMounted(async () => {
   await rekapStore.getTotalLaporan()

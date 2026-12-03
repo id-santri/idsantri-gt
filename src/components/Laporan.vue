@@ -2,27 +2,45 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useLaporanStore } from '../stores/data'
+import { useRekapLaporan } from '../stores/data'
 
 const route = useRoute()
 const router = useRouter()
-const store = useLaporanStore()
+const store = useRekapLaporan()
 
-// Ambil parameter ID dari URL (/laporan/:id)
-const laporanId = Number(route.params.id)
+// Ambil data detail dari state detailLaporan di store
+const detail = computed(() => store.detailLaporan)
 
-// Cari data laporan yang sesuai di dalam store
-// const detail = computed(() => {
-//   return store.daftarLaporan.find((item) => item.id === laporanId)
-// })
+// Fungsi untuk memuat detail laporan
+const muatDetail = async () => {
+  if (route.params.id) {
+    // 1. Jika dibuka dari Rekap (/laporan/3), fetch detail berdasarkan ID
+    await store.getDetailLaporan(route.params.id)
+  } else {
+    // 2. Jika dibuka dari Dashboard (/laporan) tanpa ID, cari ID terbaru dulu
+    if (!store.daftarLaporan || store.daftarLaporan.length === 0) {
+      await store.getTotalLaporan()
+    }
+    const validList = store.daftarLaporan.filter((item) => item.id !== null)
+    if (validList.length > 0) {
+      const terbaru = [...validList].sort((a, b) => b.id - a.id)[0]
+      await store.getDetailLaporan(terbaru.id)
+    }
+  }
+}
 
-const detail = computed(() => {
+// Jalankan saat halaman pertama kali dibuka
+onMounted(() => {
+  muatDetail()
+})
+
+const detailRekap = computed(() => {
   const list = store.daftarLaporan
   if (!list || list.length === 0) return null
 
   // 1. Jika dibuka dari halaman Rekap (/laporan/12), cari sesuai ID
   if (route.params.id) {
-    return list.find((item) => item.id === Number(route.params.id))
+    return list.find((item) => Number(item.id) === Number(route.params.id))
   }
 
   // 2. Jika dibuka dari Dashboard (/laporan), ambil laporan dengan ID terbaru (terbesar)
@@ -31,11 +49,11 @@ const detail = computed(() => {
 
 // Jika halaman di-refresh langsung di URL detail dan store kosong,
 // pastikan data rekap di-fetch ulang terlebih dahulu
-onMounted(async () => {
-  if ((!store.daftarLaporan || store.daftarLaporan.length === 0) && store.getTotalLaporan) {
-    await store.getTotalLaporan()
-  }
-})
+// onMounted(async () => {
+//   if ((!store.daftarLaporan || store.daftarLaporan.length === 0) && store.getTotalLaporan) {
+//     await store.getTotalLaporan()
+//   }
+// })
 
 // Helper untuk format rupiah
 const formatRupiah = (angka) => {
@@ -79,7 +97,8 @@ const formatRupiah = (angka) => {
           <div class="bg-base-100 p-4 rounded-xl shadow-sm flex justify-between items-center">
             <div>
               <span class="text-xs text-gray-500">Periode Laporan</span>
-              <h3 class="text-base font-bold text-primary">{{ detail.config_id }}</h3>
+              <h3 class="text-base font-bold text-primary">{{ detailRekap.bulan_hijri }}</h3>
+              <span class="text-xs text-gray-500">Tanggal Laporan</span>
               <p class="text-[11px] text-gray-400 mt-0.5">{{ detail.created_at }}</p>
             </div>
             <div class="text-right">

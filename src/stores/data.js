@@ -6,7 +6,7 @@ import Laporan from '@/model/Laporan.js'
 
 export const useRekapLaporan = defineStore('rekap-laporan', () => {
   const daftarLaporan = ref(JSON.parse(localStorage.getItem('daftarLaporan')) || [])
-
+  const detailLaporan = ref(null)
   const getTotalLaporan = async () => {
     try {
       const response = await Laporan.getAll() // Sesuaikan nama fungsi API profile Anda
@@ -20,12 +20,27 @@ export const useRekapLaporan = defineStore('rekap-laporan', () => {
     }
   }
 
+  // Tambahkan fungsi untuk fetch detail berdasarkan ID
+  const getDetailLaporan = async (id) => {
+    try {
+      detailLaporan.value = null // Reset data lama saat memuat ID baru
+      // Sesuaikan nama method di model/Laporan.js Anda (misal: getById, show, atau find)
+      const response = await Laporan.getById(id)
+
+      // Sesuaikan dengan struktur JSON response detail dari backend Anda
+      detailLaporan.value = response.data?.laporan || response.data
+      console.log('Detail laporan berhasil dimuat:', detailLaporan.value)
+    } catch (error) {
+      console.error('Error fetching detail laporan:', error)
+    }
+  }
+
   // Hitung total panjang array agar bisa dipanggil di Dashboard
   const totalLaporan = computed(() => {
     return daftarLaporan.value.filter((item) => item.id !== null).length
   })
 
-  return { daftarLaporan, totalLaporan, getTotalLaporan }
+  return { daftarLaporan, totalLaporan, getTotalLaporan, getDetailLaporan, detailLaporan }
 })
 
 // // KODE DATA FORM LAMA
@@ -33,6 +48,7 @@ export const useRekapLaporan = defineStore('rekap-laporan', () => {
 export const useLaporanStore = defineStore('laporan', () => {
   // Pastikan Anda sudah mengimpor service API laporan di bagian atas file, misalnya:
   // import Laporan from '@/services/Laporan'
+  const rekapStore = useRekapLaporan()
 
   // Ubah fungsi tambahLaporanBaru agar memanggil API backend untuk menyimpan data laporan baru, lalu memperbarui state Pinia dan localStorage.
   const tambahLaporanBaru = async (payloadLaporan) => {
@@ -41,7 +57,7 @@ export const useLaporanStore = defineStore('laporan', () => {
       const response = await Laporan.create(payloadLaporan)
 
       // 2. Refresh daftar laporan dari server agar formatnya 100% sinkron
-      await getTotalLaporan()
+      await rekapStore.getTotalLaporan()
 
       // 2. Ambil data laporan baru dari response API (sesuaikan struktur JSON backend Anda)
       const laporanTersimpan = response.data?.laporan || response.data || payloadLaporan
