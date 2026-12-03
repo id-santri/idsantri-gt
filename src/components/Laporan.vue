@@ -64,6 +64,16 @@ const formatRupiah = (angka) => {
     minimumFractionDigits: 0,
   }).format(angka)
 }
+
+const formatTanggal = (tanggal) => {
+  if (!tanggal) return '-'
+  const date = new Date(tanggal)
+  return date.toLocaleDateString('id-ID', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  })
+}
 </script>
 
 <template>
@@ -99,7 +109,7 @@ const formatRupiah = (angka) => {
               <span class="text-xs text-gray-500">Periode Laporan</span>
               <h3 class="text-base font-bold text-primary">{{ detailRekap.bulan_hijri }}</h3>
               <span class="text-xs text-gray-500">Tanggal Laporan</span>
-              <p class="text-[11px] text-gray-400 mt-0.5">{{ detail.created_at }}</p>
+              <p class="text-[11px] text-gray-400 mt-0.5">{{ formatTanggal(detail.created_at) }}</p>
             </div>
             <div class="text-right">
               <span class="badge badge-sm" :class="detail.locked ? 'badge-error' : 'badge-success'">

@@ -2,13 +2,11 @@
 import { useLaporanStore, useRekapLaporan } from '../stores/data'
 import { useRouter } from 'vue-router'
 import { onMounted } from 'vue'
-
+import { formatTanggal } from '@/utils/format'
 
 const store = useLaporanStore()
 const rekapStore = useRekapLaporan()
 const router = useRouter()
-
-
 
 onMounted(async () => {
   await rekapStore.getTotalLaporan()
@@ -72,7 +70,7 @@ onMounted(async () => {
                   Laporan Bulan: {{ item.bulan_hijri }}
                 </h3>
                 <p class="text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-0.5 truncate">
-                  Tanggal Lapor : {{ item.tgl_lapor || 'Belum lapor' }}
+                  Tanggal Lapor : {{ formatTanggal(item.tgl_lapor) || 'Belum lapor' }}
                 </p>
               </div>
               <div class="flex flex-wrap gap-2 items-end justify-end">
