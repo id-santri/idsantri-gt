@@ -4,14 +4,12 @@ import { ref, computed } from 'vue'
 import Profile from '@/model/Profile.js'
 import Laporan from '@/model/Laporan.js'
 
-// // KODE DATA FORM LAMA
-
-export const useLaporanStore = defineStore('laporan', () => {
+export const useRekapLaporan = defineStore('rekap-laporan', () => {
   const daftarLaporan = ref(JSON.parse(localStorage.getItem('daftarLaporan')) || [])
-
+  const detailLaporan = ref(null)
   const getTotalLaporan = async () => {
     try {
-      const response = await Profile.get() // Sesuaikan nama fungsi API profile Anda
+      const response = await Laporan.getAll() // Sesuaikan nama fungsi API profile Anda
       const dataApi = response.data?.laporan || [] // Sesuaikan dengan struktur JSON backend Anda
       daftarLaporan.value = dataApi
       // Simpan ke localStorage agar data tidak hilang saat halaman di-refresh (F5)
@@ -22,11 +20,35 @@ export const useLaporanStore = defineStore('laporan', () => {
     }
   }
 
-  // Hitung total panjang array agar bisa dipanggil di Dashboard
-  const totalLaporan = computed(() => daftarLaporan.value.length)
+  // Tambahkan fungsi untuk fetch detail berdasarkan ID
+  const getDetailLaporan = async (id) => {
+    try {
+      detailLaporan.value = null // Reset data lama saat memuat ID baru
+      // Sesuaikan nama method di model/Laporan.js Anda (misal: getById, show, atau find)
+      const response = await Laporan.getById(id)
 
+      // Sesuaikan dengan struktur JSON response detail dari backend Anda
+      detailLaporan.value = response.data?.laporan || response.data
+      console.log('Detail laporan berhasil dimuat:', detailLaporan.value)
+    } catch (error) {
+      console.error('Error fetching detail laporan:', error)
+    }
+  }
+
+  // Hitung total panjang array agar bisa dipanggil di Dashboard
+  const totalLaporan = computed(() => {
+    return daftarLaporan.value.filter((item) => item.id !== null).length
+  })
+
+  return { daftarLaporan, totalLaporan, getTotalLaporan, getDetailLaporan, detailLaporan }
+})
+
+// // KODE DATA FORM LAMA
+
+export const useLaporanStore = defineStore('laporan', () => {
   // Pastikan Anda sudah mengimpor service API laporan di bagian atas file, misalnya:
   // import Laporan from '@/services/Laporan'
+  const rekapStore = useRekapLaporan()
 
   // Ubah fungsi tambahLaporanBaru agar memanggil API backend untuk menyimpan data laporan baru, lalu memperbarui state Pinia dan localStorage.
   const tambahLaporanBaru = async (payloadLaporan) => {
@@ -35,7 +57,7 @@ export const useLaporanStore = defineStore('laporan', () => {
       const response = await Laporan.create(payloadLaporan)
 
       // 2. Refresh daftar laporan dari server agar formatnya 100% sinkron
-      await getTotalLaporan()
+      await rekapStore.getTotalLaporan()
 
       // 2. Ambil data laporan baru dari response API (sesuaikan struktur JSON backend Anda)
       const laporanTersimpan = response.data?.laporan || response.data || payloadLaporan
@@ -53,64 +75,28 @@ export const useLaporanStore = defineStore('laporan', () => {
     }
   }
 
-  return { daftarLaporan, totalLaporan, tambahLaporanBaru, getTotalLaporan }
+  return { tambahLaporanBaru }
 })
 
 // // KODE DATA FORM lama
 
-export const useDataStore = defineStore('data', () => {
-  // Bentuk Object untuk menyimpan data form satuan
-  const formLaporan = ref({
-    bulan: 'September',
-    namaGT: '',
-    namaPJGT: '',
-    namaMadrasah: '',
-    alamat: '',
-    waliKelas: {},
-    guruFun: {},
-    jenisKelaminMurid: 'Laki-laki',
-    jumlahMurid: {
-      kelas1: '1',
-      kelas2: '1',
-      kelas3: '1',
-      kelas4: '1',
-      kelas5: '1',
-      kelas6: '1',
-    },
-    sakit: 'Tidak',
-    pulang: 'Tidak',
-    udzurLain: 'Tidak',
-    mengajarAlQuran: 'Tidak',
-    mengajarKitab: 'Tidak',
-    imamJumat: 'Tidak',
-    imamMaktubah: 'Tidak',
-    hubunganPJGT: 'Baik',
-    hubunganGuruLain: 'Baik',
-    tugasTambahan: '',
-    usulanSaran: '',
-    bisyarohBulanIni: '700',
-    pemberianBisyaroh: 'Tepat waktu',
-  })
-
-  // Bentuk Array untuk menampung riwayat/daftar laporan yang sudah dikirim
-  const listLaporan = ref([])
-
-  function simpanLaporan(dataBaru) {
-    // Masukkan ke array
-    listLaporan.value.push({ ...dataBaru })
-    // Simpan juga ke object utama jika diperlukan
-    formLaporan.value = { ...dataBaru }
-  }
-
-  return {
-    formLaporan,
-    listLaporan,
-    simpanLaporan,
-  }
-})
 export const dataGuruTugas = defineStore('guru', () => {
   // 1. Ubah nilai awal menjadi objek kosong atau ambil dari localStorage jika ada (agar aman saat refresh)
   const detailData = ref(JSON.parse(localStorage.getItem('profile')) || {})
+  // Tambahkan fungsi ini di dalam store dataGuruTugas
+  const updateFoto = (file) => {
+    if (!file) return
+
+    const reader = new FileReader()
+    reader.onload = (e) => {
+      // 1. Update properti image_url di dalam detailData
+      detailData.value.image_url = e.target.result
+
+      // 2. Simpan kembali detailData yang sudah diperbarui ke localStorage
+      localStorage.setItem('profile', JSON.stringify(detailData.value))
+    }
+    reader.readAsDataURL(file)
+  }
 
   const bulanHijri = [
     {
@@ -150,7 +136,7 @@ export const dataGuruTugas = defineStore('guru', () => {
     localStorage.setItem('profile', JSON.stringify(dataApi))
   }
 
-  return { detailData, waliKelas, guruFan, bulanHijri, getProfileGuru }
+  return { detailData, waliKelas, guruFan, bulanHijri, getProfileGuru, updateFoto }
 })
 
 export const useThemeStore = defineStore('theme', () => {

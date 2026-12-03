@@ -55,6 +55,13 @@ const router = createRouter({
           name: 'rekap',
           component: Rekap,
         },
+        {
+          // Tambahkan :id agar rute bersifat dinamis
+          // Tanda '?' membuat parameter id bersifat opsional
+          path: '/laporan/:id?',
+          name: 'detail-laporan',
+          component: Laporan,
+        },
       ],
     },
     {

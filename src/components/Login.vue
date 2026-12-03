@@ -7,6 +7,7 @@ import { toast } from 'vue3-toastify'
 import 'vue3-toastify/dist/index.css'
 import { dataGuruTugas } from '@/stores/data' // 1. Import store Anda
 import { useLaporanStore } from '@/stores/data' // 1. Import store Anda
+import config from '@/config'
 
 const guruStore = dataGuruTugas() // 2. Inisialisasi store
 const laporanStore = useLaporanStore() // 2. Inisialisasi store
@@ -142,10 +143,7 @@ const handleLogin = async () => {
       <div
         class="mx-auto flex h-25 w-25 pt-7 items-center justify-center rounded-full bg-brand-darkgreen text-brand-yellow text-3xl font-bold"
       >
-        <img
-          src="../assets/logo-pondok.png"
-          class="flex items-center justify-center rounded-[7px]"
-        />
+        <img src="../assets/logo-s.png" class="flex items-center justify-center rounded-[7px]" />
       </div>
       <h2 class="mt-6 text-2xl font-bold text-accent-content my-2">Aplikasi</h2>
       <p
@@ -154,10 +152,10 @@ const handleLogin = async () => {
         Guru Tugas
       </p>
       <p class="mx-auto max-w-85 text-[16px] leading-[1.22] tracking-[.2px] text-base-content">
-        Pondok Pesantren
+        {{ config.LEMBAGA }}
       </p>
       <p class="mx-auto max-w-85 text-[16px] leading-[1.22] tracking-[.2px] text-base-content">
-        Syachona Moh. Cholil Bangkalan
+        {{ config.NAME_LEMBAGA }} {{ config.LEMBAGA_CITY }}
       </p>
       <!-- <p class="mt-2 text-sm text-gray-500">Silakan masuk ke akun Anda</p> -->
     </div>
