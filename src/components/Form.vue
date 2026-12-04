@@ -5,6 +5,8 @@ import { dataGuruTugas } from '../stores/data'
 import { useLaporanStore } from '@/stores/data'
 import { toast } from 'vue3-toastify'
 import FormTingkatKelas from './FormTingkatKelas.vue'
+import Bisyarah from './Bisyarah.vue'
+import RatingBintang from './RatingBintang.vue'
 import { useRouter } from 'vue-router'
 
 const laporanStore = useLaporanStore()
@@ -31,59 +33,78 @@ console.log(bulanHijri.value)
 console.log(detailData.value)
 
 const laporan = reactive({
-  config_id: bulanHijri.value || '1447-1448-11', // <-- 1. Hapus tanda // (atau isi dinamis dari API config)
-  wali_kelas: [
-    {
-      tingkat: 'Ibtidaiyah',
-      kelas: '6',
-      sex_murid: 'Laki-Laki',
-    },
+  config_id: bulanHijri.value || '1447-1448-11',
+  diniyah_mengajar: [
+    // {
+    //   id: 0, // number|string
+    //   status: 'Guru Fan',
+    //   tingkat: 'Tsanawiyah',
+    //   kelas: '1',
+    //   sex_murid: 'Balighah Campuran ',
+    // },
   ],
-  guru_fan: [
-    {
-      tingkat: 'Idadiyah',
-      kelas: '5',
-      sex_murid: 'Perempuan',
-    },
-  ],
+  diniyah_bisyarah: {
+    nominal: 0,
+    tepat_waktu: true,
+    tgl_terima: '',
+  },
 
+  formal_mengajar: [
+    // {
+    //   id: 0, // number|string
+    //   status: 'Guru Fan',
+    //   tingkat: 'Tsanawiyah',
+    //   kelas: '1',
+    //   sex_murid: 'Balighah Campuran ',
+    // },
+  ],
+  formal_bisyarah: {
+    nominal: 0,
+    tepat_waktu: true,
+    tgl_terima: '',
+  },
+
+  kegiatan_tambahan: {
+    quran: '',
+    kitab: '',
+    imam_maktubah: '',
+    imam_jumat: '',
+  },
+  fasilitas: {
+    mck: 0,
+    makan: 0,
+    kamar: 0,
+  },
+  hubungan: {
+    pjgt: 5, // 1-5 => rating
+    guru: 3, // 1-5 => rating
+    tuan_rumah: 4, // 1-5 => rating
+  },
   absen: {
     sakit: 1,
-    izin: 3,
-  },
-
-  kegiatan: {
-    quran: 'ya',
-    kitab: 'tidak',
-  },
-
-  hubungan: {
-    pjgt: 'baik',
-    guru: 'baik',
-  },
-
-  bisyarah: {
-    nominal: 10000,
-    tepat_waktu: true,
-    tgl_terima: '2026-12-22',
+    pergi_izin: 3,
+    pergi_tidak_izin: 3,
+    pulang_izin: 2,
+    pulang_tidak_izin: 2,
   },
 
   usul_saran: 'Kondisi kegiatan belajar mengajar berjalan kondusif.',
 })
 
 const handleSubmitLaporan = async () => {
-  try {
-    // 2. Hapus .value karena laporan menggunakan reactive(), bukan ref()
-    await laporanStore.tambahLaporanBaru(laporan)
-    console.log('Laporan berhasil dikirim:', laporan)
+  console.log('Data laporan yang akan dikirim:', laporan)
+  // try {
+  //   // 2. Hapus .value karena laporan menggunakan reactive(), bukan ref()
+  //   await laporanStore.tambahLaporanBaru(laporan)
+  //   console.log('Laporan berhasil dikirim:', laporan)
 
-    toast('Laporan berhasil dikirim!', { type: 'success' })
+  //   toast('Laporan berhasil dikirim!', { type: 'success' })
 
-    // 3. Reset form sesuai struktur reactive (jangan pakai laporan.value = ...)
-    laporan.usul_saran = ''
-  } catch (error) {
-    toast(error.message || 'Gagal mengirim laporan.', { type: 'error' })
-  }
+  //   // 3. Reset form sesuai struktur reactive (jangan pakai laporan.value = ...)
+  //   laporan.usul_saran = ''
+  // } catch (error) {
+  //   toast(error.message || 'Gagal mengirim laporan.', { type: 'error' })
+  // }
 }
 </script>
 
@@ -165,145 +186,197 @@ const handleSubmitLaporan = async () => {
 
         <!-- end contoh -->
 
-        <div class="card p-2.5 bg-base-200">
-          <h2 class="section-title text-primary">Menjadi Wali Kelas</h2>
-          <FormTingkatKelas v-model="laporan.wali_kelas" />
-        </div>
-        <div class="card p-2.5 bg-base-200">
-          <h2 class="section-title text-primary">Menjadi Guru Fan</h2>
-          <FormTingkatKelas v-model="laporan.guru_fan" />
+        <!-- BAGIAN 1 & 2: DINIYAH & FORMAL (Berdampingan di layar besar) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- KARTU DINIYAH -->
+          <div class="card p-3.5 bg-base-200 shadow-sm space-y-4">
+            <h2 class="section-title text-primary border-b border-base-300 pb-2">
+              1. Tugas Mengajar & Bisyaroh Diniyah
+            </h2>
+
+            <!-- Komponen Tingkat & Kelas Diniyah -->
+            <div>
+              <p class="field-label font-semibold mb-1.5">Daftar Kelas Mengajar (Diniyah)</p>
+              <FormTingkatKelas jenis="diniyah" v-model="laporan.diniyah_mengajar" />
+            </div>
+
+            <!-- Komponen Bisyaroh Diniyah -->
+            <Bisyarah judul="Bisyaroh Diniyah" v-model="laporan.diniyah_bisyarah" />
+          </div>
+
+          <!-- KARTU FORMAL -->
+          <div class="card p-3.5 bg-base-200 shadow-sm space-y-4">
+            <h2 class="section-title text-primary border-b border-base-300 pb-2">
+              2. Tugas Mengajar & Bisyaroh Formal
+            </h2>
+
+            <!-- Komponen Tingkat & Kelas Formal -->
+            <div>
+              <p class="field-label font-semibold mb-1.5">Daftar Kelas Mengajar (Formal)</p>
+              <FormTingkatKelas jenis="formal" v-model="laporan.formal_mengajar" />
+            </div>
+
+            <!-- Komponen Bisyaroh Formal -->
+            <Bisyarah judul="Bisyaroh Formal" v-model="laporan.formal_bisyarah" />
+          </div>
         </div>
 
-        <!-- 3. Absen (Akses indeks ke-0: laporan.absen[0]) -->
-        <div class="card p-2.5 bg-base-200">
-          <h2 class="section-title text-primary">Absensi</h2>
-          <label
-            ><span class="field-label">Sakit</span
-            ><select
-              v-model.number="laporan.absen.sakit"
-              class="select select-sm field-select bg-base-100 w-15.75"
-            >
-              <option :value="0">Tidak</option>
-              <option :value="1">1 Hari</option>
-              <option :value="2">2 Hari</option>
-              <option :value="3">3 Hari</option>
-            </select></label
-          >
-          <label
-            ><span class="field-label">Izin</span
-            ><select
-              v-model.number="laporan.absen.izin"
-              class="select select-sm field-select bg-base-100 w-15.75"
-            >
-              <option :value="0">Tidak</option>
-              <option :value="1">1 Hari</option>
-              <option :value="2">2 Hari</option>
-              <option :value="3">3 Hari</option>
-            </select></label
-          >
+        <!-- BAGIAN 3 & 4: ABSENSI & KEGIATAN EXTRA (Berdampingan di layar besar) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- KARTU ABSENSI -->
+          <div class="card p-3.5 bg-base-200 shadow-sm space-y-3">
+            <h2 class="section-title text-primary border-b border-base-300 pb-2">
+              3. Absensi / Ketidakhadiran (Hari)
+            </h2>
+
+            <div class="grid grid-cols-2 gap-3">
+              <label class="block">
+                <span class="field-label">Sakit</span>
+                <input
+                  v-model.number="laporan.absen.sakit"
+                  type="number"
+                  min="0"
+                  class="input input-sm field bg-base-100 w-full"
+                />
+              </label>
+
+              <label class="block">
+                <span class="field-label">Pergi Izin</span>
+                <input
+                  v-model.number="laporan.absen.pergi_izin"
+                  type="number"
+                  min="0"
+                  class="input input-sm field bg-base-100 w-full"
+                />
+              </label>
+
+              <label class="block">
+                <span class="field-label">Pergi Tanpa Izin</span>
+                <input
+                  v-model.number="laporan.absen.pergi_tidak_izin"
+                  type="number"
+                  min="0"
+                  class="input input-sm field bg-base-100 w-full"
+                />
+              </label>
+
+              <label class="block">
+                <span class="field-label">Pulang Izin</span>
+                <input
+                  v-model.number="laporan.absen.pulang_izin"
+                  type="number"
+                  min="0"
+                  class="input input-sm field bg-base-100 w-full"
+                />
+              </label>
+
+              <label class="block">
+                <span class="field-label">Pulang Tanpa Izin</span>
+                <input
+                  v-model.number="laporan.absen.pulang_tidak_izin"
+                  type="number"
+                  min="0"
+                  class="input input-sm field bg-base-100 w-full"
+                />
+              </label>
+            </div>
+          </div>
+
+          <!-- BAGIAN FASILITAS -->
+          <div class="card p-3.5 bg-base-200 shadow-sm space-y-3">
+            <h2 class="section-title text-primary border-b border-base-300 pb-2">
+              4. Fasilitas Pondok / Tempat Tugas
+            </h2>
+
+            <div class="space-y-2.5">
+              <RatingBintang label="Fasilitas MCK" v-model="laporan.fasilitas.mck" />
+              <RatingBintang label="Fasilitas Makan" v-model="laporan.fasilitas.makan" />
+              <RatingBintang label="Fasilitas Kamar" v-model="laporan.fasilitas.kamar" />
+            </div>
+          </div>
+
+          <!-- KARTU KEGIATAN TAMBAHAN -->
+          <div class="card p-3.5 bg-base-200 shadow-sm space-y-3">
+            <h2 class="section-title text-primary border-b border-base-300 pb-2">
+              5. Kegiatan Tambahan & Keagamaan
+            </h2>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block">
+                <span class="field-label">Mengajar Al-Qur'an</span>
+                <select
+                  v-model="laporan.kegiatan_tambahan.quran"
+                  class="select select-sm field-select bg-base-100 w-full"
+                >
+                  <option value="" disabled>-- Pilih --</option>
+                  <option value="Aktif">Ya</option>
+                  <option value="Tidak Aktif">Tidak</option>
+                </select>
+              </label>
+
+              <label class="block">
+                <span class="field-label">Mengajar Kitab</span>
+                <select
+                  v-model="laporan.kegiatan_tambahan.kitab"
+                  class="select select-sm field-select bg-base-100 w-full"
+                >
+                  <option value="" disabled>-- Pilih --</option>
+                  <option value="Aktif">Ya</option>
+                  <option value="Tidak Aktif">Tidak</option>
+                </select>
+              </label>
+
+              <label class="block">
+                <span class="field-label">Imam Maktubah</span>
+                <select
+                  v-model="laporan.kegiatan_tambahan.imam_maktubah"
+                  class="select select-sm field-select bg-base-100 w-full"
+                >
+                  <option value="" disabled>-- Pilih --</option>
+                  <option value="Sering">Ya</option>
+                  <option value="Tidak Pernah">Tidak</option>
+                </select>
+              </label>
+
+              <label class="block">
+                <span class="field-label">Imam Jumat</span>
+                <select
+                  v-model="laporan.kegiatan_tambahan.imam_jumat"
+                  class="select select-sm field-select bg-base-100 w-full"
+                >
+                  <option value="" disabled>-- Pilih --</option>
+                  <option value="Sering">Ya</option>
+                  <option value="Tidak Pernah">Tidak</option>
+                </select>
+              </label>
+            </div>
+          </div>
         </div>
 
-        <div class="card p-2.5 bg-base-200">
-          <h2 class="section-title text-primary">Kegiatan</h2>
+        <!-- BAGIAN HUBUNGAN SOSIAL & KETERANGAN -->
+        <div class="card p-3.5 bg-base-200 shadow-sm space-y-3">
+          <h2 class="section-title text-primary border-b border-base-300 pb-2">
+            6. Hubungan Sosial & Keterangan Tambahan
+          </h2>
+
           <div class="space-y-2.5">
-            <label
-              ><span class="field-label my-4">Mengajar Al-Quran</span
-              ><select
-                v-model="laporan.kegiatan.quran"
-                class="select select-sm field-select bg-base-100 w-20"
-              >
-                <option>Ya</option>
-                <option>Tidak</option>
-              </select></label
-            >
-            <label
-              ><span class="field-label my-4">Mengajar Kitab</span
-              ><select
-                v-model="laporan.kegiatan.kitab"
-                class="select select-sm field-select bg-base-100 w-20"
-              >
-                <option>Ya</option>
-                <option>Tidak</option>
-              </select></label
-            >
-          </div>
-        </div>
-        <div class="card p-2.5 bg-base-200">
-          <h2 class="section-title text-primary">Hubungan</h2>
-          <div class="mb-3.25">
-            <span class="field-label">Dengan PJGT</span>
-            <div class="flex gap-0.5 text-[17px] leading-none">
-              <select
-                v-model="laporan.hubungan.pjgt"
-                class="select select-sm field-select bg-base-100 w-20"
-              >
-                <option>Baik</option>
-                <option>Cukup Baik</option>
-                <option>Sangat Baik</option>
-              </select>
-            </div>
-            <span class="field-label">Dengan Guru Lain</span>
-            <div class="flex gap-0.5 text-[17px] leading-none">
-              <select
-                v-model="laporan.hubungan.guru"
-                class="select select-sm field-select bg-base-100 w-20"
-              >
-                <option>Baik</option>
-                <option>Cukup Baik</option>
-                <option>Sangat Baik</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="card p-2.5 bg-base-200">
-          <h2 class="section-title text-primary">Bisyaroh</h2>
-
-          <label class="mb-2.5 block"
-            ><span class="field-label">Nominal</span
-            ><input
-              v-model.number="laporan.bisyarah.nominal"
-              type="text"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              @input="
-                laporan.bisyarah.nominal = Number(
-                  String(laporan.bisyarah.nominal).replace(/\D/g, ''),
-                )
-              "
-              class="field bg-base-100"
-          /></label>
-          <label class="block"
-            ><span class="field-label">Tepat Waktu</span
-            ><select
-              v-model="laporan.bisyarah.tepat_waktu"
-              class="select select-sm field-select bg-base-100 w-20"
-            >
-              <option :value="true">Ya</option>
-              <option :value="false">Tidak</option>
-            </select></label
-          >
-          <label class="block"
-            ><span class="field-label">Tanggal Terima</span
-            ><input
-              v-model="laporan.bisyarah.tgl_terima"
-              type="text"
-              class="select select-sm field-select bg-base-100 w-20"
+            <RatingBintang label="Hubungan dengan PJGT" v-model="laporan.hubungan.pjgt" />
+            <RatingBintang label="Hubungan dengan Sesama Guru" v-model="laporan.hubungan.guru" />
+            <RatingBintang
+              label="Hubungan dengan Tuan Rumah"
+              v-model="laporan.hubungan.tuan_rumah"
             />
-          </label>
-        </div>
-        <div class="card p-2.5 bg-base-200">
-          <div class="mb-3.25">
-            <h2 class="section-title text-primary">Catatan</h2>
-
-            <label class="mb-2.5 block"
-              ><span class="field-label">Usulan dan Saran kepada UGT</span
-              ><textarea
-                v-model="laporan.usul_saran"
-                placeholder="Silakan masukkan usulan dan saran..."
-                class="field resize-y bg-base-100"
-              ></textarea>
-            </label>
           </div>
+
+          <label class="block pt-2">
+            <span class="field-label">Keterangan / Catatan Laporan</span>
+            <textarea
+              v-model="laporan.usul_saran"
+              rows="3"
+              placeholder="Tuliskan catatan atau kendala selama bertugas..."
+              class="textarea textarea-sm field bg-base-100 w-full"
+            ></textarea>
+          </label>
         </div>
         <button
           type="submit"
