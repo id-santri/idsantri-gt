@@ -21,7 +21,7 @@ const nilai = defineModel({
   <div
     class="flex items-center justify-between bg-base-100 px-3 py-2 rounded-lg border border-base-300"
   >
-    <span class="field-label text-sm font-medium">{{ props.label }}</span>
+    <span class="field-label text-xs sm:text-sm font-medium pr-2">{{ props.label }}</span>
 
     <div class="flex items-center gap-1.5 shrink-0">
       <div class="flex items-center">

@@ -132,15 +132,10 @@ const handleSubmitLaporan = async () => {
               </svg>
               Kembali
             </button>
-            <h2
-              class="mt-1 mb-3 text-15px] font-extrabold uppercase tracking-wide text-base-content"
-            >
-              Buat Laporan Baru
-            </h2>
           </div>
           <div class="flex items-start justify-between gap-2">
             <div>
-              <h2 class="section-title mb-3 text-accent-content">Form Laporan Guru Tugas</h2>
+              <h2 class="section-title mb-3 text-base-content">Form Laporan Guru Tugas</h2>
               <p class="max-w-46.25 text-[10px] leading-[1.4] text-base-content">
                 Silakan isi form laporan guru tugas dengan lengkap dan benar.
               </p>
@@ -187,7 +182,7 @@ const handleSubmitLaporan = async () => {
         <!-- end contoh -->
 
         <!-- BAGIAN 1 & 2: DINIYAH & FORMAL (Berdampingan di layar besar) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4">
           <!-- KARTU DINIYAH -->
           <div class="card p-3.5 bg-base-200 shadow-sm space-y-4">
             <h2 class="section-title text-primary border-b border-base-300 pb-2">
@@ -222,7 +217,7 @@ const handleSubmitLaporan = async () => {
         </div>
 
         <!-- BAGIAN 3 & 4: ABSENSI & KEGIATAN EXTRA (Berdampingan di layar besar) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4">
           <!-- KARTU ABSENSI -->
           <div class="card p-3.5 bg-base-200 shadow-sm space-y-3">
             <h2 class="section-title text-primary border-b border-base-300 pb-2">
@@ -298,10 +293,10 @@ const handleSubmitLaporan = async () => {
           <!-- KARTU KEGIATAN TAMBAHAN -->
           <div class="card p-3.5 bg-base-200 shadow-sm space-y-3">
             <h2 class="section-title text-primary border-b border-base-300 pb-2">
-              5. Kegiatan Tambahan & Keagamaan
+              5. Kegiatan Tambahan
             </h2>
 
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-1 gap-2.5">
               <label class="block">
                 <span class="field-label">Mengajar Al-Qur'an</span>
                 <select
@@ -356,7 +351,7 @@ const handleSubmitLaporan = async () => {
         <!-- BAGIAN HUBUNGAN SOSIAL & KETERANGAN -->
         <div class="card p-3.5 bg-base-200 shadow-sm space-y-3">
           <h2 class="section-title text-primary border-b border-base-300 pb-2">
-            6. Hubungan Sosial & Keterangan Tambahan
+            6. Hubungan Sosial & Usulan / Saran
           </h2>
 
           <div class="space-y-2.5">
@@ -369,7 +364,7 @@ const handleSubmitLaporan = async () => {
           </div>
 
           <label class="block pt-2">
-            <span class="field-label">Keterangan / Catatan Laporan</span>
+            <span class="field-label">Catatan Laporan / Usulan kepada UGT</span>
             <textarea
               v-model="laporan.usul_saran"
               rows="3"

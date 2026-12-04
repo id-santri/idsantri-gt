@@ -46,42 +46,6 @@ watch(selectedTingkat, () => {
   selectedKelas.value = ''
 })
 
-// // Data master Tingkat dan kelas (Array of Objects seperti di gambar)
-// const dataTingkat = [
-//   {
-//     Idadiyah: ['1', '2', '3', '4', ' 5', ' 6'],
-//   },
-//   {
-//     Ibtidaiyah: [' 1', ' 2', ' 3', ' 4', ' 5', ' 6'],
-//   },
-//   {
-//     Tsanawiyah: [' 1', ' 2', ' 3'],
-//   },
-//   {
-//     Aliyah: [' 1', ' 2', ' 3'],
-//   },
-// ]
-
-// const daftarPilihan = ref([])
-
-// // 1. Ambil daftar nama Tingkat dari setiap object di dalam array
-// const listNamaTingkat = computed(() => {
-//   return dataTingkat.map((item) => Object.keys(item)[0])
-// })
-
-// // 2. Cari object yang memiliki key sesuai Tingkat yang dipilih, lalu ambil array kelasnya
-// const opsiKelas = computed(() => {
-//   if (!selectedTingkat.value) return []
-
-//   const found = dataTingkat.find((item) => Object.keys(item)[0] === selectedTingkat.value)
-//   return found ? found[selectedTingkat.value] : []
-// })
-
-const handleTingkatChange = () => {
-  selectedKelas.value = ''
-  selectedSexMurid.value = ''
-}
-
 const tambahTingkat = () => {
   if (
     !selectedStatus.value ||
@@ -109,54 +73,15 @@ const tambahTingkat = () => {
 const hapusPilihan = (id) => {
   daftarPilihan.value = daftarPilihan.value.filter((item) => item.id !== id)
 }
-
-// const tambahTingkat = () => {
-//   if (
-//     !selectedStatus.value ||
-//     !selectedTingkat.value ||
-//     !selectedKelas.value ||
-//     !selectedSexMurid.value
-//   )
-//     return
-
-//   const sudahAda = daftarPilihan.value.some(
-//     (item) =>
-//       item.status === selectedStatus.value &&
-//       item.tingkat === selectedTingkat.value &&
-//       item.kelas === selectedKelas.value &&
-//       item.sex_murid === selectedSexMurid.value,
-//   )
-
-//   if (!sudahAda) {
-//     // 2. Push ke daftarPilihan (otomatis memperbarui laporan.wali_kelas / guru_fan)
-//     daftarPilihan.value.push({
-//       id: Date.now(),
-//       status: selectedStatus.value,
-//       tingkat: selectedTingkat.value,
-//       kelas: selectedKelas.value,
-//       sex_murid: selectedSexMurid.value,
-//     })
-//   }
-
-//   selectedStatus.value = ''
-//   selectedTingkat.value = ''
-//   selectedKelas.value = ''
-//   selectedSexMurid.value = ''
-//   console.log('Daftar Pilihan:', daftarPilihan.value) // Debugging: lihat daftar pilihan di console
-// }
-
-// const hapusPilihan = (id) => {
-//   daftarPilihan.value = daftarPilihan.value.filter((item) => item.id !== id)
-// }
 </script>
 
 <template>
   <div class="bg-base-200 rounded-xl max-w-2xl">
     <!-- Container Dropdown Berjejer ke Samping -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="grid grid-cols-2 gap-2.5 mb-3">
       <!-- Dropdown Pilih Status -->
 
-      <div class="grid grid-cols-2 gap-2 mb-3">
+      <div class="form-control w-full">
         <label class="label pt-0">
           <span class="field-label label-text text-base text-base-content">Pilih Status</span>
         </label>
@@ -171,7 +96,7 @@ const hapusPilihan = (id) => {
       </div>
 
       <!-- Dropdown Pilih Tingkat -->
-      <div class="grid grid-cols-2 gap-2 mb-3">
+      <div class="form-control w-full">
         <label class="label pt-0">
           <span class="field-label label-text text-base text-base-content">Pilih Tingkat</span>
         </label>
@@ -184,7 +109,7 @@ const hapusPilihan = (id) => {
       </div>
 
       <!-- Dropdown Pilih Kelas -->
-      <div class="grid grid-cols-2 gap-2 mb-3">
+      <div class="form-control w-full">
         <label class="label pt-0">
           <span class="field-label label-text text-base text-base-content">Pilih Kelas</span>
         </label>
@@ -200,10 +125,10 @@ const hapusPilihan = (id) => {
         </select>
       </div>
       <!-- Dropdown Pilih Sex Murid -->
-      <div class="grid grid-cols-2 gap-2 mb-3">
+      <div class="form-control w-full">
         <label class="label pt-0">
           <span class="field-label label-text text-base text-base-content"
-            >Pilih Jenis Kelamin Murid</span
+            >Jenis Kelamin Murid</span
           >
         </label>
         <select
@@ -211,23 +136,23 @@ const hapusPilihan = (id) => {
           :disabled="!selectedKelas"
           class="select select-bordered field w-full bg-base-100 focus:outline-none"
         >
-          <option value="" disabled selected>-- Pilih Jenis Kelamin --</option>
+          <option value="" disabled selected>-- Jenis Kelamin --</option>
           <option value="Laki-Laki">Laki-Laki</option>
           <option value="Perempuan">Perempuan</option>
           <option value="Campuran">Campuran</option>
         </select>
       </div>
-      <!-- Tombol Header -->
-      <div class="mb-4">
-        <button
-          type="button"
-          @click="tambahTingkat"
-          :disabled="!selectedStatus || !selectedTingkat || !selectedKelas || !selectedSexMurid"
-          class="btn btn-sm field w-full bg-primary hover:bg-[#1a2b22] text-white border-none normal-case font-normal disabled:opacity-50"
-        >
-          Tambah Tingkat Kelas
-        </button>
-      </div>
+    </div>
+    <!-- Tombol Header -->
+    <div class="w-full flex items-center justify-center">
+      <button
+        type="button"
+        @click="tambahTingkat"
+        :disabled="!selectedStatus || !selectedTingkat || !selectedKelas || !selectedSexMurid"
+        class="btn btn-sm field w-full bg-primary hover:bg-[#1a2b22] text-white border-none normal-case font-normal disabled:opacity-50"
+      >
+        Tambah Tingkat Kelas
+      </button>
     </div>
 
     <!-- Hasil Pilihan Tampil di Bawahnya & Bisa Dihapus -->
