@@ -1,16 +1,42 @@
 <script setup>
 // // BARU
-import { ref, reactive, computed } from 'vue'
-import { dataGuruTugas } from '../stores/data'
-import { useLaporanStore } from '@/stores/data'
+import { ref, reactive, computed, onMounted } from 'vue'
+import { useLaporanStore, dataGuruTugas } from '@/stores/data'
 import { toast } from 'vue3-toastify'
 import FormTingkatKelas from './FormTingkatKelas.vue'
 import Bisyarah from './Bisyarah.vue'
 import RatingBintang from './RatingBintang.vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
+// import { useRekapStore } from '@/stores/data'
 
 const laporanStore = useLaporanStore()
 const router = useRouter()
+const route = useRoute()
+// const rekapStore = useRekapStore()
+
+const isEditMode = Boolean(route.params.id)
+
+// 1. Ambil data laporan lama saat halaman dibuka jika ada parameter :id
+onMounted(async () => {
+  const laporanId = route.params.id
+  if (laporanId) {
+    try {
+      // Ambil langsung dari API berdasarkan ID agar selalu akurat
+      const dataLama = await laporanStore.getLaporanById(laporanId)
+      console.log('Data lama dari server:', dataLama)
+
+      // Catatan: Jika halaman di-refresh dan daftarLaporan kosong, panggil fungsi fetch dari API:
+      // const dataLama = await laporanStore.fetchLaporanById(laporanId)
+
+      if (dataLama) {
+        // Salin semua properti data lama ke dalam reactive object 'laporan'
+        Object.assign(laporan, JSON.parse(JSON.stringify(dataLama)))
+      }
+    } catch (error) {
+      toast('Gagal memuat data laporan untuk diedit', { type: 'error' })
+    }
+  }
+})
 
 // Mengambil bulan terkini secara otomatis dengan format YYYY-MM
 const currentMonth = computed(() => {
@@ -91,17 +117,25 @@ const laporan = reactive({
   catatan: 'Kondisi kegiatan belajar mengajar berjalan kondusif.',
 })
 
+// 2. Sesuaikan fungsi handleSubmitLaporan
 const handleSubmitLaporan = async () => {
-  // console.log('Data laporan yang akan dikirim:', laporan)
+  const laporanId = route.params.id
+
   try {
-    // 2. Hapus .value karena laporan menggunakan reactive(), bukan ref()
-    await laporanStore.tambahLaporanBaru(laporan)
-    console.log('Laporan berhasil dikirim:', laporan)
+    if (laporanId) {
+      // MODE EDIT: Panggil fungsi update di store
+      await laporanStore.updateLaporan(laporanId, laporan)
+      toast('Laporan berhasil diperbarui!', { type: 'success' })
+    } else {
+      // MODE TAMBAH BARU: Gunakan fungsi asli Anda
+      await laporanStore.tambahLaporanBaru(laporan)
+      console.log('Laporan berhasil dikirim:', laporan)
+      toast('Laporan berhasil dikirim!', { type: 'success' })
+      laporan.catatan = ''
+    }
 
-    toast('Laporan berhasil dikirim!', { type: 'success' })
-
-    // 3. Reset form sesuai struktur reactive (jangan pakai laporan.value = ...)
-    laporan.catatan = ''
+    // Arahkan kembali ke halaman Rekap setelah berhasil
+    router.push('/rekap') // Sesuaikan dengan path halaman Rekap Anda
   } catch (error) {
     toast(error.message || 'Gagal mengirim laporan.', { type: 'error' })
   }

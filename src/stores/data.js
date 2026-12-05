@@ -49,6 +49,17 @@ export const useLaporanStore = defineStore('laporan', () => {
   // Pastikan Anda sudah mengimpor service API laporan di bagian atas file, misalnya:
   // import Laporan from '@/services/Laporan'
   const rekapStore = useRekapLaporan()
+  // Di dalam useLaporanStore (src/stores/data.js)
+  const getLaporanById = async (id) => {
+    try {
+      // Sesuaikan dengan method get detail di model Laporan Anda (misal: Laporan.getById(id) atau Laporan.show(id))
+      const response = await Laporan.getById(id)
+      return response.data?.laporan || response.data
+    } catch (error) {
+      console.error('Gagal mengambil detail laporan:', error)
+      throw error
+    }
+  }
 
   // 1. Definisikan state daftarLaporan terlebih dahulu
   const daftarLaporan = ref(JSON.parse(localStorage.getItem('daftarLaporan')) || [])
@@ -77,8 +88,31 @@ export const useLaporanStore = defineStore('laporan', () => {
       throw error // Lempar error agar bisa ditangkap oleh toast/alert di halaman form
     }
   }
+  // Tambahkan di bawah fungsi tambahLaporanBaru pada src/stores/data.js
+  const updateLaporan = async (id, payloadLaporan) => {
+    try {
+      // 1. Kirim perubahan ke API backend (sesuaikan method update di model/service Laporan Anda, biasanya .update atau .put)
+      const response = await Laporan.update(id, payloadLaporan)
 
-  return { tambahLaporanBaru, daftarLaporan }
+      // 2. Refresh daftar laporan dari server
+      await rekapStore.getTotalLaporan()
+
+      // 3. Perbarui data di state lokal Pinia & localStorage
+      const index = daftarLaporan.value.findIndex((item) => item.id == id)
+      if (index !== -1) {
+        const dataTerupdate = response.data?.laporan || response.data || payloadLaporan
+        daftarLaporan.value[index] = { ...daftarLaporan.value[index], ...dataTerupdate }
+        localStorage.setItem('daftarLaporan', JSON.stringify(daftarLaporan.value))
+      }
+
+      return response
+    } catch (error) {
+      console.error('Gagal memperbarui laporan ke API:', error)
+      throw error
+    }
+  }
+
+  return { tambahLaporanBaru, daftarLaporan, updateLaporan, getLaporanById }
 })
 
 // // KODE DATA FORM lama
