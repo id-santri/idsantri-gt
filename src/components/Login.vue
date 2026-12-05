@@ -165,7 +165,7 @@ const handleLogin = async () => {
       <form @submit.prevent="handleLogin" class="space-y-5">
         <!-- Input Email -->
         <div v-show="!isEmailSent">
-          <label class="block text-sm font-medium text-brand-darkgreen mb-1.5"
+          <label class="block text-sm font-medium text-center text-brand-darkgreen mb-1.5"
             >Masukkan Alamat Email</label
           >
           <input
@@ -173,13 +173,15 @@ const handleLogin = async () => {
             type="email"
             :required="!isEmailSent"
             placeholder="nama@email.com"
-            class="w-full px-4 py-3 bg-base-100 border border-gray-200 rounded-xl focus:outline-none focus:border-brand-darkgreen focus:ring-2 focus:ring-brand-darkgreen/20 transition text-sm"
+            class="w-full px-4 py-3 bg-base-100 border border-gray-200 rounded-xl focus:outline-none focus:border-brand-darkgreen focus:ring-2 focus:ring-brand-darkgreen/20 transition text-sm text-center"
           />
         </div>
 
         <!-- Input Password -->
         <div v-show="isEmailSent">
-          <label class="block text-sm font-medium text-brand-darkgreen mb-1.5">Kode OTP</label>
+          <label class="block text-sm text-center font-medium text-brand-darkgreen mb-1.5"
+            >Kode OTP</label
+          >
           <input
             v-model="otp_verify"
             type="text"
@@ -188,7 +190,7 @@ const handleLogin = async () => {
             @input="otp_verify = otp_verify.replace(/\D/g, '')"
             :required="isEmailSent"
             placeholder="masukkan kode OTP"
-            class="w-full px-4 py-3 bg-base-100 border border-gray-200 rounded-xl focus:outline-none focus:border-brand-darkgreen focus:ring-2 focus:ring-brand-darkgreen/20 transition text-sm"
+            class="w-full px-4 py-3 bg-base-100 border border-gray-200 rounded-xl focus:outline-none focus:border-brand-darkgreen focus:ring-2 focus:ring-brand-darkgreen/20 transition text-sm text-center"
           />
         </div>
 
