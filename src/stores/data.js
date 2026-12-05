@@ -50,6 +50,9 @@ export const useLaporanStore = defineStore('laporan', () => {
   // import Laporan from '@/services/Laporan'
   const rekapStore = useRekapLaporan()
 
+  // 1. Definisikan state daftarLaporan terlebih dahulu
+  const daftarLaporan = ref(JSON.parse(localStorage.getItem('daftarLaporan')) || [])
+
   // Ubah fungsi tambahLaporanBaru agar memanggil API backend untuk menyimpan data laporan baru, lalu memperbarui state Pinia dan localStorage.
   const tambahLaporanBaru = async (payloadLaporan) => {
     try {
@@ -75,7 +78,7 @@ export const useLaporanStore = defineStore('laporan', () => {
     }
   }
 
-  return { tambahLaporanBaru }
+  return { tambahLaporanBaru, daftarLaporan }
 })
 
 // // KODE DATA FORM lama
@@ -102,6 +105,10 @@ export const dataGuruTugas = defineStore('guru', () => {
     {
       bulan: 'Dzul Qadah',
       no: 11,
+    },
+    {
+      bulan: 'Dzul Hijjah',
+      no: 12,
     },
     {
       bulan: 'Muharram',

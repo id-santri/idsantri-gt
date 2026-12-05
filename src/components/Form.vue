@@ -80,7 +80,7 @@ const laporan = reactive({
     guru: 3, // 1-5 => rating
     tuan_rumah: 4, // 1-5 => rating
   },
-  absen: {
+  absensi: {
     sakit: 1,
     pergi_izin: 3,
     pergi_tidak_izin: 3,
@@ -88,23 +88,23 @@ const laporan = reactive({
     pulang_tidak_izin: 2,
   },
 
-  usul_saran: 'Kondisi kegiatan belajar mengajar berjalan kondusif.',
+  catatan: 'Kondisi kegiatan belajar mengajar berjalan kondusif.',
 })
 
 const handleSubmitLaporan = async () => {
-  console.log('Data laporan yang akan dikirim:', laporan)
-  // try {
-  //   // 2. Hapus .value karena laporan menggunakan reactive(), bukan ref()
-  //   await laporanStore.tambahLaporanBaru(laporan)
-  //   console.log('Laporan berhasil dikirim:', laporan)
+  // console.log('Data laporan yang akan dikirim:', laporan)
+  try {
+    // 2. Hapus .value karena laporan menggunakan reactive(), bukan ref()
+    await laporanStore.tambahLaporanBaru(laporan)
+    console.log('Laporan berhasil dikirim:', laporan)
 
-  //   toast('Laporan berhasil dikirim!', { type: 'success' })
+    toast('Laporan berhasil dikirim!', { type: 'success' })
 
-  //   // 3. Reset form sesuai struktur reactive (jangan pakai laporan.value = ...)
-  //   laporan.usul_saran = ''
-  // } catch (error) {
-  //   toast(error.message || 'Gagal mengirim laporan.', { type: 'error' })
-  // }
+    // 3. Reset form sesuai struktur reactive (jangan pakai laporan.value = ...)
+    laporan.catatan = ''
+  } catch (error) {
+    toast(error.message || 'Gagal mengirim laporan.', { type: 'error' })
+  }
 }
 </script>
 
@@ -228,7 +228,7 @@ const handleSubmitLaporan = async () => {
               <label class="block">
                 <span class="field-label">Sakit</span>
                 <input
-                  v-model.number="laporan.absen.sakit"
+                  v-model.number="laporan.absensi.sakit"
                   type="number"
                   min="0"
                   class="input input-sm field bg-base-100 w-full"
@@ -238,7 +238,7 @@ const handleSubmitLaporan = async () => {
               <label class="block">
                 <span class="field-label">Pergi Izin</span>
                 <input
-                  v-model.number="laporan.absen.pergi_izin"
+                  v-model.number="laporan.absensi.pergi_izin"
                   type="number"
                   min="0"
                   class="input input-sm field bg-base-100 w-full"
@@ -248,7 +248,7 @@ const handleSubmitLaporan = async () => {
               <label class="block">
                 <span class="field-label">Pergi Tanpa Izin</span>
                 <input
-                  v-model.number="laporan.absen.pergi_tidak_izin"
+                  v-model.number="laporan.absensi.pergi_tidak_izin"
                   type="number"
                   min="0"
                   class="input input-sm field bg-base-100 w-full"
@@ -258,7 +258,7 @@ const handleSubmitLaporan = async () => {
               <label class="block">
                 <span class="field-label">Pulang Izin</span>
                 <input
-                  v-model.number="laporan.absen.pulang_izin"
+                  v-model.number="laporan.absensi.pulang_izin"
                   type="number"
                   min="0"
                   class="input input-sm field bg-base-100 w-full"
@@ -268,7 +268,7 @@ const handleSubmitLaporan = async () => {
               <label class="block">
                 <span class="field-label">Pulang Tanpa Izin</span>
                 <input
-                  v-model.number="laporan.absen.pulang_tidak_izin"
+                  v-model.number="laporan.absensi.pulang_tidak_izin"
                   type="number"
                   min="0"
                   class="input input-sm field bg-base-100 w-full"
@@ -351,7 +351,7 @@ const handleSubmitLaporan = async () => {
         <!-- BAGIAN HUBUNGAN SOSIAL & KETERANGAN -->
         <div class="card p-3.5 bg-base-200 shadow-sm space-y-3">
           <h2 class="section-title text-primary border-b border-base-300 pb-2">
-            6. Hubungan Sosial & Usulan / Saran
+            6. Hubungan Sosial & Catatan
           </h2>
 
           <div class="space-y-2.5">
@@ -366,7 +366,7 @@ const handleSubmitLaporan = async () => {
           <label class="block pt-2">
             <span class="field-label">Catatan Laporan / Usulan kepada UGT</span>
             <textarea
-              v-model="laporan.usul_saran"
+              v-model="laporan.catatan"
               rows="3"
               placeholder="Tuliskan catatan atau kendala selama bertugas..."
               class="textarea textarea-sm field bg-base-100 w-full"
