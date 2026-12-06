@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted } from 'vue'
+import Header from '@/components/Header.vue'
 
 import { useLaporanStore, useRekapLaporan } from '../stores/data'
 import CardGT from './CardGT.vue'
@@ -14,6 +15,7 @@ onMounted(async () => {
 </script>
 
 <template>
+  <Header />
   <main class="flex items-center justify-center bg-base-100 text-ugt-ink">
     <section
       class="bg-gradient-to-b from-green-900 to-green-500 relative mx-auto min-h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-x-hidden"
@@ -74,7 +76,7 @@ onMounted(async () => {
 
       <div class="relative z-10 rounded-t-[36px] bg-primary-content px-5 pt-6 pb-22">
         <CardGT />
-        <div class="grid grid-cols-3 gap-2 pt-5">
+        <!-- <div class="grid grid-cols-3 gap-2 pt-5">
           <RouterLink to="/form" class="flex flex-col items-center text-center">
             <span
               class="mb-1.5 h-13 w-13 sm:h-15 sm:w-15 rounded-full bg-primary flex justify-center items-center"
@@ -110,7 +112,7 @@ onMounted(async () => {
               >Surat Tugas</span
             >
           </RouterLink>
-        </div>
+        </div> -->
       </div>
     </section>
   </main>

@@ -4,7 +4,7 @@ import Nav from '@/components/Nav.vue'
 </script>
 
 <template>
-  <Header />
+  
   <RouterView />
   <Nav />
 </template>
