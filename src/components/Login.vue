@@ -14,7 +14,7 @@ const laporanStore = useLaporanStore() // 2. Inisialisasi store
 
 const email = ref('')
 const otp_verify = ref('')
-const rememberMe = ref(false)
+// const rememberMe = ref(false)
 const router = useRouter()
 
 // State penanda status pengiriman email
@@ -227,7 +227,7 @@ const handleLogin = async () => {
         </div>
 
         <!-- Opsi Tambahan -->
-        <div class="flex items-center justify-between text-xs pt-1">
+        <!-- <div class="flex items-center justify-between text-xs pt-1">
           <label class="flex items-center text-brand-darkgreen">
             <input
               v-model="rememberMe"
@@ -237,7 +237,7 @@ const handleLogin = async () => {
             Ingat Saya
           </label>
           <a href="#" class="font-medium text-brand-darkgreen hover:underline">Lupa Sandi?</a>
-        </div>
+        </div> -->
 
         <!-- Tombol Submit -->
         <button
