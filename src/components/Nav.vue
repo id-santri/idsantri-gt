@@ -14,14 +14,14 @@
         <!-- Bagian Tengah (Cekungan Dalam 62px, Lebar Rapat 112px) -->
         <svg
           width="136"
-          height="68"
-          viewBox="0 0 136 68"
+          height="74"
+          viewBox="0 0 136 74"
           fill="none"
           xmlns="http://w3.org"
-          class="shrink-0 text-base-100"
+          class="shrink-0 text-base-100 -mx-[1px] z-10"
         >
           <path
-            d="M0 0C14 0 21 7 24 19C29 41 44 56 68 56C92 56 107 41 112 19C115 7 122 0 136 0V68H0V0Z"
+            d="M0 0C14 0 21 7 24 19C29 41 44 56 68 56C92 56 107 41 112 19C115 7 122 0 136 0V74H0V0Z"
             fill="currentColor"
           />
         </svg>
