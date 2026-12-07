@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DashboardNavigation from './DashboardNavigation.vue'
+import MainNavigation from './MainNavigation.vue'
 </script>
 
 <script setup></script>
@@ -36,7 +36,7 @@ import DashboardNavigation from './DashboardNavigation.vue'
 
       <!-- Isi Menu Navigasi -->
       <nav class="relative z-10 grid grid-cols-3 items-center h-18.5 mt-3.5 px-2">
-        <DashboardNavigation to="/dashboard" icon="fa-solid fa-house" label="Beranda" />
+        <MainNavigation to="/dashboard" icon="fa-solid fa-house" label="Beranda" />
 
         <!-- Tombol 2: Guru Tugas / GT (Jalur '/gt') -->
         <RouterLink to="/gt" class="flex items-center justify-center no-underline -mt-8.5">
@@ -47,7 +47,7 @@ import DashboardNavigation from './DashboardNavigation.vue'
           </div>
         </RouterLink>
 
-        <DashboardNavigation to="/pjgt" icon="fa-solid fa-user-shield" label="PJGT" />
+        <MainNavigation to="/pjgt" icon="fa-solid fa-user-shield" label="PJGT" />
       </nav>
     </div>
   </section>
