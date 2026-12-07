@@ -140,114 +140,195 @@ const handleLogin = async () => {
 </script>
 
 <template>
-  <!-- Tampilan Loading -->
+  <!-- Tampilan loading (Tetap sama) -->
   <loading-card
     v-if="isLoading"
-    :message="isEmailSent ? 'Mengirim Kode OTP...' : 'Memverifikasi OTP...'"
+    :message="!isEmailSent ? 'Mengirim Kode OTP...' : 'Memverifikasi OTP...'"
   />
 
-  <!-- Container Tampilan Mobile (Simulasi Layar HP) -->
+  <!-- Container Utama: Tinggi pas 1 layar (h-dvh) & anti-scroll (overflow-hidden) -->
   <div
-    class="mx-auto my-0 flex min-h-screen max-w-109.5 flex-col justify-between bg-brand-white px-6 py-8 shadow-xl font-sans"
+    class="relative mx-auto my-0 flex h-dvh max-w-109.5 flex-col justify-between overflow-hidden bg-linear-to-b from-green-900 to-green-500 font-sans shadow-xl"
   >
-    <!-- Bagian Atas / Header -->
-    <div class="mt-8 text-center">
+    <!-- 🎨 Dekorasi Motif Lingkaran Latar Belakang -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <!-- Lingkaran Kuning Kiri Atas -->
+
       <div
-        class="mx-auto flex h-25 w-25 pt-7 items-center justify-center rounded-full bg-brand-darkgreen text-brand-yellow text-3xl font-bold"
-      >
-        <img src="../assets/logo-s.png" class="flex items-center justify-center rounded-[7px]" />
-      </div>
-      <h2 class="mt-6 text-2xl font-bold text-accent-content my-2">Aplikasi</h2>
-      <p
-        class="mx-auto max-w-85 text-[20px] font-bold uppercase leading-[1.22] tracking-[.2px] text-primary"
-      >
-        Guru Tugas
-      </p>
-      <p class="mx-auto max-w-85 text-[16px] leading-[1.22] tracking-[.2px] text-base-content">
-        {{ config.LEMBAGA }}
-      </p>
-      <p class="mx-auto max-w-85 text-[16px] leading-[1.22] tracking-[.2px] text-base-content">
-        {{ config.NAME_LEMBAGA }} {{ config.LEMBAGA_CITY }}
-      </p>
-      <!-- <p class="mt-2 text-sm text-gray-500">Silakan masuk ke akun Anda</p> -->
+        class="absolute -top-24 -left-20 h-68 w-68 rounded-full border-26 opacity-50 border-[#c8d831]/85"
+      ></div>
+
+      <!-- Lingkaran Besar Hijau Muda Tengah -->
+      <div
+        class="absolute bottom-90 right-1/2 -translate-x-1/4 h-42 w-42 rounded-full bg-[#389b48]/45"
+      ></div>
+
+      <!-- Lingkaran Kuning Kanan Atas -->
+      <div
+        class="absolute -top-1 -right-24 h-34 w-34 rounded-full border-24 border-[#c8d831]/85"
+      ></div>
+
+      <!-- Lengkungan Hijau Gelap Bawah Kanan -->
+      <div class="absolute top-36 -right-14 h-44 w-44 rounded-full bg-green-950/30"></div>
     </div>
 
-    <!-- Bagian Form Utama -->
-    <div class="mt-8 flex-1">
-      <form @submit.prevent="handleLogin" class="space-y-5">
-        <!-- Input Email -->
+    <!-- Bagian Atas / Header Hijau (Proporsional & Fleksibel) -->
+    <div
+      class="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-4 text-center text-white"
+    >
+      <!-- Logo dalam Glass Badge -->
+      <div
+        class="mb-4 flex h-24 w-24 items-center justify-center rounded-3xl border border-white/25 bg-white/15 p-3 shadow-lg backdrop-blur-md"
+      >
+        <div
+          class="flex h-full w-full items-center justify-center rounded-2xl bg-white p-2.5 shadow-inner"
+        >
+          <img src="../assets/logo-trans.png" alt="Logo" class="h-full w-full object-contain" />
+        </div>
+      </div>
+
+      <!-- Judul Aplikasi -->
+      <h2 class="text-2xl font-semibold tracking-wide text-white">Aplikasi</h2>
+      <p class="mt-0.5 text-xl font-bold uppercase tracking-wider text-[#bef264]">Guru Tugas</p>
+      <p class="mt-1 max-w-xs text-sm text-[17px] leading-snug text-emerald-100/90">
+        {{ config.LEMBAGA }}
+      </p>
+      <p class="max-w-xs text-sm text-[17px] leading-snug text-emerald-100/90">
+        {{ config.NAME_LEMBAGA }} {{ config.LEMBAGA_CITY }}
+      </p>
+      <img
+        src="@/assets/mds.png"
+        alt="Sekolah"
+        class="pointer-events-none absolute right-0 -bottom-3 -z-10 h-44 w-auto object-contain opacity-25 mix-blend-luminosity"
+      />
+    </div>
+
+    <!-- Bagian Bawah: Kartu Form Putih Melengkung (Bottom Sheet) -->
+    <div
+      class="relative z-20 flex flex-col justify-between rounded-t-[32px] bg-primary-content px-7 pt-7 pb-6 shadow-[0_-10px_30px_rgba(0,0,0,0.15)]"
+    >
+      <!-- Form Utama -->
+      <form @submit.prevent="handleLogin" class="space-y-4">
+        <!-- Input Email (Tetap memakai v-show="!isEmailSent") -->
         <div v-show="!isEmailSent">
-          <label class="block text-sm font-medium text-center text-brand-darkgreen mb-1.5"
-            >Masukkan Alamat Email</label
-          >
-          <input
-            v-model="email"
-            type="email"
-            :required="!isEmailSent"
-            placeholder="nama@email.com"
-            class="w-full px-4 py-3 bg-base-100 border border-gray-200 rounded-xl focus:outline-none focus:border-brand-darkgreen focus:ring-2 focus:ring-brand-darkgreen/20 transition text-sm text-center"
-          />
-        </div>
-
-        <!-- Input Password -->
-        <div v-show="isEmailSent">
-          <label class="block text-sm text-center font-medium text-brand-darkgreen mb-1.5"
-            >Kode OTP</label
-          >
-          <input
-            v-model="otp_verify"
-            type="text"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            @input="otp_verify = otp_verify.replace(/\D/g, '')"
-            :required="isEmailSent"
-            placeholder="masukkan kode OTP"
-            class="w-full px-4 py-3 bg-base-100 border border-gray-200 rounded-xl focus:outline-none focus:border-brand-darkgreen focus:ring-2 focus:ring-brand-darkgreen/20 transition text-sm text-center"
-          />
-        </div>
-
-        <!-- Opsi Tambahan -->
-        <!-- <div class="flex items-center justify-between text-xs pt-1">
-          <label class="flex items-center text-brand-darkgreen">
-            <input
-              v-model="rememberMe"
-              type="checkbox"
-              class="h-4 w-4 rounded text-brand-darkgreen focus:ring-brand-darkgreen border-gray-300 accent-brand-darkgreen mr-2"
-            />
-            Ingat Saya
+          <label class="mb-2 block text-left text-sm font-bold text-base-content">
+            Masukkan Alamat Email
           </label>
-          <a href="#" class="font-medium text-brand-darkgreen hover:underline">Lupa Sandi?</a>
-        </div> -->
+          <div class="relative flex items-center">
+            <!-- Ikon Amplop -->
+            <span class="pointer-events-none absolute left-4 text-gray-400">
+              <svg
+                xmlns="http://w3.org"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+            </span>
+            <input
+              v-model="email"
+              type="email"
+              :required="!isEmailSent"
+              placeholder="nama@email.com"
+              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 pr-4 pl-12 text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
+            />
+          </div>
+        </div>
 
-        <!-- Tombol Submit -->
+        <!-- Input Kode OTP (Tetap memakai v-show="isEmailSent") -->
+        <div v-show="isEmailSent">
+          <label class="mb-2 block text-left text-sm font-bold text-gray-800">
+            Masukkan Kode OTP
+          </label>
+          <div class="relative flex items-center">
+            <!-- Ikon Keamanan/OTP -->
+            <span class="pointer-events-none absolute left-4 text-gray-400">
+              <svg
+                xmlns="http://w3.org"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+            </span>
+            <input
+              v-model="otp_verify"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              @input="otp_verify = otp_verify.replace(/\D/g, '')"
+              :required="isEmailSent"
+              placeholder="Masukkan 6 digit kode OTP"
+              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 pr-4 pl-12 text-sm tracking-widest text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Tombol Submit: Request OTP -->
         <button
           v-if="!isEmailSent"
           type="submit"
           :disabled="isLoading"
-          class="w-full mt-4 py-3.5 bg-primary text-accent-content font-semibold rounded-xl shadow-md hover:bg-opacity-95 active:scale-[0.99] transition-all text-center"
+          class="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#bef264] via-[#84cc16] to-[#34d399] py-3.5 text-sm font-bold text-emerald-950 shadow-lg shadow-lime-500/25 transition-all hover:brightness-105 active:scale-[0.98] disabled:opacity-60"
         >
-          Request OTP
+          <span>Request OTP</span>
+          <svg
+            xmlns="http://w3.org"
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
         </button>
+
+        <!-- Tombol Submit: Verify OTP -->
         <button
           v-else
           type="submit"
           :disabled="isLoading"
-          class="w-full mt-4 py-3.5 bg-primary text-accent-content font-semibold rounded-xl shadow-md hover:bg-opacity-95 active:scale-[0.99] transition-all text-center"
+          class="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#bef264] via-[#84cc16] to-[#34d399] py-3.5 text-sm font-bold text-emerald-950 shadow-lg shadow-lime-500/25 transition-all hover:brightness-105 active:scale-[0.98] disabled:opacity-60"
         >
-          Verify
+          <span>Verify OTP</span>
+          <svg
+            xmlns="http://w3.org"
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
         </button>
       </form>
-    </div>
 
-    <!-- Bagian Footer / Navigasi Pindah Halaman -->
-    <div class="mt-8 text-center text-sm text-brand-darkgreen">
-      Belum punya akun?
-      <router-link
-        to="/register"
-        class="font-bold text-brand-darkgreen border-b-2 border-brand-yellow pb-0.5 hover:text-opacity-80"
-      >
-        Daftar di sini
-      </router-link>
+      <!-- Bagian Footer / Navigasi Pindah Halaman -->
+      <div class="mt-6 text-center text-sm text-base-content">
+        Belum punya akun?
+        <router-link
+          to="/register"
+          class="font-bold text-accent-content underline decoration-[#84cc16] decoration-2 underline-offset-4 hover:text-emerald-600"
+        >
+          Daftar di sini
+        </router-link>
+      </div>
     </div>
   </div>
 </template>
