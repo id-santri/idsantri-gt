@@ -3,6 +3,11 @@ class Api {
   #BASE_URL = config.BASE_API + config.END_API
   #TOKEN_KEY = 'gt-app-token'
 
+  #extractParams(params) {
+    const query = new URLSearchParams(params).toString()
+    return query ? `?${query}` : ''
+  }
+
   _saveToken(token) {
     localStorage.setItem(this.#TOKEN_KEY, token)
   }
@@ -15,7 +20,7 @@ class Api {
     localStorage.removeItem(this.#TOKEN_KEY)
   }
 
-  async _performFetch(endPoint, options = {}) {
+  async _performFetch(endPoint, options = {}, params = {}) {
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
     const token = this._getToken()
 
@@ -31,7 +36,10 @@ class Api {
     let response
     let responseText
     try {
-      response = await fetch(this.#BASE_URL + '/' + endPoint, finalOptions)
+      response = await fetch(
+        this.#BASE_URL + '/' + endPoint + this.#extractParams(params),
+        finalOptions,
+      )
       responseText = await response.text()
     } catch (error) {
       throw new Error(
