@@ -144,10 +144,10 @@ onMounted(async () => {
         >
           <CardGT />
         </div>
-        <div class="grid grid-cols-3 gap-2 pt-5">
+        <div class="flex justify-between items-center gap-2 pt-5 px-4">
           <DashboardNavigation to="/form" icon="clipboard-list" label="Form Laporan" />
           <DashboardNavigation to="/laporan" icon="chart-line" label="Detail Laporan" />
-          <DashboardNavigation to="/surat" icon="briefcase" label="Surat Tugas" />
+          <!-- <DashboardNavigation to="/surat" icon="briefcase" label="Surat Tugas" /> -->
         </div>
       </div>
     </section>
