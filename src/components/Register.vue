@@ -8,29 +8,31 @@ import 'vue3-toastify/dist/index.css'
 const id_gt = ref('')
 const otp_request = ref('')
 const email = ref('')
-const termsAccepted = ref(false)
-const loading = ref(false)
+// const termsAccepted = ref(false)
+// const loading = ref(false)
+const isLoading = ref(false)
+
 const router = useRouter()
 
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+// const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 const handleRegister = async () => {
-  if (!termsAccepted.value) {
-    toast('Anda harus menyetujui Syarat dan Ketentuan.', {
-      type: 'error',
-      position: 'top-center',
-      dangerouslyHTMLString: true,
-    })
-    return
-  }
+  // if (!termsAccepted.value) {
+  //   toast('Anda harus menyetujui Syarat dan Ketentuan.', {
+  //     type: 'error',
+  //     position: 'top-center',
+  //     dangerouslyHTMLString: true,
+  //   })
+  //   return
+  // }
   // 1. Bungkus data menjadi satu objek
   const dataRegister = {
     gt_id: Number(id_gt.value),
     otp: otp_request.value,
     email: email.value,
   }
+  isLoading.value = true
   try {
-    loading.value = true
     // const response = await delay(0) // Tambahkan delay 1 detik
     const response = await Auth.register(dataRegister.gt_id, dataRegister.otp, dataRegister.email)
 
@@ -51,7 +53,7 @@ const handleRegister = async () => {
     })
     // console.error('Terjadi kesalahan saat registrasi:', error)
   } finally {
-    loading.value = false
+    isLoading.value = false
   }
 
   console.log('Data Registrasi:', dataRegister)
@@ -69,6 +71,33 @@ const handleRegister = async () => {
 </script>
 
 <template>
+  <!-- Tampilan Loading -->
+  <div
+    v-if="isLoading"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/40 backdrop-blur-xs transition-opacity"
+  >
+    <div class="flex flex-col items-center rounded-2xl bg-white/95 p-7 shadow-2xl">
+      <!-- Animasi Double Ring Modern Warna Hijau Muda (text-accent-content) -->
+      <div class="relative flex h-16 w-16 items-center justify-center">
+        <!-- Ring Luar Berputar -->
+        <div
+          class="absolute h-16 w-16 animate-spin rounded-full border-4 border-accent-content border-t-transparent"
+        ></div>
+        <!-- Ring Dalam Berputar Terbalik -->
+        <div
+          class="absolute h-10 w-10 animate-spin rounded-full border-4 border-accent-content/40 border-b-transparent [animation-direction:reverse]"
+        ></div>
+        <!-- Titik Tengah Berdenyut -->
+        <div class="h-3 w-3 animate-pulse rounded-full bg-accent-content"></div>
+      </div>
+
+      <!-- Teks Dinamis Sesuai Tahap -->
+      <p class="mt-4 text-sm font-semibold tracking-wide text-brand-darkgreen">
+        {{ !isLoading.value ? 'Memproses Registrasi...' : 'Memproses Registrasi...' }}
+      </p>
+      <p class="mt-1 text-xs text-gray-500">Mohon tunggu sebentar</p>
+    </div>
+  </div>
   <!-- Container Tampilan Mobile (Simulasi Layar HP) -->
   <div
     class="mx-auto my-0 flex min-h-screen max-w-109.5 flex-col justify-between bg-brand-white px-6 py-8 shadow-xl font-sans"
@@ -130,7 +159,7 @@ const handleRegister = async () => {
         </div>
 
         <!-- Checkbox Syarat & Ketentuan -->
-        <div class="flex items-start text-xs pt-1">
+        <!-- <div class="flex items-start text-xs pt-1">
           <input
             v-model="termsAccepted"
             type="checkbox"
@@ -143,11 +172,12 @@ const handleRegister = async () => {
             <a href="#" class="font-medium text-brand-darkgreen underline">Kebijakan Privasi</a>
             yang berlaku.
           </span>
-        </div>
+        </div> -->
 
         <!-- Tombol Submit -->
         <button
           type="submit"
+          :disabled="isLoading.value"
           class="w-full mt-4 py-3.5 bg-primary text-accent-content font-semibold rounded-xl shadow-md hover:bg-opacity-95 active:scale-[0.99] transition-all text-center"
         >
           Register GT

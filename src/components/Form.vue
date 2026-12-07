@@ -1,16 +1,48 @@
 <script setup>
 // // BARU
-import { ref, reactive, computed } from 'vue'
-import { dataGuruTugas } from '../stores/data'
-import { useLaporanStore } from '@/stores/data'
+import { ref, reactive, computed, onMounted } from 'vue'
+import { useLaporanStore, dataGuruTugas } from '@/stores/data'
 import { toast } from 'vue3-toastify'
 import FormTingkatKelas from './FormTingkatKelas.vue'
 import Bisyarah from './Bisyarah.vue'
 import RatingBintang from './RatingBintang.vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
+// import { useRekapStore } from '@/stores/data'
 
 const laporanStore = useLaporanStore()
+const guruStore = dataGuruTugas()
 const router = useRouter()
+const route = useRoute()
+// const rekapStore = useRekapStore()
+
+// Kunci dropdown jika ada parameter ID di URL (baik mode Tambah dari Rekap maupun Edit)
+const isConfigLocked = computed(() => Boolean(route.params.id))
+
+// 1. Ambil data laporan lama saat halaman dibuka jika ada parameter :id
+onMounted(async () => {
+  // 1. Pastikan detailData guru (untuk th_ajaran_h) sudah terisi
+  if (!guruStore.detailData?.th_ajaran_h) {
+    await guruStore.getProfileGuru()
+  }
+
+  const paramId = route.params.id
+  const isTambah = route.query.mode === 'tambah'
+
+  if (isTambah && paramId && paramId !== 'undefined') {
+    // MODE TAMBAH: Isi config_id dari parameter URL, biarkan input lain kosong
+    laporan.config_id = paramId
+  } else if (paramId && paramId !== 'undefined') {
+    // MODE EDIT: Ambil data laporan lama berdasarkan item.id
+    try {
+      const dataLama = await laporanStore.getLaporanById(paramId)
+      if (dataLama) {
+        Object.assign(laporan, dataLama)
+      }
+    } catch (error) {
+      toast('Gagal memuat data laporan untuk diedit', { type: 'error' })
+    }
+  }
+})
 
 // Mengambil bulan terkini secara otomatis dengan format YYYY-MM
 const currentMonth = computed(() => {
@@ -91,19 +123,25 @@ const laporan = reactive({
   catatan: 'Kondisi kegiatan belajar mengajar berjalan kondusif.',
 })
 
+// 2. Sesuaikan fungsi handleSubmitLaporan
 const handleSubmitLaporan = async () => {
-  // console.log('Data laporan yang akan dikirim:', laporan)
+  const paramId = route.params.id
+  const isTambah = route.query.mode === 'tambah'
+
   try {
-    // 2. Hapus .value karena laporan menggunakan reactive(), bukan ref()
-    await laporanStore.tambahLaporanBaru(laporan)
-    console.log('Laporan berhasil dikirim:', laporan)
+    if (isTambah || !paramId) {
+      // Kirim sebagai laporan baru
+      await laporanStore.tambahLaporanBaru(laporan)
+      toast('Laporan berhasil dikirim!', { type: 'success' })
+    } else {
+      // Update laporan yang sudah ada
+      await laporanStore.updateLaporan(paramId, laporan)
+      toast('Laporan berhasil diperbarui!', { type: 'success' })
+    }
 
-    toast('Laporan berhasil dikirim!', { type: 'success' })
-
-    // 3. Reset form sesuai struktur reactive (jangan pakai laporan.value = ...)
-    laporan.catatan = ''
+    router.push('/rekap') // Sesuaikan dengan path halaman Rekap Anda
   } catch (error) {
-    toast(error.message || 'Gagal mengirim laporan.', { type: 'error' })
+    toast(error.message || 'Gagal menyimpan laporan.', { type: 'error' })
   }
 }
 </script>
@@ -146,6 +184,7 @@ const handleSubmitLaporan = async () => {
               ><span class="field-label my-2">Laporan Bulan</span>
               <select
                 v-model="laporan.config_id"
+                :disabled="isConfigLocked"
                 class="select select-sm field-select bg-base-100 w-full"
               >
                 <option disabled value="">Pilih Bulan...</option>

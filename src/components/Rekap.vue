@@ -92,7 +92,7 @@ onMounted(async () => {
                 </RouterLink>
                 <!-- Tombol Tambah -->
                 <RouterLink
-                  to="/form"
+                  :to="`/form/${item.config_id}?mode=tambah`"
                   v-if="item.id === null && item.locked === false"
                   class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
                 >

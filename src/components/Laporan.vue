@@ -119,40 +119,221 @@ const formatTanggal = (tanggal) => {
             </div>
           </div>
 
-          <!-- 2. Tugas Mengajar (Wali Kelas & Guru Fan) -->
+          <!-- 2. Tugas Mengajar Diniyah -->
           <div class="bg-base-100 p-4 rounded-xl shadow-sm space-y-3">
-            <h4 class="font-bold text-sm border-b pb-1.5">Tugas Mengajar</h4>
+            <h4 class="font-bold text-sm border-b pb-1.5">DINIYAH</h4>
 
             <!-- Wali Kelas -->
             <div>
-              <p class="text-xs font-semibold text-gray-500 mb-1">Wali Kelas:</p>
-              <div v-if="detail.wali_kelas?.length" class="space-y-1">
+              <p class="text-xs font-semibold text-gray-500 mb-1">Tugas Mengajar:</p>
+              <div v-if="detail.diniyah_mengajar?.length" class="space-y-1">
                 <div
-                  v-for="(wk, index) in detail.wali_kelas"
+                  v-for="(wk, index) in detail.diniyah_mengajar"
                   :key="index"
-                  class="text-xs bg-base-200 px-3 py-1.5 rounded-lg flex justify-between"
+                  class="text-xs gap-2 bg-base-200 px-3 py-1.5 rounded-lg flex flex-col justify-between"
                 >
-                  <span>{{ wk.tingkat }} - Kelas {{ wk.kelas }}</span>
-                  <span class="font-medium">{{ wk.sex_murid }}</span>
+                  <div class="flex justify-between items-center">
+                    <span class="flex font-medium">Status: </span>
+                    <p>
+                      {{ wk.status }}
+                    </p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Tingkat: </span>
+                    <p>{{ wk.tingkat }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Kelas: </span>
+                    <p>{{ wk.kelas }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium"> Jenis Kelamin Murid: </span>
+                    <p>{{ wk.sex_murid }}</p>
+                  </div>
                 </div>
               </div>
               <p v-else class="text-xs text-gray-400 italic">- Tidak ada data -</p>
             </div>
 
-            <!-- Guru Fan -->
+            <!-- Bisyarah Diniyah -->
+            <div class="space-y-1">
+              <p class="text-xs font-semibold text-gray-500 mb-1">Bisyarah Diniyah:</p>
+              <div
+                class="text-xs gap-2 bg-base-200 px-3 py-1.5 rounded-lg flex flex-col justify-between"
+              >
+                <div class="flex justify-between items-center">
+                  <span class="font-medium">Nominal Diterima</span>
+                  <span class="font-bold">{{
+                    formatRupiah(detail.diniyah_bisyarah?.nominal)
+                  }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="font-medium">Tanggal Terima</span>
+                  <span>{{ detail.diniyah_bisyarah?.tgl_terima || '-' }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="font-medium">Status Waktu</span>
+                  <span
+                    :class="
+                      detail.diniyah_bisyarah?.tepat_waktu
+                        ? 'text-success font-semibold'
+                        : 'text-error font-semibold'
+                    "
+                  >
+                    {{ detail.diniyah_bisyarah?.tepat_waktu ? 'Tepat Waktu' : 'Terlambat' }}
+                  </span>
+                </div>
+              </div>
+              <!-- <p v-else class="text-xs text-gray-400 italic">- Tidak ada data -</p> -->
+            </div>
+          </div>
+          <!-- 2. Tugas Mengajar Formal -->
+          <div class="bg-base-100 p-4 rounded-xl shadow-sm space-y-3">
+            <h4 class="font-bold text-sm border-b pb-1.5">FORMAL</h4>
+
+            <!-- Wali Kelas -->
             <div>
-              <p class="text-xs font-semibold text-gray-500 mb-1">Guru Fan:</p>
-              <div v-if="detail.guru_fan?.length" class="space-y-1">
+              <p class="text-xs font-semibold text-gray-500 mb-1">Tugas Mengajar:</p>
+              <div v-if="detail.formal_mengajar?.length" class="space-y-1">
                 <div
-                  v-for="(gf, index) in detail.guru_fan"
+                  v-for="(wk, index) in detail.formal_mengajar"
                   :key="index"
-                  class="text-xs bg-base-200 px-3 py-1.5 rounded-lg flex justify-between"
+                  class="text-xs gap-2 bg-base-200 px-3 py-1.5 rounded-lg flex flex-col justify-between"
                 >
-                  <span>{{ gf.tingkat }} - Kelas {{ gf.kelas }}</span>
-                  <span class="font-medium">{{ gf.sex_murid }}</span>
+                  <div class="flex justify-between items-center">
+                    <span class="flex font-medium">Status: </span>
+                    <p>
+                      {{ wk.status }}
+                    </p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Tingkat: </span>
+                    <p>{{ wk.tingkat }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Kelas: </span>
+                    <p>{{ wk.kelas }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium"> Jenis Kelamin Murid: </span>
+                    <p>{{ wk.sex_murid }}</p>
+                  </div>
                 </div>
               </div>
               <p v-else class="text-xs text-gray-400 italic">- Tidak ada data -</p>
+            </div>
+
+            <!-- Bisyarah Formal-->
+            <div class="space-y-1">
+              <p class="text-xs font-semibold text-gray-500 mb-1">Bisyarah Formal:</p>
+              <div
+                class="text-xs gap-2 bg-base-200 px-3 py-1.5 rounded-lg flex flex-col justify-between"
+              >
+                <div class="flex justify-between items-center">
+                  <span class="font-medium">Nominal Diterima</span>
+                  <span class="font-bold">{{ formatRupiah(detail.formal_bisyarah?.nominal) }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="font-medium">Tanggal Terima</span>
+                  <span>{{ detail.formal_bisyarah?.tgl_terima || '-' }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="font-medium">Status Waktu</span>
+                  <span
+                    :class="
+                      detail.formal_bisyarah?.tepat_waktu
+                        ? 'text-success font-semibold'
+                        : 'text-error font-semibold'
+                    "
+                  >
+                    {{ detail.formal_bisyarah?.tepat_waktu ? 'Tepat Waktu' : 'Terlambat' }}
+                  </span>
+                </div>
+              </div>
+              <!-- <p v-else class="text-xs text-gray-400 italic">- Tidak ada data -</p> -->
+            </div>
+          </div>
+
+          <!-- 4. Kegiatan Tambahan -->
+          <div class="bg-base-100 p-4 rounded-xl shadow-sm space-y-3">
+            <h4 class="font-bold text-sm border-b pb-1.5">KEGIATAN TAMBAHAN</h4>
+
+            <div>
+              <p class="text-xs font-semibold text-gray-500 mb-1">Kegiatan:</p>
+              <div class="space-y-1">
+                <div
+                  class="text-xs gap-2 bg-base-200 px-3 py-1.5 rounded-lg flex flex-col justify-between"
+                >
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Quran: </span>
+                    <p>{{ detail.kegiatan_tambahan.quran }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Kitab: </span>
+                    <p>{{ detail.kegiatan_tambahan.kitab }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Imam Maktubah: </span>
+                    <p>{{ detail.kegiatan_tambahan.imam_maktubah }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Imam Jumat: </span>
+                    <p>{{ detail.kegiatan_tambahan.imam_jumat }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 4. Fasilitas -->
+          <div class="bg-base-100 p-4 rounded-xl shadow-sm space-y-3">
+            <h4 class="font-bold text-sm border-b pb-1.5">FASILITAS</h4>
+
+            <div>
+              <p class="text-xs font-semibold text-gray-500 mb-1">Fasilitas:</p>
+              <div class="space-y-1">
+                <div
+                  class="text-xs gap-2 bg-base-200 px-3 py-1.5 rounded-lg flex flex-col justify-between"
+                >
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">MCK: </span>
+                    <p>{{ detail.fasilitas.mck }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Makan: </span>
+                    <p>{{ detail.fasilitas.makan }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Kamar: </span>
+                    <p>{{ detail.fasilitas.kamar }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 4. Hubungan -->
+          <div class="bg-base-100 p-4 rounded-xl shadow-sm space-y-3">
+            <h4 class="font-bold text-sm border-b pb-1.5">HUBUNGAN SOSIAL</h4>
+
+            <div>
+              <p class="text-xs font-semibold text-gray-500 mb-1">Hubungan:</p>
+              <div class="space-y-1">
+                <div
+                  class="text-xs gap-2 bg-base-200 px-3 py-1.5 rounded-lg flex flex-col justify-between"
+                >
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">PJGT: </span>
+                    <p>{{ detail.hubungan.pjgt }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Guru: </span>
+                    <p>{{ detail.hubungan.guru }}</p>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Tuan Rumah: </span>
+                    <p>{{ detail.hubungan.tuan_rumah }}</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -162,63 +343,36 @@ const formatTanggal = (tanggal) => {
             <div class="grid grid-cols-2 gap-2 text-center">
               <div class="bg-base-200 p-2 rounded-lg">
                 <span class="block text-xs text-gray-500">Sakit</span>
-                <span class="font-bold text-base">{{ detail.absen?.sakit ?? 0 }} Hari</span>
+                <span class="font-bold text-base">{{ detail.absensi?.sakit ?? 0 }} Hari</span>
               </div>
               <div class="bg-base-200 p-2 rounded-lg">
-                <span class="block text-xs text-gray-500">Izin</span>
-                <span class="font-bold text-base">{{ detail.absen?.izin ?? 0 }} Hari</span>
+                <span class="block text-xs text-gray-500">Pergi Izin</span>
+                <span class="font-bold text-base">{{ detail.absensi?.pergi_izin ?? 0 }} Hari</span>
+              </div>
+              <div class="bg-base-200 p-2 rounded-lg">
+                <span class="block text-xs text-gray-500">Pergi Tidak Izin</span>
+                <span class="font-bold text-base"
+                  >{{ detail.absensi?.pergi_tidak_izin ?? 0 }} Hari</span
+                >
+              </div>
+              <div class="bg-base-200 p-2 rounded-lg">
+                <span class="block text-xs text-gray-500">Pulang Izin</span>
+                <span class="font-bold text-base">{{ detail.absensi?.pulang_izin ?? 0 }} Hari</span>
+              </div>
+              <div class="bg-base-200 p-2 rounded-lg">
+                <span class="block text-xs text-gray-500">Pulang Tidak Izin</span>
+                <span class="font-bold text-base"
+                  >{{ detail.absensi?.pulang_tidak_izin ?? 0 }} Hari</span
+                >
               </div>
             </div>
           </div>
 
-          <!-- 4. Bisyarah -->
-          <div class="bg-base-100 p-4 rounded-xl shadow-sm space-y-1.5">
-            <h4 class="font-bold text-sm border-b pb-1.5 mb-2">Bisyarah</h4>
-            <div class="flex justify-between text-xs">
-              <span class="text-gray-500">Nominal Diterima</span>
-              <span class="font-bold">{{ formatRupiah(detail.bisyarah?.nominal) }}</span>
-            </div>
-            <div class="flex justify-between text-xs">
-              <span class="text-gray-500">Tanggal Terima</span>
-              <span>{{ detail.bisyarah?.tgl_terima || '-' }}</span>
-            </div>
-            <div class="flex justify-between text-xs">
-              <span class="text-gray-500">Status Waktu</span>
-              <span
-                :class="
-                  detail.bisyarah?.tepat_waktu
-                    ? 'text-success font-semibold'
-                    : 'text-error font-semibold'
-                "
-              >
-                {{ detail.bisyarah?.tepat_waktu ? 'Tepat Waktu' : 'Terlambat' }}
-              </span>
-            </div>
-          </div>
-
-          <!-- 5. Kegiatan & Hubungan -->
-          <div class="bg-base-100 p-4 rounded-xl shadow-sm space-y-2">
-            <h4 class="font-bold text-sm border-b pb-1.5">Kegiatan & Hubungan</h4>
-            <div class="grid grid-cols-2 gap-y-1.5 text-xs">
-              <span class="text-gray-500">Kegiatan Al-Qur'an:</span>
-              <span class="font-semibold text-right">{{ detail.kegiatan?.quran }}</span>
-
-              <span class="text-gray-500">Kegiatan Kitab:</span>
-              <span class="font-semibold text-right">{{ detail.kegiatan?.kitab }}</span>
-
-              <span class="text-gray-500">Hubungan dengan PJGT:</span>
-              <span class="font-semibold text-right">{{ detail.hubungan?.pjgt }}</span>
-
-              <span class="text-gray-500">Hubungan dengan Guru:</span>
-              <span class="font-semibold text-right">{{ detail.hubungan?.guru }}</span>
-            </div>
-          </div>
-
-          <!-- 6. Usul & Saran -->
+          <!-- 6. CATATAN -->
           <div class="bg-base-100 p-4 rounded-xl shadow-sm">
-            <h4 class="font-bold text-sm border-b pb-1.5 mb-2">Usul & Saran</h4>
+            <h4 class="font-bold text-sm border-b pb-1.5 mb-2">CATATAN</h4>
             <p class="text-xs text-gray-700 leading-relaxed">
-              "{{ detail.usul_saran || 'Tidak ada usul atau saran.' }}"
+              "{{ detail.catatan || 'Tidak ada catatan.' }}"
             </p>
           </div>
         </div>

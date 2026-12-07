@@ -14,11 +14,12 @@ const laporanStore = useLaporanStore() // 2. Inisialisasi store
 
 const email = ref('')
 const otp_verify = ref('')
-const rememberMe = ref(false)
+// const rememberMe = ref(false)
 const router = useRouter()
 
 // State penanda status pengiriman email
 const isEmailSent = ref(false)
+const isLoading = ref(false)
 const handleRequestOtp = async () => {
   if (!email.value) {
     toast('Silakan masukkan alamat email terlebih dahulu.', {
@@ -29,7 +30,7 @@ const handleRequestOtp = async () => {
     })
     return
   }
-
+  isLoading.value = true
   try {
     const response = await Auth.requestOtp(email.value)
     console.log('Response dari API:', response)
@@ -50,6 +51,7 @@ const handleRequestOtp = async () => {
     // console.error('Terjadi kesalahan saat mengirim OTP:', error)
   } finally {
     // Anda bisa menambahkan logika loading di sini jika diperlukan
+    isLoading.value = false
   }
 
   // console.log('Mengirim OTP ke email:', email.value)
@@ -68,6 +70,7 @@ const handleVerifyOtp = async () => {
     })
     return
   }
+  isLoading.value = true
   try {
     const response = await Auth.verifyOtp(email.value, otp_verify.value)
     console.log('Response dari API:', response)
@@ -77,8 +80,8 @@ const handleVerifyOtp = async () => {
 
     console.log('Data Profile dari Pinia:', guruStore.detailData)
 
-    await laporanStore.getTotalLaporan() // Panggil action untuk mengambil daftar laporan
-    console.log('Daftar Laporan dari Pinia:', laporanStore.daftarLaporan)
+    // await laporanStore.getTotalLaporan() // Panggil action untuk mengambil daftar laporan
+    // console.log('Daftar Laporan dari Pinia:', laporanStore.daftarLaporan)
 
     // 2. Panggil API untuk mengambil data profile
     // const profileResponse = await Profile.get() // Sesuaikan nama fungsi API profile Anda
@@ -94,6 +97,7 @@ const handleVerifyOtp = async () => {
     })
     // Jika verifikasi berhasil, lanjutkan ke proses login
     // Anda bisa menambahkan logika untuk menyimpan token atau data login di sini
+
     router.push('/dashboard')
   } catch (error) {
     toast(error.message || 'Terjadi kesalahan saat memverifikasi OTP.', {
@@ -104,6 +108,7 @@ const handleVerifyOtp = async () => {
     // console.error('Terjadi kesalahan saat memverifikasi OTP:', error)
   } finally {
     // Anda bisa menambahkan logika loading di sini jika diperlukan
+    isLoading.value = false
   }
 
   // console.log('Verifikasi OTP:', otp_verify.value)
@@ -134,6 +139,33 @@ const handleLogin = async () => {
 </script>
 
 <template>
+  <!-- Tampilan Loading -->
+  <div
+    v-if="isLoading"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/40 backdrop-blur-xs transition-opacity"
+  >
+    <div class="flex flex-col items-center rounded-2xl bg-white/95 p-7 shadow-2xl">
+      <!-- Animasi Double Ring Modern Warna Hijau Muda (text-accent-content) -->
+      <div class="relative flex h-16 w-16 items-center justify-center">
+        <!-- Ring Luar Berputar -->
+        <div
+          class="absolute h-16 w-16 animate-spin rounded-full border-4 border-accent-content border-t-transparent"
+        ></div>
+        <!-- Ring Dalam Berputar Terbalik -->
+        <div
+          class="absolute h-10 w-10 animate-spin rounded-full border-4 border-accent-content/40 border-b-transparent [animation-direction:reverse]"
+        ></div>
+        <!-- Titik Tengah Berdenyut -->
+        <div class="h-3 w-3 animate-pulse rounded-full bg-accent-content"></div>
+      </div>
+
+      <!-- Teks Dinamis Sesuai Tahap -->
+      <p class="mt-4 text-sm font-semibold tracking-wide text-brand-darkgreen">
+        {{ !isEmailSent ? 'Mengirim Kode OTP...' : 'Memverifikasi OTP...' }}
+      </p>
+      <p class="mt-1 text-xs text-gray-500">Mohon tunggu sebentar</p>
+    </div>
+  </div>
   <!-- Container Tampilan Mobile (Simulasi Layar HP) -->
   <div
     class="mx-auto my-0 flex min-h-screen max-w-109.5 flex-col justify-between bg-brand-white px-6 py-8 shadow-xl font-sans"
@@ -195,7 +227,7 @@ const handleLogin = async () => {
         </div>
 
         <!-- Opsi Tambahan -->
-        <div class="flex items-center justify-between text-xs pt-1">
+        <!-- <div class="flex items-center justify-between text-xs pt-1">
           <label class="flex items-center text-brand-darkgreen">
             <input
               v-model="rememberMe"
@@ -205,20 +237,21 @@ const handleLogin = async () => {
             Ingat Saya
           </label>
           <a href="#" class="font-medium text-brand-darkgreen hover:underline">Lupa Sandi?</a>
-        </div>
+        </div> -->
 
         <!-- Tombol Submit -->
         <button
           v-if="!isEmailSent"
           type="submit"
+          :disabled="isLoading"
           class="w-full mt-4 py-3.5 bg-primary text-accent-content font-semibold rounded-xl shadow-md hover:bg-opacity-95 active:scale-[0.99] transition-all text-center"
         >
           Request OTP
         </button>
         <button
           v-else
-          @click="$router.push('/dashboard')"
           type="submit"
+          :disabled="isLoading"
           class="w-full mt-4 py-3.5 bg-primary text-accent-content font-semibold rounded-xl shadow-md hover:bg-opacity-95 active:scale-[0.99] transition-all text-center"
         >
           Verify
