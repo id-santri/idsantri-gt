@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { dataGuruTugas } from '../stores/data'
-import defaultAvatar from '@/assets/default.png'
+import defaultAvatar from '../assets/me.jpg' // Ganti dengan path ke gambar default Anda
 // import { ref } from 'vue'
 
 // Variabel reaktif untuk menyimpan URL gambar (sesuaikan jika sudah ada sebelumnya)

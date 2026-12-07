@@ -3,7 +3,7 @@ import { onMounted } from 'vue'
 import Header from '@/components/Header.vue'
 
 import { useLaporanStore, useRekapLaporan } from '../stores/data'
-import CardGT from './CardGT.vue'
+import CardGT from '@/components/CardGT.vue'
 
 const store = useLaporanStore()
 const rekapStore = useRekapLaporan()
@@ -18,13 +18,13 @@ onMounted(async () => {
   <Header />
   <main class="flex items-center justify-center bg-base-100 text-ugt-ink">
     <section
-      class="bg-gradient-to-b from-green-900 to-green-500 relative mx-auto h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-hidden"
+      class="bg-linear-to-b from-green-900 to-green-500 relative mx-auto h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-hidden"
     >
       <!-- 🎨 Dekorasi Motif Lingkaran Latar Belakang -->
       <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
         <!-- Lingkaran Kuning Kiri Atas -->
         <div
-          class="absolute -top-24 -left-20 h-68 w-68 rounded-full border-[26px] opacity-50 border-[#c8d831]/85"
+          class="absolute -top-24 -left-20 h-68 w-68 rounded-full border-26 opacity-50 border-[#c8d831]/85"
         ></div>
 
         <!-- Lingkaran Besar Hijau Muda Tengah -->
@@ -34,7 +34,7 @@ onMounted(async () => {
 
         <!-- Lingkaran Kuning Kanan Atas -->
         <div
-          class="absolute -top-1 -right-24 h-34 w-34 rounded-full border-[24px] border-[#c8d831]/85"
+          class="absolute -top-1 -right-24 h-34 w-34 rounded-full border-24 border-[#c8d831]/85"
         ></div>
 
         <!-- Lengkungan Hijau Gelap Bawah Kanan -->
@@ -46,11 +46,11 @@ onMounted(async () => {
       ></div> -->
       <!-- Wrapper Kartu Rekap Berlapis -->
       <div
-        class="relative z-10 mx-auto w-full px-4 flex-1 flex flex-col justify-center px-5 mt-10 text-center"
+        class="relative z-10 mx-auto w-full flex-1 flex flex-col justify-center px-5 mt-10 text-center"
       >
         <!-- Lapisan Belakang (Efek Tumpukan Kartu Kuning Transparan) -->
         <div
-          class="rounded-[24px] bg-[#d8e85b]/40 flex flex-col justify-end pb-6 backdrop-blur-sm shadow-lg"
+          class="rounded-3xl bg-[#d8e85b]/40 flex flex-col justify-end pb-6 backdrop-blur-sm shadow-lg"
         >
           <!-- Kartu Utama Kuning -->
           <RouterLink
@@ -105,10 +105,10 @@ onMounted(async () => {
       </div>
 
       <div
-        class="relative z-10 mt-24 rounded-t-[32px] bg-primary-content px-5 pt-4 pb-24 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
+        class="relative z-10 mt-24 rounded-t-4xl bg-primary-content px-5 pt-4 pb-24 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
       >
         <div
-          class="-mt-25 rounded-[24px] shadow-[0_12px_28px_-4px_rgba(0,0,0,0.35)] ring-1 ring-white/15"
+          class="-mt-25 rounded-3xl shadow-[0_12px_28px_-4px_rgba(0,0,0,0.35)] ring-1 ring-white/15"
         >
           <CardGT />
         </div>
