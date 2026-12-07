@@ -18,11 +18,10 @@ onMounted(async () => {
   <Header />
   <main class="flex items-center justify-center bg-base-100 text-ugt-ink">
     <section
-      class="bg-gradient-to-b from-green-900 to-green-500 relative mx-auto min-h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-x-hidden"
+      class="bg-gradient-to-b from-green-900 to-green-500 relative mx-auto h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-hidden"
     >
       <!-- 🎨 Dekorasi Motif Lingkaran Latar Belakang -->
       <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
-        <!-- Lingkaran Kuning Kiri Atas -->
         <!-- Lingkaran Kuning Kiri Atas -->
         <div
           class="absolute -top-24 -left-20 h-68 w-68 rounded-full border-[26px] opacity-50 border-[#c8d831]/85"
@@ -46,7 +45,9 @@ onMounted(async () => {
         class="relative z-10 flex-1 px-5 pt-22 pb-6 text-center flex flex-col items-center justify-center"
       ></div> -->
       <!-- Wrapper Kartu Rekap Berlapis -->
-      <div class="relative z-10 mx-auto w-full px-4 flex-1 px-5 pt-22 text-center">
+      <div
+        class="relative z-10 mx-auto w-full px-4 flex-1 flex flex-col justify-center px-5 mt-10 text-center"
+      >
         <!-- Lapisan Belakang (Efek Tumpukan Kartu Kuning Transparan) -->
         <div
           class="rounded-[24px] bg-[#d8e85b]/40 flex flex-col justify-end pb-6 backdrop-blur-sm shadow-lg"
@@ -54,9 +55,14 @@ onMounted(async () => {
           <!-- Kartu Utama Kuning -->
           <RouterLink
             to="/rekap"
-            class="relative flex items-center justify-between rounded-[20px] dashboard-gradient-card p-5 text-left shadow-md transition-transform active:scale-95"
+            class="relative overflow-hidden flex items-center justify-between rounded-[20px] dashboard-gradient-card p-5 text-left shadow-md transition-transform active:scale-95"
           >
-            <div>
+            <img
+              src="@/assets/mds.png"
+              alt="Sekolah"
+              class="pointer-events-none absolute right-0 bottom-0 h-38 w-auto object-contain opacity-35"
+            />
+            <div class="relative z-10">
               <!-- Bagian Angka & Lingkaran Progress -->
               <div class="flex items-center gap-3">
                 <div
@@ -82,7 +88,7 @@ onMounted(async () => {
             </div>
 
             <!-- Ikon Panah Kanan -->
-            <div class="text-[#234737]">
+            <div class="text-[#234737] relative z-10">
               <svg
                 xmlns="http://w3.org"
                 class="h-6 w-6"
@@ -99,9 +105,13 @@ onMounted(async () => {
       </div>
 
       <div
-        class="relative z-10 mt-6 rounded-t-[36px] bg-primary-content px-5 pt-6 pb-24 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
+        class="relative z-10 mt-24 rounded-t-[32px] bg-primary-content px-5 pt-4 pb-24 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
       >
-        <CardGT />
+        <div
+          class="-mt-25 rounded-[24px] shadow-[0_12px_28px_-4px_rgba(0,0,0,0.35)] ring-1 ring-white/15"
+        >
+          <CardGT />
+        </div>
         <div class="grid grid-cols-3 gap-2 pt-5">
           <RouterLink to="/form" class="flex flex-col items-center text-center">
             <span

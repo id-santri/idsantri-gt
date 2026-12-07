@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { dataGuruTugas } from '../stores/data'
+import defaultAvatar from '@/assets/default.png'
 // import { ref } from 'vue'
 
 // Variabel reaktif untuk menyimpan URL gambar (sesuaikan jika sudah ada sebelumnya)
@@ -75,7 +76,7 @@ const handleImageUpload = (event) => {
       >
         <!-- Binding source gambar ke variable reactive avatarUrl -->
         <img
-          :src="data.detailData?.image_url ? data.detailData.image_url : '/src/assets/default.png'"
+          :src="data.detailData?.image_url ? data.detailData.image_url : defaultAvatar"
           alt="Foto Profil"
           class="w-full h-full object-cover"
         />
