@@ -4,6 +4,10 @@ import { ref, computed } from 'vue'
 import Profile from '@/model/Profile.js'
 import Laporan from '@/model/Laporan.js'
 
+/**
+ * TODO: pecah menjadi beberapa store agar lebih modular:
+ */
+
 export const useRekapLaporan = defineStore('rekap-laporan', () => {
   const daftarLaporan = ref(JSON.parse(localStorage.getItem('daftarLaporan')) || [])
   const detailLaporan = ref(null)

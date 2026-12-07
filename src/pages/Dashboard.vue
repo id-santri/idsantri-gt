@@ -1,12 +1,39 @@
 <script setup>
-import { onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import Header from '@/components/HeaderPage.vue'
 
 import { useLaporanStore, useRekapLaporan } from '../stores/data'
 import CardGT from '@/components/CardGT.vue'
+import Laporan from '@/model/Laporan'
+import { notifyError } from '@/utils/notify'
+import LoadingIndicator from '@/components/LoadingIndicator.vue'
 
 const store = useLaporanStore()
 const rekapStore = useRekapLaporan()
+const loading = ref(false)
+const laporan = ref([])
+
+const sudahLapor = computed(() => {
+  return laporan.value.filter((l) => l.id)
+})
+
+async function getLaporan() {
+  try {
+    loading.value = true
+
+    const response = await Laporan.getAll()
+    if (response) {
+      laporan.value = response.data.laporan
+    }
+  } catch (error) {
+    notifyError(error.message)
+    // console.log(error.message)
+  } finally {
+    loading.value = false
+  }
+}
+onMounted(getLaporan)
+
 onMounted(async () => {
   if (rekapStore.daftarLaporan.length === 0) {
     await rekapStore.getTotalLaporan()
@@ -15,7 +42,11 @@ onMounted(async () => {
 </script>
 
 <template>
+  <!-- <pre>
+    {{ sudahLapor }}
+  </pre> -->
   <Header />
+  <LoadingIndicator v-if="loading" />
   <main class="flex items-center justify-center bg-base-100 text-ugt-ink">
     <section
       class="bg-linear-to-b from-green-900 to-green-500 relative mx-auto h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-hidden"
@@ -69,7 +100,7 @@ onMounted(async () => {
                   class="relative flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#234737]/20 border-t-[#234737] border-r-[#234737]"
                 >
                   <span class="text-[32px] font-black leading-none text-[#234737]">
-                    {{ rekapStore.totalLaporan }}
+                    {{ laporan.length }}/{{ sudahLapor.length }}
                   </span>
                 </div>
 
