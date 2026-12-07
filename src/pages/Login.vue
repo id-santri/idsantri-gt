@@ -7,6 +7,8 @@ import { toast } from 'vue3-toastify'
 import { dataGuruTugas } from '@/stores/data' // 1. Import store Anda
 import { useLaporanStore } from '@/stores/data' // 1. Import store Anda
 import config from '@/config'
+import LoadingCard from '@/components/LoadingCard.vue'
+import LoadingIndicator from '@/components/LoadingIndicator.vue'
 
 const guruStore = dataGuruTugas() // 2. Inisialisasi store
 const laporanStore = useLaporanStore() // 2. Inisialisasi store
@@ -18,7 +20,7 @@ const router = useRouter()
 
 // State penanda status pengiriman email
 const isEmailSent = ref(false)
-const isLoading = ref(false)
+const isLoading = ref(false) // State untuk menandai status loading
 const handleRequestOtp = async () => {
   if (!email.value) {
     toast('Silakan masukkan alamat email terlebih dahulu.', {
@@ -139,32 +141,11 @@ const handleLogin = async () => {
 
 <template>
   <!-- Tampilan Loading -->
-  <div
+  <loading-card
     v-if="isLoading"
-    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/40 backdrop-blur-xs transition-opacity"
-  >
-    <div class="flex flex-col items-center rounded-2xl bg-white/95 p-7 shadow-2xl">
-      <!-- Animasi Double Ring Modern Warna Hijau Muda (text-accent-content) -->
-      <div class="relative flex h-16 w-16 items-center justify-center">
-        <!-- Ring Luar Berputar -->
-        <div
-          class="absolute h-16 w-16 animate-spin rounded-full border-4 border-accent-content border-t-transparent"
-        ></div>
-        <!-- Ring Dalam Berputar Terbalik -->
-        <div
-          class="absolute h-10 w-10 animate-spin rounded-full border-4 border-accent-content/40 border-b-transparent [animation-direction:reverse]"
-        ></div>
-        <!-- Titik Tengah Berdenyut -->
-        <div class="h-3 w-3 animate-pulse rounded-full bg-accent-content"></div>
-      </div>
+    :message="isEmailSent ? 'Mengirim Kode OTP...' : 'Memverifikasi OTP...'"
+  />
 
-      <!-- Teks Dinamis Sesuai Tahap -->
-      <p class="mt-4 text-sm font-semibold tracking-wide text-brand-darkgreen">
-        {{ !isEmailSent ? 'Mengirim Kode OTP...' : 'Memverifikasi OTP...' }}
-      </p>
-      <p class="mt-1 text-xs text-gray-500">Mohon tunggu sebentar</p>
-    </div>
-  </div>
   <!-- Container Tampilan Mobile (Simulasi Layar HP) -->
   <div
     class="mx-auto my-0 flex min-h-screen max-w-109.5 flex-col justify-between bg-brand-white px-6 py-8 shadow-xl font-sans"

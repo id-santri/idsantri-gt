@@ -1,4 +1,5 @@
 <script setup>
+import LoadingCard from '@/components/LoadingCard.vue'
 import Auth from '@/model/Auth'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -9,7 +10,7 @@ const otp_request = ref('')
 const email = ref('')
 // const termsAccepted = ref(false)
 // const loading = ref(false)
-const isLoading = ref(false)
+const isLoading = ref(false) // State untuk menandai status loading
 
 const router = useRouter()
 
@@ -70,33 +71,8 @@ const handleRegister = async () => {
 </script>
 
 <template>
+  <loading-card message="Memproses Registrasi..." v-if="isLoading" />
   <!-- Tampilan Loading -->
-  <div
-    v-if="isLoading"
-    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/40 backdrop-blur-xs transition-opacity"
-  >
-    <div class="flex flex-col items-center rounded-2xl bg-white/95 p-7 shadow-2xl">
-      <!-- Animasi Double Ring Modern Warna Hijau Muda (text-accent-content) -->
-      <div class="relative flex h-16 w-16 items-center justify-center">
-        <!-- Ring Luar Berputar -->
-        <div
-          class="absolute h-16 w-16 animate-spin rounded-full border-4 border-accent-content border-t-transparent"
-        ></div>
-        <!-- Ring Dalam Berputar Terbalik -->
-        <div
-          class="absolute h-10 w-10 animate-spin rounded-full border-4 border-accent-content/40 border-b-transparent [animation-direction:reverse]"
-        ></div>
-        <!-- Titik Tengah Berdenyut -->
-        <div class="h-3 w-3 animate-pulse rounded-full bg-accent-content"></div>
-      </div>
-
-      <!-- Teks Dinamis Sesuai Tahap -->
-      <p class="mt-4 text-sm font-semibold tracking-wide text-brand-darkgreen">
-        {{ !isLoading.value ? 'Memproses Registrasi...' : 'Memproses Registrasi...' }}
-      </p>
-      <p class="mt-1 text-xs text-gray-500">Mohon tunggu sebentar</p>
-    </div>
-  </div>
   <!-- Container Tampilan Mobile (Simulasi Layar HP) -->
   <div
     class="mx-auto my-0 flex min-h-screen max-w-109.5 flex-col justify-between bg-brand-white px-6 py-8 shadow-xl font-sans"
