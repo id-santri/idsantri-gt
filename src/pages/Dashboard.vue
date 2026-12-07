@@ -7,6 +7,7 @@ import CardGT from '@/components/CardGT.vue'
 import Laporan from '@/model/Laporan'
 import { notifyError } from '@/utils/notify'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'
+import DashboardNavigation from '@/components/DashboardNavigation.vue'
 
 const store = useLaporanStore()
 const rekapStore = useRekapLaporan()
@@ -144,41 +145,9 @@ onMounted(async () => {
           <CardGT />
         </div>
         <div class="grid grid-cols-3 gap-2 pt-5">
-          <RouterLink to="/form" class="flex flex-col items-center text-center">
-            <span
-              class="mb-1.5 h-13 w-13 sm:h-15 sm:w-15 rounded-full bg-primary flex justify-center items-center"
-            >
-              <font-awesome-icon
-                icon="clipboard-list"
-                class="text-lg sm:text-xl text-accent-content"
-              />
-            </span>
-            <span class="whitespace-nowrap text-[11px] font-medium text-base-content"
-              >Form Laporan</span
-            >
-          </RouterLink>
-
-          <RouterLink to="/laporan" class="flex flex-col items-center text-center">
-            <span
-              class="mb-1.5 h-13 w-13 sm:h-15 sm:w-15 rounded-full bg-primary flex justify-center items-center"
-            >
-              <font-awesome-icon icon="chart-line" class="text-lg sm:text-xl text-accent-content" />
-            </span>
-            <span class="whitespace-nowrap text-[11px] font-medium text-base-content"
-              >Detail Laporan</span
-            >
-          </RouterLink>
-
-          <RouterLink to="/surat" class="flex flex-col items-center text-center">
-            <span
-              class="mb-1.5 h-13 w-13 sm:h-15 sm:w-15 rounded-full bg-primary flex justify-center items-center"
-            >
-              <font-awesome-icon icon="briefcase" class="text-lg sm:text-xl text-accent-content" />
-            </span>
-            <span class="whitespace-nowrap text-[11px] font-medium text-base-content"
-              >Surat Tugas</span
-            >
-          </RouterLink>
+          <DashboardNavigation to="/form" icon="clipboard-list" label="Form Laporan" />
+          <DashboardNavigation to="/laporan" icon="chart-line" label="Detail Laporan" />
+          <DashboardNavigation to="/surat" icon="briefcase" label="Surat Tugas" />
         </div>
       </div>
     </section>
