@@ -3,9 +3,9 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useLaporanStore, dataGuruTugas } from '@/stores/data'
 import { toast } from 'vue3-toastify'
-import FormTingkatKelas from './FormTingkatKelas.vue'
-import Bisyarah from './Bisyarah.vue'
-import RatingBintang from './RatingBintang.vue'
+import FormTingkatKelas from '@/components/FormTingkatKelas.vue'
+import Bisyarah from '@/components/BisyarahInput.vue'
+import RatingBintang from '@/components/RatingBintang.vue'
 import { useRouter, useRoute } from 'vue-router'
 // import { useRekapStore } from '@/stores/data'
 

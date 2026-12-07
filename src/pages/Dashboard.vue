@@ -1,12 +1,40 @@
 <script setup>
-import { onMounted } from 'vue'
-import Header from '@/components/Header.vue'
+import { computed, onMounted, ref } from 'vue'
+import Header from '@/components/HeaderPage.vue'
 
 import { useLaporanStore, useRekapLaporan } from '../stores/data'
-import CardGT from './CardGT.vue'
+import CardGT from '@/components/CardGT.vue'
+import Laporan from '@/model/Laporan'
+import { notifyError } from '@/utils/notify'
+import LoadingIndicator from '@/components/LoadingIndicator.vue'
+import DashboardNavigation from '@/components/DashboardNavigation.vue'
 
 const store = useLaporanStore()
 const rekapStore = useRekapLaporan()
+const loading = ref(false)
+const laporan = ref([])
+
+const sudahLapor = computed(() => {
+  return laporan.value.filter((l) => l.id)
+})
+
+async function getLaporan() {
+  try {
+    loading.value = true
+
+    const response = await Laporan.getAll()
+    if (response) {
+      laporan.value = response.data.laporan
+    }
+  } catch (error) {
+    notifyError(error.message)
+    // console.log(error.message)
+  } finally {
+    loading.value = false
+  }
+}
+onMounted(getLaporan)
+
 onMounted(async () => {
   if (rekapStore.daftarLaporan.length === 0) {
     await rekapStore.getTotalLaporan()
@@ -15,16 +43,20 @@ onMounted(async () => {
 </script>
 
 <template>
+  <!-- <pre>
+    {{ sudahLapor }}
+  </pre> -->
   <Header />
+  <LoadingIndicator v-if="loading" />
   <main class="flex items-center justify-center bg-base-100 text-ugt-ink">
     <section
-      class="bg-gradient-to-b from-green-900 to-green-500 relative mx-auto h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-hidden"
+      class="bg-linear-to-b from-green-900 to-green-500 relative mx-auto h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-hidden"
     >
       <!-- 🎨 Dekorasi Motif Lingkaran Latar Belakang -->
       <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
         <!-- Lingkaran Kuning Kiri Atas -->
         <div
-          class="absolute -top-24 -left-20 h-68 w-68 rounded-full border-[26px] opacity-50 border-[#c8d831]/85"
+          class="absolute -top-24 -left-20 h-68 w-68 rounded-full border-26 opacity-50 border-[#c8d831]/85"
         ></div>
 
         <!-- Lingkaran Besar Hijau Muda Tengah -->
@@ -34,7 +66,7 @@ onMounted(async () => {
 
         <!-- Lingkaran Kuning Kanan Atas -->
         <div
-          class="absolute -top-1 -right-24 h-34 w-34 rounded-full border-[24px] border-[#c8d831]/85"
+          class="absolute -top-1 -right-24 h-34 w-34 rounded-full border-24 border-[#c8d831]/85"
         ></div>
 
         <!-- Lengkungan Hijau Gelap Bawah Kanan -->
@@ -46,11 +78,11 @@ onMounted(async () => {
       ></div> -->
       <!-- Wrapper Kartu Rekap Berlapis -->
       <div
-        class="relative z-10 mx-auto w-full px-4 flex-1 flex flex-col justify-center px-5 mt-10 text-center"
+        class="relative z-10 mx-auto w-full flex-1 flex flex-col justify-center px-5 mt-10 text-center"
       >
         <!-- Lapisan Belakang (Efek Tumpukan Kartu Kuning Transparan) -->
         <div
-          class="rounded-[24px] bg-[#d8e85b]/40 flex flex-col justify-end pb-6 backdrop-blur-sm shadow-lg"
+          class="rounded-3xl bg-[#d8e85b]/40 flex flex-col justify-end pb-6 backdrop-blur-sm shadow-lg"
         >
           <!-- Kartu Utama Kuning -->
           <RouterLink
@@ -69,7 +101,7 @@ onMounted(async () => {
                   class="relative flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#234737]/20 border-t-[#234737] border-r-[#234737]"
                 >
                   <span class="text-[32px] font-black leading-none text-[#234737]">
-                    {{ rekapStore.totalLaporan }}
+                    {{ laporan.length }}/{{ sudahLapor.length }}
                   </span>
                 </div>
 
@@ -105,49 +137,17 @@ onMounted(async () => {
       </div>
 
       <div
-        class="relative z-10 mt-24 rounded-t-[32px] bg-primary-content px-5 pt-4 pb-24 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
+        class="relative z-10 mt-24 rounded-t-4xl bg-primary-content px-5 pt-4 pb-24 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
       >
         <div
-          class="-mt-25 rounded-[24px] shadow-[0_12px_28px_-4px_rgba(0,0,0,0.35)] ring-1 ring-white/15"
+          class="-mt-25 rounded-3xl shadow-[0_12px_28px_-4px_rgba(0,0,0,0.35)] ring-1 ring-white/15"
         >
           <CardGT />
         </div>
-        <div class="grid grid-cols-3 gap-2 pt-5">
-          <RouterLink to="/form" class="flex flex-col items-center text-center">
-            <span
-              class="mb-1.5 h-13 w-13 sm:h-15 sm:w-15 rounded-full bg-primary flex justify-center items-center"
-            >
-              <font-awesome-icon
-                icon="clipboard-list"
-                class="text-lg sm:text-xl text-accent-content"
-              />
-            </span>
-            <span class="whitespace-nowrap text-[11px] font-medium text-base-content"
-              >Form Laporan</span
-            >
-          </RouterLink>
-
-          <RouterLink to="/laporan" class="flex flex-col items-center text-center">
-            <span
-              class="mb-1.5 h-13 w-13 sm:h-15 sm:w-15 rounded-full bg-primary flex justify-center items-center"
-            >
-              <font-awesome-icon icon="chart-line" class="text-lg sm:text-xl text-accent-content" />
-            </span>
-            <span class="whitespace-nowrap text-[11px] font-medium text-base-content"
-              >Detail Laporan</span
-            >
-          </RouterLink>
-
-          <RouterLink to="/surat" class="flex flex-col items-center text-center">
-            <span
-              class="mb-1.5 h-13 w-13 sm:h-15 sm:w-15 rounded-full bg-primary flex justify-center items-center"
-            >
-              <font-awesome-icon icon="briefcase" class="text-lg sm:text-xl text-accent-content" />
-            </span>
-            <span class="whitespace-nowrap text-[11px] font-medium text-base-content"
-              >Surat Tugas</span
-            >
-          </RouterLink>
+        <div class="flex justify-between items-center gap-2 pt-5 px-4">
+          <DashboardNavigation to="/form" icon="clipboard-list" label="Form Laporan" />
+          <DashboardNavigation to="/laporan" icon="chart-line" label="Detail Laporan" />
+          <!-- <DashboardNavigation to="/surat" icon="briefcase" label="Surat Tugas" /> -->
         </div>
       </div>
     </section>
