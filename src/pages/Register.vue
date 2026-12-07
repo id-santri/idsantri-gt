@@ -3,7 +3,6 @@ import Auth from '@/model/Auth'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue3-toastify'
-import 'vue3-toastify/dist/index.css'
 
 const id_gt = ref('')
 const otp_request = ref('')

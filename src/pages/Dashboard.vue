@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted } from 'vue'
-import Header from '@/components/Header.vue'
+import Header from '@/components/HeaderPage.vue'
 
 import { useLaporanStore, useRekapLaporan } from '../stores/data'
 import CardGT from '@/components/CardGT.vue'
