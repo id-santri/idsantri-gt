@@ -47,7 +47,7 @@ onMounted(async () => {
     {{ sudahLapor }}
   </pre> -->
   <Header />
-  <LoadingIndicator v-if="loading" />
+  <!-- <LoadingIndicator v-if="loading" /> -->
   <main class="flex items-center justify-center bg-base-100 text-ugt-ink">
     <section
       class="bg-linear-to-b from-green-900 to-green-500 relative mx-auto h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-hidden"

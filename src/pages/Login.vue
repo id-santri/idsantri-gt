@@ -244,7 +244,7 @@ const handleLogin = async () => {
 
         <!-- Input Kode OTP (Tetap memakai v-show="isEmailSent") -->
         <div v-show="isEmailSent">
-          <label class="mb-2 block text-left text-sm font-bold text-gray-800">
+          <label class="mb-2 block text-left text-sm font-bold text-base-content">
             Masukkan Kode OTP
           </label>
           <div class="relative flex items-center">
