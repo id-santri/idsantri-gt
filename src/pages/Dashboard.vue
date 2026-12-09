@@ -76,7 +76,7 @@ onMounted(async () => {
       ></div> -->
       <!-- Wrapper Kartu Rekap Berlapis -->
       <div
-        class="relative z-10 mx-auto w-full flex-1 flex flex-col justify-center px-5 mt-10 text-center"
+        class="relative z-10 mx-auto w-full flex-1 flex flex-col justify-center px-5 mt-15 text-center"
       >
         <!-- Lapisan Belakang (Efek Tumpukan Kartu Kuning Transparan) -->
         <div
