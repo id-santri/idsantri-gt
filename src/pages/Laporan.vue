@@ -1,11 +1,11 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { useRekapLaporan } from '../stores/rekap'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'
+import TombolKembali from '@/components/TombolKembali.vue'
 
 const route = useRoute()
-const router = useRouter()
 const store = useRekapLaporan()
 const loading = ref(false)
 
@@ -120,20 +120,7 @@ const formatTanggal = (tanggal) => {
       >
         <!-- Header & Tombol Kembali -->
         <div class="flex justify-between items-center gap-3 w-full">
-          <button
-            @click="router.back()"
-            type="button"
-            class="bg-primary hover:bg-[#152a21] text-white text-[clamp(10px,2cqw,12px)] font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition duration-200 cursor-pointer"
-          >
-            <svg xmlns="http://w3.org" viewBox="0 0 20 20" fill="currentColor" class="size-4">
-              <path
-                fill-rule="evenodd"
-                d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
-                clip-rule="evenodd"
-              />
-            </svg>
-            Kembali
-          </button>
+          <TombolKembali/>
           <h2 class="text-lg font-bold text-base-content">Detail Laporan</h2>
         </div>
 

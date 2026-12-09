@@ -146,7 +146,7 @@ onMounted(async () => {
         <div class="flex justify-between items-center gap-2 pt-5 px-4">
           <DashboardNavigation to="/form" icon="clipboard-list" label="Form" />
           <DashboardNavigation to="/laporan" icon="chart-line" label="Detail Laporan" />
-          <DashboardNavigation to="/surat" icon="briefcase" label="Sertifikat" />
+          <DashboardNavigation to="/sertifikat" icon="briefcase" label="Sertifikat" />
         </div>
       </div>
     </section>

@@ -1,20 +1,25 @@
 <script setup>
-import { ref } from 'vue'
-import { dataGuruTugas } from '../stores/data'
-import { useRouter } from 'vue-router'
+import { ref, onMounted } from 'vue'
+import loadingIndicator from '@/components/LoadingIndicator.vue'
+import TombolKembali from '@/components/TombolKembali.vue'
 
-const router = useRouter()
-const data = dataGuruTugas()
+const loading = ref(false)
 
 const idGt = ref('1448001')
 const nama = ref('KH. Karom')
-const umur = ref('')
-const alamat = ref('Jl. Merdeka No. 123 Kota Contoh, Provinsi Contoh, 12345')
-const tahunAjaran = ref('1448-1449 H')
+
+onMounted(async () => {
+  loading.value = true
+  // Simulasi loading
+  setTimeout(() => {
+    loading.value = false
+  }, 1000)
+})
 </script>
 
 <template>
   <section>
+    <loadingIndicator v-if="loading" />
     <div
       class="relative mx-auto my-0 flex max-w-109.5 flex-col justify-between overflow-hidden bg-linear-to-b from-green-900 to-green-500 font-sans shadow-xl"
     >
@@ -47,22 +52,7 @@ const tahunAjaran = ref('1448-1449 H')
         >
           <!-- HEADER -->
           <div class="flex justify-between items-center w-full">
-            <div class="flex items-baseline">
-              <button
-                @click="router.back()"
-                type="button"
-                class="bg-primary hover:bg-[#152a21] text-white text-[clamp(10px,2cqw,12px)] font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition duration-200 cursor-pointer"
-              >
-                <svg xmlns="http://w3.org" viewBox="0 0 20 20" fill="currentColor" class="size-4">
-                  <path
-                    fill-rule="evenodd"
-                    d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-                Kembali
-              </button>
-            </div>
+            <TombolKembali />
             <!-- <h2 class="text-lg font-bold text-base-content"">Rekap Laporan</h2> -->
           </div>
           <!-- ID Card Relatif -->

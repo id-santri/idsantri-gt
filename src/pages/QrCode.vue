@@ -2,34 +2,16 @@
 import { ref, computed } from 'vue'
 import { dataGuruTugas } from '../stores/data'
 import QrcodeVue from 'qrcode.vue'
+import TombolKembali from '@/components/TombolKembali.vue'
 
 const data = dataGuruTugas()
-const idGuru = ref(data.detailData.id || '')
-const namaGuru = ref(data.detailData.nama || '')
-const umurGuru = ref(data.detailData.umur || '')
-const tahunAjaranGuru = ref(data.detailData.th_ajaran_h || '')
-const tempatTugasGuru = ref(data.detailData.pjgt_nama_lembaga || '')
-const alamatGuru = ref(data.detailData.alamat_pendek || '')
-const img = ref(data.detailData.image_url || '')
+
 const qrSize = ref(200)
 
 // Menggunakan optional chaining yang aman untuk mengambil ID guru
 const dataId = computed(() => {
   return data.detailData.id.toString() || ''
 })
-
-// Gambar default jika user belum mengunggah foto
-const defaultImage = 'https://unsplash.com'
-const avatarUrl = ref(defaultImage)
-
-// Handler untuk membaca file yang diunggah
-const handleImageUpload = (event) => {
-  const file = event.target.files[0]
-  if (file) {
-    // Membuat URL sementara untuk preview gambar (lebih cepat & efisien dibanding FileReader)
-    avatarUrl.value = URL.createObjectURL(file)
-  }
-}
 </script>
 
 <template>
@@ -65,7 +47,13 @@ const handleImageUpload = (event) => {
           <div
             class="card min-h-screen pt-3 px-2.5 relative bg-base-200 rounded-3xl w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col items-center sm:items-start gap-6 font-san"
           >
-            <h2 class="mb-4 text-lg font-bold text-base-content text-center">QR Code Guru Tugas</h2>
+            <!-- HEADER -->
+            <div class="flex justify-between items-center w-full">
+              <TombolKembali />
+              <h2 class="mb-4 text-lg font-bold text-base-content text-center">
+                QR Code Guru Tugas
+              </h2>
+            </div>
 
             <!-- Area Tampilan QR Code -->
             <div
