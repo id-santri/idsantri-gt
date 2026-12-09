@@ -51,11 +51,13 @@ onMounted(async () => {
           class="card min-h-screen pt-3 px-2.5 pb-17 mb-6 relative bg-base-200 rounded-3xl w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col items-center sm:items-start gap-6 font-san"
         >
           <!-- HEADER -->
-          <div class="flex justify-between items-center w-full">
-            <div class="flex items-baseline">
-              <TombolKembali />
+          <div class="flex justify-between items-center gap-3 w-full">
+            <TombolKembali />
+            <div
+              class="w-full text-center bg-base-100 px-4 py-2 rounded-lg border border-dashed border-gray-300"
+            >
+              <h2>Rekap Laporan</h2>
             </div>
-            <h2 class="text-lg font-bold text-base-content">Rekap Laporan</h2>
           </div>
 
           <!-- LIST KARTU LAPORAN -->
