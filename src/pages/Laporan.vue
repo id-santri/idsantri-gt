@@ -1,32 +1,41 @@
 <script setup>
-import { computed, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-
-import { useRekapLaporan } from '../stores/data'
+import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { useRekapLaporan } from '../stores/rekap'
+import LoadingIndicator from '@/components/LoadingIndicator.vue'
+import TombolKembali from '@/components/TombolKembali.vue'
 
 const route = useRoute()
-const router = useRouter()
 const store = useRekapLaporan()
+const loading = ref(false)
 
 // Ambil data detail dari state detailLaporan di store
 const detail = computed(() => store.detailLaporan)
 
 // Fungsi untuk memuat detail laporan
 const muatDetail = async () => {
-  if (route.params.id) {
-    // 1. Jika dibuka dari Rekap (/laporan/3), fetch detail berdasarkan ID
-    await store.getDetailLaporan(route.params.id)
-  } else {
-    // 2. Jika dibuka dari Dashboard (/laporan) tanpa ID, cari ID terbaru dulu
-    if (!store.daftarLaporan || store.daftarLaporan.length === 0) {
-      await store.getTotalLaporan()
+  try {
+    loading.value = true
+    if (route.params.id) {
+      // Jika dibuka dari Rekap (/laporan/3), fetch detail berdasarkan ID
+      await store.getDetailLaporan(route.params.id)
+    } else {
+      // Jika dibuka dari Dashboard (/laporan) tanpa ID, cari ID terbaru dulu
+      if (!store.daftarLaporan || store.daftarLaporan.length === 0) {
+        await store.getTotalLaporan()
+      }
+      const validList = store.daftarLaporan.filter((item) => item.id !== null)
+      if (validList.length > 0) {
+        const terbaru = [...validList].sort((a, b) => b.id - a.id)[0]
+        await store.getDetailLaporan(terbaru.id)
+      }
     }
-    const validList = store.daftarLaporan.filter((item) => item.id !== null)
-    if (validList.length > 0) {
-      const terbaru = [...validList].sort((a, b) => b.id - a.id)[0]
-      await store.getDetailLaporan(terbaru.id)
-    }
+  } catch (error) {
+    console.error('Gagal memuat detail laporan:', error)
+  } finally {
+    loading.value = false
   }
+  
 }
 
 // Jalankan saat halaman pertama kali dibuka
@@ -77,27 +86,41 @@ const formatTanggal = (tanggal) => {
 </script>
 
 <template>
-  <section class="mx-auto min-h-screen max-w-106.5 bg-base-100 pb-12 pt-6">
-    <div class="px-2.5 pb-5 pt-3.25">
+  <section ">
+    <LoadingIndicator v-if="loading" />
+    <div
+      class="relative mx-auto my-0 flex max-w-109.5 flex-col justify-between overflow-hidden bg-linear-to-b from-green-900 to-green-500 font-sans shadow-xl"
+    >
+     <!-- 🎨 Dekorasi Motif Lingkaran Latar Belakang -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+        <!-- Lingkaran Kuning Kiri Atas -->
+
+        <div
+          class="absolute -top-24 -left-20 h-68 w-68 rounded-full border-26 opacity-50 border-[#c8d831]/85"
+        ></div>
+
+        <!-- Lingkaran Besar Hijau Muda Tengah -->
+        <div
+          class="absolute bottom-90 right-1/2 -translate-x-1/4 h-42 w-42 rounded-full bg-[#389b48]/45"
+        ></div>
+
+        <!-- Lingkaran Kuning Kanan Atas -->
+        <div
+          class="absolute -top-1 -right-24 h-34 w-34 rounded-full border-24 border-[#c8d831]/85"
+        ></div>
+
+        <!-- Lengkungan Hijau Gelap Bawah Kanan -->
+        <div class="absolute top-36 -right-14 h-44 w-44 rounded-full bg-green-950/30"></div>
+      </div>
       <div
-        class="card p-2.5 min-h-screen pt-10 pb-20 mt-7 mb-6 relative bg-base-200 rounded-3xl w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col items-center sm:items-start gap-6 font-san"
+        class="relative z-10 mt-20 pt-3 px-2.5 pb-17 rounded-t-2xl bg-primary-content  shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
+      >
+      <div
+        class="card p-2.5 min-h-screen  pb-20 mb-6 relative bg-base-200 rounded-3xl w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col items-center sm:items-start gap-6 font-san"
       >
         <!-- Header & Tombol Kembali -->
         <div class="flex justify-between items-center gap-3 w-full">
-          <button
-            @click="router.back()"
-            type="button"
-            class="bg-primary hover:bg-[#152a21] text-white text-[clamp(10px,2cqw,12px)] font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition duration-200 cursor-pointer"
-          >
-            <svg xmlns="http://w3.org" viewBox="0 0 20 20" fill="currentColor" class="size-4">
-              <path
-                fill-rule="evenodd"
-                d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
-                clip-rule="evenodd"
-              />
-            </svg>
-            Kembali
-          </button>
+          <TombolKembali/>
           <h2 class="text-lg font-bold text-base-content">Detail Laporan</h2>
         </div>
 
@@ -381,6 +404,7 @@ const formatTanggal = (tanggal) => {
         <div v-else class="bg-base-100 p-8 rounded-xl text-center shadow-sm">
           <p class="text-sm text-gray-500">Data laporan tidak ditemukan atau sedang dimuat...</p>
         </div>
+      </div>
       </div>
     </div>
   </section>

@@ -1,119 +1,138 @@
 <script setup>
-import { useLaporanStore, useRekapLaporan } from '../stores/data'
+import { useRekapLaporan } from '../stores/rekap'
 import { useRouter } from 'vue-router'
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { formatTanggal } from '@/utils/format'
+import LoadingIndicator from '@/components/LoadingIndicator.vue'
+import TombolKembali from '@/components/TombolKembali.vue'
 
-const store = useLaporanStore()
 const rekapStore = useRekapLaporan()
 const router = useRouter()
+const loading = ref(false) // Tambahkan state loading untuk menampilkan indikator saat memuat data
 
 onMounted(async () => {
+  loading.value = true // Tampilkan indikator loading saat memuat data
   await rekapStore.getTotalLaporan()
+  loading.value = false // Sembunyikan indikator loading setelah selesai
 })
 </script>
 
 <template>
-  <section class="mx-auto min-h-screen max-w-106.5 bg-base-300 pb-12 pt-6">
-    <div class="px-0.5 pb-5 pt-3.25">
+  <section>
+    <LoadingIndicator v-if="loading" />
+    <div
+      class="relative mx-auto my-0 flex max-w-109.5 flex-col justify-between overflow-hidden bg-linear-to-b from-green-900 to-green-500 font-sans shadow-xl"
+    >
+      <!-- 🎨 Dekorasi Motif Lingkaran Latar Belakang -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+        <!-- Lingkaran Kuning Kiri Atas -->
+
+        <div
+          class="absolute -top-24 -left-20 h-68 w-68 rounded-full border-26 opacity-50 border-[#c8d831]/85"
+        ></div>
+
+        <!-- Lingkaran Besar Hijau Muda Tengah -->
+        <div
+          class="absolute bottom-90 right-1/2 -translate-x-1/4 h-42 w-42 rounded-full bg-[#389b48]/45"
+        ></div>
+
+        <!-- Lingkaran Kuning Kanan Atas -->
+        <div
+          class="absolute -top-1 -right-24 h-34 w-34 rounded-full border-24 border-[#c8d831]/85"
+        ></div>
+
+        <!-- Lengkungan Hijau Gelap Bawah Kanan -->
+        <div class="absolute top-36 -right-14 h-44 w-44 rounded-full bg-green-950/30"></div>
+      </div>
       <div
-        class="card p-2.5 min-h-screen pt-10 pb-20 mt-3 mb-6 relative bg-base-100 rounded-3xl w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col items-center sm:items-start gap-6 font-san"
+        class="relative z-10 mt-20 pt-3 px-2.5 pb-17 rounded-t-2xl bg-primary-content shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
       >
-        <!-- HEADER -->
-        <h1 class="text-[clamp(16px,4cqw,24px)] font-bold text-base-content">Rekap Laporan</h1>
-        <div class="flex justify-between items-center mb-6 w-full">
-          <div class="flex items-baseline">
-            <button
-              @click="router.back()"
-              type="button"
-              class="bg-primary hover:bg-[#152a21] text-white text-[clamp(10px,2cqw,12px)] font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition duration-200 cursor-pointer"
-            >
-              <svg xmlns="http://w3.org" viewBox="0 0 20 20" fill="currentColor" class="size-4">
-                <path
-                  fill-rule="evenodd"
-                  d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-              Kembali
-            </button>
+        <div
+          class="card min-h-screen pt-3 px-2.5 pb-17 mb-6 relative bg-base-200 rounded-3xl w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col items-center sm:items-start gap-6 font-san"
+        >
+          <!-- HEADER -->
+          <div class="flex justify-between items-center w-full">
+            <div class="flex items-baseline">
+              <TombolKembali />
+            </div>
+            <h2 class="text-lg font-bold text-base-content">Rekap Laporan</h2>
           </div>
-        </div>
 
-        <!-- LIST KARTU LAPORAN -->
-        <div class="space-y-3 w-full">
-          <div
-            v-for="(item, index) in rekapStore.daftarLaporan"
-            :key="index"
-            class="flex items-stretch border border-base-content rounded-xl overflow-hidden shadow-sm"
-          >
-            <!-- Badge Angka Index/ID -->
+          <!-- LIST KARTU LAPORAN -->
+          <div class="space-y-3 w-full">
             <div
-              :class="
-                item.id == null && item.locked === true
-                  ? 'bg-red-500'
-                  : item.id == null
-                    ? 'bg-yellow-500'
-                    : item.locked === true && item.id !== null
-                      ? 'bg-green-900'
-                      : 'bg-green-600'
-              "
-              class="w-[12%] max-w-[56px] min-w-[40px] text-white flex items-center justify-center font-bold text-[clamp(14px,3cqw,18px)] flex-shrink-0"
+              v-for="(item, index) in rekapStore.daftarLaporan"
+              :key="index"
+              class="flex items-stretch border border-base-content rounded-xl overflow-hidden shadow-sm"
             >
-              {{ item.laporan_ke }}
-            </div>
-
-            <!-- Isi Konten Laporan -->
-            <div class="flex-1 p-3 flex justify-between items-center bg-base-100 min-w-0">
-              <div class="truncate pr-4">
-                <h3 class="font-bold text-base-content text-[clamp(12px,2.5cqw,16px)] truncate">
-                  Laporan Bulan: {{ item.bulan_hijri }}
-                </h3>
-                <p class="text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-0.5 truncate">
-                  Tanggal Lapor : {{ formatTanggal(item.tgl_lapor) || 'Belum lapor' }}
-                </p>
+              <!-- Badge Angka Index/ID -->
+              <div
+                :class="
+                  item.id == null && item.locked === true
+                    ? 'bg-red-500'
+                    : item.id == null
+                      ? 'bg-yellow-500'
+                      : item.locked === true && item.id !== null
+                        ? 'bg-green-900'
+                        : 'bg-green-600'
+                "
+                class="w-[12%] max-w-[56px] min-w-[40px] text-white flex items-center justify-center font-bold text-[clamp(14px,3cqw,18px)] flex-shrink-0"
+              >
+                {{ item.laporan_ke }}
               </div>
-              <div class="flex flex-wrap gap-2 items-end justify-end">
-                <!-- Tombol Edit -->
-                <RouterLink
-                  v-if="item.locked === false && item.id"
-                  :to="`/form/${item.id}`"
-                  class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
-                >
-                  Edit
-                </RouterLink>
-                <!-- Tombol Detail -->
-                <RouterLink
-                  v-if="item.id"
-                  :to="`/laporan/${item.id}`"
-                  class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
-                >
-                  Detail
-                </RouterLink>
-                <!-- Tombol Tambah -->
-                <RouterLink
-                  :to="`/form/${item.config_id}?mode=tambah`"
-                  v-if="item.id === null && item.locked === false"
-                  class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
-                >
-                  Tambah
-                </RouterLink>
+
+              <!-- Isi Konten Laporan -->
+              <div class="flex-1 p-3 flex justify-between items-center bg-base-100 min-w-0">
+                <div class="truncate pr-4">
+                  <h3 class="font-bold text-base-content text-[clamp(12px,2.5cqw,16px)] truncate">
+                    Laporan Bulan: {{ item.bulan_hijri }}
+                  </h3>
+                  <p class="text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-0.5 truncate">
+                    Tanggal Lapor : {{ formatTanggal(item.tgl_lapor) || 'Belum lapor' }}
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2 items-end justify-end">
+                  <!-- Tombol Edit -->
+                  <RouterLink
+                    v-if="item.locked === false && item.id"
+                    :to="`/form/${item.id}`"
+                    class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
+                  >
+                    Edit
+                  </RouterLink>
+                  <!-- Tombol Detail -->
+                  <RouterLink
+                    v-if="item.id"
+                    :to="`/laporan/${item.id}`"
+                    class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
+                  >
+                    Detail
+                  </RouterLink>
+                  <!-- Tombol Tambah -->
+                  <RouterLink
+                    :to="`/form/${item.config_id}?mode=tambah`"
+                    v-if="item.id === null && item.locked === false"
+                    class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
+                  >
+                    Tambah
+                  </RouterLink>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div>
-          <p class="text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-3">
-            Keterangan warna:
-          </p>
-          <ul
-            class="list-disc list-inside text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-1"
-          >
-            <li class="text-green-900">HIJAU TUA : sudah dilaporkan & sudah terkunci</li>
-            <li class="text-green-600">HIJAU MUDA : sudah dilaporkan & belum terkunci</li>
-            <li class="text-yellow-500">KUNING : belum dilaporkan & belum terkunci</li>
-            <li class="text-red-500">MERAH : belum dilaporkan & sudah terkunci</li>
-          </ul>
+          <div>
+            <p class="text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-3">
+              Keterangan warna:
+            </p>
+            <ul
+              class="list-disc list-inside text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-1"
+            >
+              <li class="text-green-900">HIJAU TUA : sudah dilaporkan & sudah terkunci</li>
+              <li class="text-green-600">HIJAU MUDA : sudah dilaporkan & belum terkunci</li>
+              <li class="text-yellow-500">KUNING : belum dilaporkan & belum terkunci</li>
+              <li class="text-red-500">MERAH : belum dilaporkan & sudah terkunci</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

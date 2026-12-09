@@ -2,7 +2,7 @@
 import Auth from '@/model/Auth'
 import { ref, onMounted } from 'vue'
 // import ThemeToggle from './ThemeToggle.vue'
-import { useThemeStore } from '../stores/data'
+import { useThemeStore } from '../stores/theme'
 import { useRouter } from 'vue-router'
 import config from '@/config'
 
@@ -48,7 +48,7 @@ const triggerLogout = () => {
       <div class="flex items-center gap-2">
         <RouterLink to="/dashboard" class="flex items-center gap-2">
           <img
-            src="../assets/logo-s.png"
+            src="../assets/logo-bg.png"
             class="flex h-8.75 w-8.75 items-center justify-center rounded-[7px] bg-primary-content text-[12px] font-black text-[#1e4032]"
           />
         </RouterLink>

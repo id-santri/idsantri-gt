@@ -1,10 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Form from '@/pages/Form.vue'
 import Dashboard from '@/pages/Dashboard.vue'
-import GuruTugas from '@/pages/GuruTugas.vue'
+import QrCode from '@/pages/QrCode.vue'
 import Pjgt from '@/pages/Pjgt.vue'
 import Laporan from '@/pages/Laporan.vue'
-import Surat from '@/pages/Surat.vue'
+import Sertifikat from '@/pages/Sertifikat.vue'
 import Rekap from '@/pages/Rekap.vue'
 import Login from '@/pages/Login.vue'
 import Register from '@/pages/Register.vue'
@@ -31,9 +31,9 @@ const router = createRouter({
           component: Form,
         },
         {
-          path: '/gt',
-          name: 'guru-tugas',
-          component: GuruTugas,
+          path: '/qr',
+          name: 'qr-code',
+          component: QrCode,
         },
         {
           path: '/pjgt',
@@ -46,9 +46,9 @@ const router = createRouter({
           component: Laporan,
         },
         {
-          path: '/surat',
-          name: 'surat',
-          component: Surat,
+          path: '/sertifikat',
+          name: 'sertifikat',
+          component: Sertifikat,
         },
         {
           path: '/rekap',

@@ -39,7 +39,7 @@ import MainNavigation from './MainNavigation.vue'
         <MainNavigation to="/dashboard" icon="fa-solid fa-house" label="Beranda" />
 
         <!-- Tombol 2: Guru Tugas / GT (Jalur '/gt') -->
-        <RouterLink to="/gt" class="flex items-center justify-center no-underline -mt-8.5">
+        <RouterLink to="/qr" class="flex items-center justify-center no-underline -mt-8.5">
           <div
             class="w-15.5 h-15.5 rounded-full bg-linear-to-b from-[#34A853] to-[#1B5E20] flex items-center justify-center shadow-[0_6px_16px_rgba(46,125,50,0.45)] transition-transform active:scale-95"
           >
