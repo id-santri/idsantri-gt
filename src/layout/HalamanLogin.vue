@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useThemeStore } from '@/stores/data'
+import { useThemeStore } from '@/stores/theme'
 const themeStore = useThemeStore()
 
 onMounted(() => {

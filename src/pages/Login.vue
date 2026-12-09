@@ -5,13 +5,11 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue3-toastify'
 import { dataGuruTugas } from '@/stores/data' // 1. Import store Anda
-import { useLaporanStore } from '@/stores/data' // 1. Import store Anda
 import config from '@/config'
 import LoadingCard from '@/components/LoadingCard.vue'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'
 
 const guruStore = dataGuruTugas() // 2. Inisialisasi store
-const laporanStore = useLaporanStore() // 2. Inisialisasi store
 
 const email = ref('')
 const otp_verify = ref('')

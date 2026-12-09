@@ -1,19 +1,18 @@
 <script setup>
 // // BARU
 import { ref, reactive, computed, onMounted } from 'vue'
-import { useLaporanStore, dataGuruTugas } from '@/stores/data'
+import { dataGuruTugas } from '@/stores/data'
+import { useLaporanStore } from '@/stores/laporan'
 import { toast } from 'vue3-toastify'
 import FormTingkatKelas from '@/components/FormTingkatKelas.vue'
 import Bisyarah from '@/components/BisyarahInput.vue'
 import RatingBintang from '@/components/RatingBintang.vue'
 import { useRouter, useRoute } from 'vue-router'
-// import { useRekapStore } from '@/stores/data'
 
 const laporanStore = useLaporanStore()
 const guruStore = dataGuruTugas()
 const router = useRouter()
 const route = useRoute()
-// const rekapStore = useRekapStore()
 
 // Kunci dropdown jika ada parameter ID di URL (baik mode Tambah dari Rekap maupun Edit)
 const isConfigLocked = computed(() => Boolean(route.params.id))
@@ -173,9 +172,9 @@ const handleSubmitLaporan = async () => {
         <div class="absolute top-36 -right-14 h-44 w-44 rounded-full bg-green-950/30"></div>
       </div>
       <div
-        class=" relative z-10 mt-20 rounded-t-2xl bg-primary-content pb-24 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
+        class="relative z-10 mt-20 rounded-t-2xl bg-primary-content pb-24 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
       >
-        <div class="px-2.5 pb-5 ">
+        <div class="px-2.5 pb-5">
           <!-- Form Baru -->
 
           <form class="mt-3 space-y-2.5" @submit.prevent="handleSubmitLaporan">

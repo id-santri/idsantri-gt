@@ -2,14 +2,13 @@
 import { computed, onMounted, ref } from 'vue'
 import Header from '@/components/HeaderPage.vue'
 
-import { useLaporanStore, useRekapLaporan } from '../stores/data'
+import { useRekapLaporan } from '../stores/rekap'
 import CardGT from '@/components/CardGT.vue'
 import Laporan from '@/model/Laporan'
 import { notifyError } from '@/utils/notify'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'
 import DashboardNavigation from '@/components/DashboardNavigation.vue'
 
-const store = useLaporanStore()
 const rekapStore = useRekapLaporan()
 const loading = ref(false)
 const laporan = ref([])
@@ -47,7 +46,6 @@ onMounted(async () => {
     {{ sudahLapor }}
   </pre> -->
   <Header />
-  <!-- <LoadingIndicator v-if="loading" /> -->
   <main class="flex items-center justify-center bg-base-100 text-ugt-ink">
     <section
       class="bg-linear-to-b from-green-900 to-green-500 relative mx-auto h-dvh max-w-109.5 w-full flex flex-col justify-between overflow-hidden"
@@ -84,10 +82,11 @@ onMounted(async () => {
         <div
           class="rounded-3xl bg-[#d8e85b]/40 flex flex-col justify-end pb-6 backdrop-blur-sm shadow-lg"
         >
+          <LoadingIndicator v-if="loading" />
           <!-- Kartu Utama Kuning -->
           <RouterLink
             to="/rekap"
-            class="relative overflow-hidden flex items-center justify-between rounded-[20px] dashboard-gradient-card p-5 text-left shadow-md transition-transform active:scale-95"
+            class="relative overflow-hidden flex items-center justify-between rounded-[20px] bg-[#a2cb1c] p-5 text-left shadow-md transition-transform active:scale-95"
           >
             <img
               src="@/assets/mds.png"
@@ -98,10 +97,10 @@ onMounted(async () => {
               <!-- Bagian Angka & Lingkaran Progress -->
               <div class="flex items-center gap-3">
                 <div
-                  class="relative flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#234737]/20 border-t-[#234737] border-r-[#234737]"
+                  class="relative flex h-21 w-21 items-center justify-center rounded-full border-8 border-[#234737]/20 border-t-[#234737] border-r-[#234737]"
                 >
                   <span class="text-[32px] font-black leading-none text-[#234737]">
-                    {{ laporan.length }}/{{ sudahLapor.length }}
+                    {{ sudahLapor.length }}/{{ laporan.length }}
                   </span>
                 </div>
 
@@ -145,9 +144,9 @@ onMounted(async () => {
           <CardGT />
         </div>
         <div class="flex justify-between items-center gap-2 pt-5 px-4">
-          <DashboardNavigation to="/form" icon="clipboard-list" label="Form Laporan" />
+          <DashboardNavigation to="/form" icon="clipboard-list" label="Form" />
           <DashboardNavigation to="/laporan" icon="chart-line" label="Detail Laporan" />
-          <!-- <DashboardNavigation to="/surat" icon="briefcase" label="Surat Tugas" /> -->
+          <DashboardNavigation to="/surat" icon="briefcase" label="Sertifikat" />
         </div>
       </div>
     </section>

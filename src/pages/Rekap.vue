@@ -1,10 +1,9 @@
 <script setup>
-import { useLaporanStore, useRekapLaporan } from '../stores/data'
+import {  useRekapLaporan } from '../stores/rekap'
 import { useRouter } from 'vue-router'
 import { onMounted } from 'vue'
 import { formatTanggal } from '@/utils/format'
 
-const store = useLaporanStore()
 const rekapStore = useRekapLaporan()
 const router = useRouter()
 

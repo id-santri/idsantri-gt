@@ -2,7 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useRekapLaporan } from '../stores/data'
+import { useRekapLaporan } from '../stores/rekap'
 
 const route = useRoute()
 const router = useRouter()

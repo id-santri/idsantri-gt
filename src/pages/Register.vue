@@ -189,11 +189,11 @@ const handleRegister = async () => {
               </svg>
             </span>
             <input
-              v-model="otp"
+              v-model="otp_request"
               type="text"
               inputmode="numeric"
               pattern="[0-9]*"
-              @input="otp = otp.replace(/\D/g, '')"
+              @input="otp_request = otp_request.replace(/\D/g, '')"
               required
               placeholder="Masukkan Kode OTP"
               class="w-full rounded-xl border border-transparent bg-base-300 py-2.5 pr-4 pl-10 text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"

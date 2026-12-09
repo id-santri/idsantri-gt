@@ -2,7 +2,7 @@
 import Auth from '@/model/Auth'
 import { ref, onMounted } from 'vue'
 // import ThemeToggle from './ThemeToggle.vue'
-import { useThemeStore } from '../stores/data'
+import { useThemeStore } from '../stores/theme'
 import { useRouter } from 'vue-router'
 import config from '@/config'
 
