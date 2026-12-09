@@ -1,19 +1,24 @@
 <script setup>
-import {  useRekapLaporan } from '../stores/rekap'
+import { useRekapLaporan } from '../stores/rekap'
 import { useRouter } from 'vue-router'
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { formatTanggal } from '@/utils/format'
+import LoadingIndicator from '@/components/LoadingIndicator.vue'
 
 const rekapStore = useRekapLaporan()
 const router = useRouter()
+const loading = ref(false) // Tambahkan state loading untuk menampilkan indikator saat memuat data
 
 onMounted(async () => {
+  loading.value = true // Tampilkan indikator loading saat memuat data
   await rekapStore.getTotalLaporan()
+  loading.value = false // Sembunyikan indikator loading setelah selesai
 })
 </script>
 
 <template>
   <section>
+    <LoadingIndicator v-if="loading" />
     <div
       class="relative mx-auto my-0 flex max-w-109.5 flex-col justify-between overflow-hidden bg-linear-to-b from-green-900 to-green-500 font-sans shadow-xl"
     >
@@ -62,7 +67,7 @@ onMounted(async () => {
                 Kembali
               </button>
             </div>
-            <h2 class="text-lg font-bold text-base-content"">Rekap Laporan</h2>
+            <h2 class="text-lg font-bold text-base-content">Rekap Laporan</h2>
           </div>
 
           <!-- LIST KARTU LAPORAN -->

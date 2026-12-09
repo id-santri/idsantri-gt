@@ -65,9 +65,7 @@ const handleRegister = async () => {
   // Tambahkan logika API registrasi Anda di sini
 }
 
-// console.log('ID Guru Tugas:', id_gt.value)
-// console.log('Kode OTP:', otp_request.value)
-// console.log('Alamat Email:', email.value)
+
 </script>
 
 <template>

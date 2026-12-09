@@ -1,32 +1,41 @@
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-
 import { useRekapLaporan } from '../stores/rekap'
+import LoadingIndicator from '@/components/LoadingIndicator.vue'
 
 const route = useRoute()
 const router = useRouter()
 const store = useRekapLaporan()
+const loading = ref(false)
 
 // Ambil data detail dari state detailLaporan di store
 const detail = computed(() => store.detailLaporan)
 
 // Fungsi untuk memuat detail laporan
 const muatDetail = async () => {
-  if (route.params.id) {
-    // 1. Jika dibuka dari Rekap (/laporan/3), fetch detail berdasarkan ID
-    await store.getDetailLaporan(route.params.id)
-  } else {
-    // 2. Jika dibuka dari Dashboard (/laporan) tanpa ID, cari ID terbaru dulu
-    if (!store.daftarLaporan || store.daftarLaporan.length === 0) {
-      await store.getTotalLaporan()
+  try {
+    loading.value = true
+    if (route.params.id) {
+      // Jika dibuka dari Rekap (/laporan/3), fetch detail berdasarkan ID
+      await store.getDetailLaporan(route.params.id)
+    } else {
+      // Jika dibuka dari Dashboard (/laporan) tanpa ID, cari ID terbaru dulu
+      if (!store.daftarLaporan || store.daftarLaporan.length === 0) {
+        await store.getTotalLaporan()
+      }
+      const validList = store.daftarLaporan.filter((item) => item.id !== null)
+      if (validList.length > 0) {
+        const terbaru = [...validList].sort((a, b) => b.id - a.id)[0]
+        await store.getDetailLaporan(terbaru.id)
+      }
     }
-    const validList = store.daftarLaporan.filter((item) => item.id !== null)
-    if (validList.length > 0) {
-      const terbaru = [...validList].sort((a, b) => b.id - a.id)[0]
-      await store.getDetailLaporan(terbaru.id)
-    }
+  } catch (error) {
+    console.error('Gagal memuat detail laporan:', error)
+  } finally {
+    loading.value = false
   }
+  
 }
 
 // Jalankan saat halaman pertama kali dibuka
@@ -78,6 +87,7 @@ const formatTanggal = (tanggal) => {
 
 <template>
   <section ">
+    <LoadingIndicator v-if="loading" />
     <div
       class="relative mx-auto my-0 flex max-w-109.5 flex-col justify-between overflow-hidden bg-linear-to-b from-green-900 to-green-500 font-sans shadow-xl"
     >

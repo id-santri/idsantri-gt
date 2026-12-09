@@ -8,11 +8,13 @@ import FormTingkatKelas from '@/components/FormTingkatKelas.vue'
 import Bisyarah from '@/components/BisyarahInput.vue'
 import RatingBintang from '@/components/RatingBintang.vue'
 import { useRouter, useRoute } from 'vue-router'
+import LoadingIndicator from '@/components/LoadingIndicator.vue'
 
 const laporanStore = useLaporanStore()
 const guruStore = dataGuruTugas()
 const router = useRouter()
 const route = useRoute()
+const loading = ref(false) // Tambahkan state loading untuk menampilkan indikator saat memuat data
 
 // Kunci dropdown jika ada parameter ID di URL (baik mode Tambah dari Rekap maupun Edit)
 const isConfigLocked = computed(() => Boolean(route.params.id))
@@ -33,24 +35,17 @@ onMounted(async () => {
   } else if (paramId && paramId !== 'undefined') {
     // MODE EDIT: Ambil data laporan lama berdasarkan item.id
     try {
+      loading.value = true // Tampilkan indikator loading saat memuat data
       const dataLama = await laporanStore.getLaporanById(paramId)
       if (dataLama) {
         Object.assign(laporan, dataLama)
       }
     } catch (error) {
       toast('Gagal memuat data laporan untuk diedit', { type: 'error' })
+    } finally {
+      loading.value = false // Sembunyikan indikator loading setelah selesai
     }
   }
-})
-
-// Mengambil bulan terkini secara otomatis dengan format YYYY-MM
-const currentMonth = computed(() => {
-  const now = new Date()
-  const year = now.getFullYear()
-  // Ditambah 1 karena Januari dimulai dari 0, lalu ditambah 0 di depan jika di bawah 10
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-
-  return `${year}-${month}`
 })
 
 const data = dataGuruTugas()
@@ -128,6 +123,7 @@ const handleSubmitLaporan = async () => {
   const isTambah = route.query.mode === 'tambah'
 
   try {
+    loading.value = true // Tampilkan indikator loading
     if (isTambah || !paramId) {
       // Kirim sebagai laporan baru
       await laporanStore.tambahLaporanBaru(laporan)
@@ -141,12 +137,15 @@ const handleSubmitLaporan = async () => {
     router.push('/rekap') // Sesuaikan dengan path halaman Rekap Anda
   } catch (error) {
     toast(error.message || 'Gagal menyimpan laporan.', { type: 'error' })
+  } finally {
+    loading.value = false // Sembunyikan indikator loading setelah selesai
   }
 }
 </script>
 
 <template>
   <section>
+    <LoadingIndicator v-if="loading" />
     <div
       class="relative mx-auto my-0 flex max-w-109.5 flex-col justify-between overflow-hidden bg-linear-to-b from-green-900 to-green-500 font-sans shadow-xl"
     >
