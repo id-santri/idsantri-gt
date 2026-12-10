@@ -12,7 +12,7 @@ const { loading } = storeToRefs(rekapStore)
 const router = useRouter()
 // const loading = ref(false) // Tambahkan state loading untuk menampilkan indikator saat memuat data
 
-onMounted(rekapStore.getTotalLaporan())
+onMounted(() => rekapStore.getTotalLaporan())
 </script>
 
 <template>
@@ -95,7 +95,7 @@ onMounted(rekapStore.getTotalLaporan())
                   <!-- Tombol Edit -->
                   <RouterLink
                     v-if="item.locked === false && item.id"
-                    :to="`/form/${item.id}`"
+                    :to="`/lapor/${item.id}`"
                     class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
                   >
                     Edit
@@ -110,7 +110,7 @@ onMounted(rekapStore.getTotalLaporan())
                   </RouterLink>
                   <!-- Tombol Tambah -->
                   <RouterLink
-                    :to="`/form/${item.config_id}?mode=tambah`"
+                    :to="`/lapor/${item.config_id}?mode=tambah`"
                     v-if="item.id === null && item.locked === false"
                     class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
                   >

@@ -26,7 +26,7 @@ const router = createRouter({
           component: Dashboard,
         },
         {
-          path: '/form/:id?',
+          path: '/lapor/:id?',
           name: 'form',
           component: Form,
         },

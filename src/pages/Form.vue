@@ -11,6 +11,7 @@ import { useRouter, useRoute } from 'vue-router'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'
 import TombolKembali from '@/components/TombolKembali.vue'
 import OpsiLaporanKegiatan from '@/components/OpsiLaporanKegiatan.vue'
+import LaporanAbsensi from '@/components/LaporanAbsensi.vue'
 
 const laporanStore = useLaporanStore()
 const guruStore = dataGuruTugas()
@@ -56,11 +57,7 @@ const guruFan = ref(data.guruFan)
 const bulanHijri = ref(data.bulanHijri)
 const detailData = ref(data.detailData)
 
-const options = [
-  { label: 'Ya', value: 'Ya' },
-  { label: 'Tidak', value: 'Tidak' },
-  { label: 'Kadang-kadang', value: 'Kadang-kadang' },
-]
+const options = ['Ya', 'Tidak', 'Sesekali']
 console.log(waliKelas.value)
 console.log(guruFan.value)
 console.log(bulanHijri.value)
@@ -286,55 +283,20 @@ const handleSubmitLaporan = async () => {
                 </h2>
 
                 <div class="grid grid-cols-2 gap-3">
-                  <label class="block">
-                    <span class="field-label">Sakit</span>
-                    <input
-                      v-model.number="laporan.absensi.sakit"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Pergi Izin</span>
-                    <input
-                      v-model.number="laporan.absensi.pergi_izin"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Pergi Tanpa Izin</span>
-                    <input
-                      v-model.number="laporan.absensi.pergi_tidak_izin"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Pulang Izin</span>
-                    <input
-                      v-model.number="laporan.absensi.pulang_izin"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Pulang Tanpa Izin</span>
-                    <input
-                      v-model.number="laporan.absensi.pulang_tidak_izin"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
+                  <LaporanAbsensi label="Sakit" v-model.number="laporan.absensi.sakit" />
+                  <LaporanAbsensi label="Pergi Izin" v-model.number="laporan.absensi.pergi_izin" />
+                  <LaporanAbsensi
+                    label="Pergi Tanpa Izin"
+                    v-model.number="laporan.absensi.pergi_tidak_izin"
+                  />
+                  <LaporanAbsensi
+                    label="Pulang Izin"
+                    v-model.number="laporan.absensi.pulang_izin"
+                  />
+                  <LaporanAbsensi
+                    label="Pulang Tanpa Izin"
+                    v-model.number="laporan.absensi.pulang_tidak_izin"
+                  />
                 </div>
               </div>
 
@@ -358,58 +320,27 @@ const handleSubmitLaporan = async () => {
                 </h2>
 
                 <div class="grid grid-cols-1 gap-2.5">
-                  <!-- <label class="block">
-                    <span class="field-label">Mengajar Al-Qur'an</span>
-                    <select
-                      v-model="laporan.kegiatan_tambahan.quran"
-                      class="select select-sm field-select bg-base-100 w-full"
-                    >
-                      <option value="" disabled>-- Pilih --</option>
-                      <option value="Ya">Ya</option>
-                      <option value="Tidak">Tidak</option>
-                    </select>
-                  </label> -->
                   <OpsiLaporanKegiatan
                     v-model="laporan.kegiatan_tambahan.quran"
                     label="Mengajar al-Quran"
                     :options="options"
                   />
 
-                  <label class="block">
-                    <span class="field-label">Mengajar Kitab</span>
-                    <select
-                      v-model="laporan.kegiatan_tambahan.kitab"
-                      class="select select-sm field-select bg-base-100 w-full"
-                    >
-                      <option value="" disabled>-- Pilih --</option>
-                      <option value="Ya">Ya</option>
-                      <option value="Tidak">Tidak</option>
-                    </select>
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Imam Maktubah</span>
-                    <select
-                      v-model="laporan.kegiatan_tambahan.imam_maktubah"
-                      class="select select-sm field-select bg-base-100 w-full"
-                    >
-                      <option value="" disabled>-- Pilih --</option>
-                      <option value="Ya">Ya</option>
-                      <option value="Tidak ">Tidak</option>
-                    </select>
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Imam Jumat</span>
-                    <select
-                      v-model="laporan.kegiatan_tambahan.imam_jumat"
-                      class="select select-sm field-select bg-base-100 w-full"
-                    >
-                      <option value="" disabled>-- Pilih --</option>
-                      <option value="Ya">Ya</option>
-                      <option value="Tidak ">Tidak</option>
-                    </select>
-                  </label>
+                  <OpsiLaporanKegiatan
+                    v-model="laporan.kegiatan_tambahan.kitab"
+                    label="Mengajar Kitab"
+                    :options="options"
+                  />
+                  <OpsiLaporanKegiatan
+                    v-model="laporan.kegiatan_tambahan.imam_maktubah"
+                    label="Imam Maktubah"
+                    :options="options"
+                  />
+                  <OpsiLaporanKegiatan
+                    v-model="laporan.kegiatan_tambahan.imam_jumat"
+                    label="Imam Jumat"
+                    :options="options"
+                  />
                 </div>
               </div>
             </div>

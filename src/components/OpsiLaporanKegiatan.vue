@@ -21,7 +21,7 @@ const kegiatan = defineModel({
     <span class="field-label">{{ label }}</span>
     <select v-model="kegiatan" class="select select-sm field-select bg-base-100 w-full">
       <option value="" disabled>-- Pilih --</option>
-      <option v-for="item in options" :key="item" :value="item.value">{{ item.label }}</option>
+      <option v-for="item in options" :key="item" :value="item">{{ item }}</option>
     </select>
   </label>
 </template>
