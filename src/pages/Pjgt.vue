@@ -17,18 +17,19 @@ const getDataPjgt = async () => {
   try {
     loading.value = true
     const response = await Profile.get()
-    const dataApi = response.data?.pjgt || response.data?.data?.pjgt || {}
+    // const dataGtApi = response.data?.pjgt || response.data?.data?.pjgt || {}
+    const dataPjgtApi = response.data?.pjgt || response.pjgt || {}
 
     // Simpan ke localStorage
-    localStorage.setItem('profile', JSON.stringify(dataApi))
+    localStorage.setItem('profile-pjgt', JSON.stringify(dataPjgtApi))
 
     // Isi nilai ref dengan data dari API (sesuaikan nama field-nya)
-    idPjgt.value = dataApi.id || ''
-    nama.value = dataApi.nama || ''
-    alamatPjgt.value = dataApi.alamat_pendek || ''
-    namaLembaga.value = dataApi.nama_lembaga || ''
-    telepon.value = dataApi.telepon || ''
-    jenisLembaga.value = dataApi.jenis_lembaga || ''
+    idPjgt.value = dataPjgtApi.id || ''
+    nama.value = dataPjgtApi.nama || ''
+    alamatPjgt.value = dataPjgtApi.alamat_pendek || ''
+    namaLembaga.value = dataPjgtApi.nama_lembaga || ''
+    telepon.value = dataPjgtApi.telepon || ''
+    jenisLembaga.value = dataPjgtApi.jenis_lembaga || ''
   } catch (error) {
     console.error('Error fetching PJGT data:', error)
   } finally {
