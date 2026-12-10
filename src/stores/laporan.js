@@ -5,18 +5,23 @@ import Laporan from '@/model/Laporan.js'
 import { useRekapLaporan } from './rekap.js'
 
 export const useLaporanStore = defineStore('laporan', () => {
+  const loading = ref(false)
+
   // Pastikan Anda sudah mengimpor service API laporan di bagian atas file, misalnya:
   // import Laporan from '@/services/Laporan'
   const rekapStore = useRekapLaporan()
   // Di dalam useLaporanStore (src/stores/data.js)
   const getLaporanById = async (id) => {
     try {
+      loading.value = true
       // Sesuaikan dengan method get detail di model Laporan Anda (misal: Laporan.getById(id) atau Laporan.show(id))
       const response = await Laporan.getById(id)
       return response.data?.laporan || response.data
     } catch (error) {
       console.error('Gagal mengambil detail laporan:', error)
       throw error
+    } finally {
+      loading.value = false
     }
   }
 
@@ -71,5 +76,5 @@ export const useLaporanStore = defineStore('laporan', () => {
     }
   }
 
-  return { tambahLaporanBaru, daftarLaporan, updateLaporan, getLaporanById }
+  return { tambahLaporanBaru, daftarLaporan, updateLaporan, getLaporanById, loading }
 })

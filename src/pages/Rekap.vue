@@ -5,16 +5,14 @@ import { onMounted, ref } from 'vue'
 import { formatTanggal } from '@/utils/format'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'
 import TombolKembali from '@/components/TombolKembali.vue'
+import { storeToRefs } from 'pinia'
 
 const rekapStore = useRekapLaporan()
+const { loading } = storeToRefs(rekapStore)
 const router = useRouter()
-const loading = ref(false) // Tambahkan state loading untuk menampilkan indikator saat memuat data
+// const loading = ref(false) // Tambahkan state loading untuk menampilkan indikator saat memuat data
 
-onMounted(async () => {
-  loading.value = true // Tampilkan indikator loading saat memuat data
-  await rekapStore.getTotalLaporan()
-  loading.value = false // Sembunyikan indikator loading setelah selesai
-})
+onMounted(rekapStore.getTotalLaporan())
 </script>
 
 <template>
