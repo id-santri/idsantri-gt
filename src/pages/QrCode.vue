@@ -42,17 +42,19 @@ const dataId = computed(() => {
       </div>
       <div class="mt-0.75 space-y-2.5">
         <div
-          class="relative z-10 mt-20 pt-3 px-2.5 pb-17 rounded-t-2xl bg-primary-content shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
+          class="relative min-h-screen z-10 mt-20 pt-3 px-2.5 pb-17 rounded-t-2xl bg-primary-content shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
         >
           <div
-            class="card min-h-screen pt-3 px-2.5 relative bg-base-200 rounded-3xl w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col items-center sm:items-start gap-6 font-san"
+            class="card max-h-screen pt-3 pb-3 px-2.5 relative bg-base-200 rounded-3xl w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col items-center sm:items-start gap-6 font-san"
           >
             <!-- HEADER -->
-            <div class="flex justify-between items-center w-full">
+            <div class="flex justify-between items-center gap-3 w-full">
               <TombolKembali />
-              <h2 class="mb-4 text-lg font-bold text-base-content text-center">
-                QR Code Guru Tugas
-              </h2>
+              <div
+                class="w-full text-center bg-base-100 px-4 py-2 rounded-lg border border-dashed border-gray-300"
+              >
+                <h2>Qr Code Guru Tugas</h2>
+              </div>
             </div>
 
             <!-- Area Tampilan QR Code -->

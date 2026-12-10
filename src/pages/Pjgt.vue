@@ -1,19 +1,44 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import loadingIndicator from '@/components/LoadingIndicator.vue'
+import LoadingIndicator from '@/components/LoadingIndicator.vue'
 import TombolKembali from '@/components/TombolKembali.vue'
+// Pastikan Profile sudah di-import sesuai path file Anda
+import Profile from '@/model/Profile'
 
 const loading = ref(false)
+const idPjgt = ref('')
+const nama = ref('')
+const alamatPjgt = ref('')
+const namaLembaga = ref('')
+const telepon = ref('')
+const jenisLembaga = ref('')
 
-const idGt = ref('1448001')
-const nama = ref('KH. Karom')
+const getDataPjgt = async () => {
+  try {
+    loading.value = true
+    const response = await Profile.get()
+    // const dataGtApi = response.data?.pjgt || response.data?.data?.pjgt || {}
+    const dataPjgtApi = response.data?.pjgt || response.pjgt || {}
+
+    // Simpan ke localStorage
+    localStorage.setItem('profile-pjgt', JSON.stringify(dataPjgtApi))
+
+    // Isi nilai ref dengan data dari API (sesuaikan nama field-nya)
+    idPjgt.value = dataPjgtApi.id || ''
+    nama.value = dataPjgtApi.nama || ''
+    alamatPjgt.value = dataPjgtApi.alamat_pendek || ''
+    namaLembaga.value = dataPjgtApi.nama_lembaga || ''
+    telepon.value = dataPjgtApi.telepon || ''
+    jenisLembaga.value = dataPjgtApi.jenis_lembaga || ''
+  } catch (error) {
+    console.error('Error fetching PJGT data:', error)
+  } finally {
+    loading.value = false
+  }
+}
 
 onMounted(async () => {
-  loading.value = true
-  // Simulasi loading
-  setTimeout(() => {
-    loading.value = false
-  }, 1000)
+  await getDataPjgt()
 })
 </script>
 
@@ -57,14 +82,14 @@ onMounted(async () => {
           </div>
           <!-- ID Card Relatif -->
 
-          <div class="text-sm font-bold tracking-wider text-primary uppercase">
-            Penanggung Jawab GT
-          </div>
+          <div class="text-sm font-bold tracking-wider text-primary uppercase"></div>
 
           <div
             class="w-full text-center bg-base-100 py-2 rounded-lg border border-dashed border-gray-300"
           >
-            <span class="text-xs font-mono text-base-content tracking-widest">ID: {{ idGt }}</span>
+            <span class="text-sm font-bold text-base-content tracking-widest uppercase"
+              >Penanggung Jawab GT</span
+            >
           </div>
 
           <!-- Konten Tengah: Foto & Nama -->
@@ -73,67 +98,59 @@ onMounted(async () => {
               class="w-1/2 aspect-square rounded-full bg-gray-300 border-4 border-primary-content mb-4 overflow-hidden"
             >
               <!-- Foto di sini -->
-              <img src="../assets/nzl.jpg" alt="Foto Profil" class="w-full h-full object-cover" />
+              <img
+                src="../assets/default.png"
+                alt="Foto Profil"
+                class="w-full h-full object-cover"
+              />
             </div>
-            <h2 class="text-lg text-center font-bold text-base-content truncate w-full uppercase">
-              {{ nama }}
-            </h2>
-            <p class="text-sm text-base-content font-medium">Pengasuh PP. Darul Ulum</p>
-          </div>
-          <div
-            class="flex-1 w-full space-y-3 text-base-content text-sm sm:text-base justify-center items-center"
-          >
-            <!-- Detail Teks -->
-            <div class="flex-1 min-w-0">
-              <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
-                <p class="text-[14px] opacity-60 mt-1 font-mono">Id</p>
-                <p class="text-[14px] opacity-60 mt-1 font-mono">:</p>
-                <!-- <p class="text-[14px] opacity-60 mt-1 font-mono">{{ guru.id }}</p> -->
-              </div>
-              <div class="grid grid-cols-[80px_12px_1fr] items-baseline font-medium tracking-wide">
-                <p class="text-[14px] opacity-60 mt-1 font-mono">Nama</p>
-                <p class="text-[14px] opacity-60 mt-1 font-mono">:</p>
-                <!-- <h3 class="text-[14px] font-bold opacity-100 truncate leading-tight font-mono">
-                    {{ guru.nama }}
-                  </h3> -->
-              </div>
-              <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
-                <p class="text-[14px] mt-1 opacity-75 font-mono">Umur</p>
-                <p class="mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono">:</p>
-                <!-- <p
-                    class="mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono"
-                  >
-                    {{ guru.umur }}
-                  </p> -->
+            <!-- Detail Teks Modern -->
+            <div
+              class="w-full mt-4 bg-white rounded-2xl border border-gray-100 shadow-sm divide-y divide-gray-100"
+            >
+              <!-- ID -->
+              <div class="px-4 py-3.5 flex items-center justify-between">
+                <span class="text-xs font-medium text-gray-500">ID PJGT</span>
+                <span
+                  class="px-2.5 py-0.5 text-xs font-semibold text-emerald-700 bg-emerald-50 rounded-full"
+                >
+                  #{{ idPjgt }}
+                </span>
               </div>
 
-              <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
-                <p class="mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono">Tahun Ajaran</p>
-                <p class="mt-1 text-[clamp(6px,2cqw,11px)] opacity-75 font-mono">:</p>
-                <!-- <p
-                    class="opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] font-mono"
-                  >
-                    {{ guru.tahunAjaran }}
-                  </p> -->
+              <!-- Nama -->
+              <div class="px-4 py-3.5 flex flex-col gap-1">
+                <span class="text-xs font-medium text-gray-400">Nama Lengkap</span>
+                <p class="text-sm font-semibold text-gray-800">{{ nama }}</p>
               </div>
 
-              <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
-                <p class="opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] font-mono">Tempat Tugas</p>
-                <p class="opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] font-mono">:</p>
-                <!-- <p
-                        class="opacity-60 mt-1 text-[clamp(6px,2cqw,11px)] font-mono"
-                      >
-                        {{ guru.tempatTugas }}
-                      </p> -->
+              <!-- Alamat PJGT -->
+              <div class="px-4 py-3.5 flex flex-col gap-1">
+                <span class="text-xs font-medium text-gray-400">Alamat PJGT</span>
+                <p class="text-sm font-medium text-gray-700 leading-relaxed">{{ alamatPjgt }}</p>
               </div>
-              <div class="grid grid-cols-[80px_12px_1fr] items-baseline">
-                <p class="text-[14px] opacity-60 mt-1 font-mono">Alamat</p>
-                <p class="text-[14px] opacity-60 mt-1 font-mono">:</p>
-                <!-- <p
-                    class="text-[14px] opacity-60 mt-1 font-mono"
-                  >
-                    {{ guru.alamat }}
-                  </p> -->
+
+              <!-- Nama Lembaga -->
+              <div class="px-4 py-3.5 flex flex-col gap-1">
+                <span class="text-xs font-medium text-gray-400">Nama Lembaga</span>
+                <p class="text-sm font-semibold text-gray-800">{{ namaLembaga }}</p>
+              </div>
+
+              <!-- Jenis Lembaga -->
+              <div class="px-4 py-3.5 flex items-center justify-between">
+                <span class="text-xs font-medium text-gray-400">Jenis Lembaga</span>
+                <span class="text-sm font-medium text-gray-700">{{ jenisLembaga }}</span>
+              </div>
+
+              <!-- Telepon -->
+              <div class="px-4 py-3.5 flex items-center justify-between">
+                <span class="text-xs font-medium text-gray-400">Nomor Telepon</span>
+                <a
+                  :href="`tel:${telepon}`"
+                  class="text-sm font-semibold text-emerald-600 hover:underline"
+                >
+                  {{ telepon }}
+                </a>
               </div>
             </div>
           </div>

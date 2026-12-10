@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { dataGuruTugas } from '../stores/data'
 import defaultAvatar from '../assets/me.jpg' // Ganti dengan path ke gambar default Anda
 // import { ref } from 'vue'
@@ -22,14 +22,20 @@ const ubahFoto = (event) => {
 }
 
 const data = dataGuruTugas()
-const idGuru = ref(data.detailData.id || '')
-const namaGuru = ref(data.detailData.nama || '')
-const umurGuru = ref(data.detailData.umur || '')
-const tahunAjaranGuru = ref(data.detailData.th_ajaran_h || '')
-const tempatTugasGuru = ref(data.detailData.pjgt_nama_lembaga || '')
-const alamatGuru = ref(data.detailData.alamat_pendek || '')
+const idGuru = computed(() => data.detailData?.id || '')
+const namaGuru = computed(() => data.detailData?.nama || '')
+const umurGuru = computed(() => data.detailData?.umur || '')
+const tahunAjaranGuru = computed(() => data.detailData?.th_ajaran_h || '')
+const tempatTugasGuru = computed(() => data.detailData?.pjgt_nama_lembaga || '')
+const alamatGuru = computed(() => data.detailData?.alamat_pendek || '')
+
 // const img = ref(data.detailData.image_url || '')
 const qrSize = ref(200)
+
+// 2. Panggil API saat komponen dimuat
+onMounted(async () => {
+  await data.getProfileGuru()
+})
 
 // Menggunakan optional chaining yang aman untuk mengambil ID guru
 const dataId = computed(() => {
@@ -39,15 +45,6 @@ const dataId = computed(() => {
 // Gambar default jika user belum mengunggah foto
 const defaultImage = 'https://unsplash.com'
 const avatarUrl = ref(defaultImage)
-
-// Handler untuk membaca file yang diunggah
-const handleImageUpload = (event) => {
-  const file = event.target.files[0]
-  if (file) {
-    // Membuat URL sementara untuk preview gambar (lebih cepat & efisien dibanding FileReader)
-    avatarUrl.value = URL.createObjectURL(file)
-  }
-}
 </script>
 
 <template>

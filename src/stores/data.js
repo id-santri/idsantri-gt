@@ -54,7 +54,7 @@ export const dataGuruTugas = defineStore('guru', () => {
   // 2. Buat fungsi (action) untuk mengambil data dari API dan menyimpannya ke detailData
   const getProfileGuru = async () => {
     const response = await Profile.get() // Sesuaikan nama fungsi API profile Anda
-    const dataApi = response.data?.gt || response.data?.data?.gt || {} // Sesuaikan dengan struktur JSON backend Anda
+    const dataApi = response.data?.gt || response.gt || {} // Sesuaikan dengan struktur JSON backend Anda
 
     // Simpan ke state Pinia
     detailData.value = dataApi

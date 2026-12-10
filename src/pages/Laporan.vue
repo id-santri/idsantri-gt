@@ -121,7 +121,11 @@ const formatTanggal = (tanggal) => {
         <!-- Header & Tombol Kembali -->
         <div class="flex justify-between items-center gap-3 w-full">
           <TombolKembali/>
-          <h2 class="text-lg font-bold text-base-content">Detail Laporan</h2>
+           <div
+            class="w-full text-center bg-base-100 px-4 py-2 rounded-lg border border-dashed border-gray-300"
+          >
+          <h2 >Detail Laporan</h2>
+          </div>
         </div>
 
         <!-- Konten Detail jika data ditemukan -->
