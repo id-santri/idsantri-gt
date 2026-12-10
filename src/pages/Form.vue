@@ -10,6 +10,7 @@ import RatingBintang from '@/components/RatingBintang.vue'
 import { useRouter, useRoute } from 'vue-router'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'
 import TombolKembali from '@/components/TombolKembali.vue'
+import OpsiLaporanKegiatan from '@/components/OpsiLaporanKegiatan.vue'
 
 const laporanStore = useLaporanStore()
 const guruStore = dataGuruTugas()
@@ -54,6 +55,12 @@ const waliKelas = ref(data.waliKelas)
 const guruFan = ref(data.guruFan)
 const bulanHijri = ref(data.bulanHijri)
 const detailData = ref(data.detailData)
+
+const options = [
+  { label: 'Ya', value: 'Ya' },
+  { label: 'Tidak', value: 'Tidak' },
+  { label: 'Kadang-kadang', value: 'Kadang-kadang' },
+]
 console.log(waliKelas.value)
 console.log(guruFan.value)
 console.log(bulanHijri.value)
@@ -98,24 +105,24 @@ const laporan = reactive({
     imam_jumat: '',
   },
   fasilitas: {
-    mck: 0,
-    makan: 0,
-    kamar: 0,
+    mck: 3,
+    makan: 3,
+    kamar: 3,
   },
   hubungan: {
-    pjgt: 5, // 1-5 => rating
+    pjgt: 3, // 1-5 => rating
     guru: 3, // 1-5 => rating
-    tuan_rumah: 4, // 1-5 => rating
+    tuan_rumah: 3, // 1-5 => rating
   },
   absensi: {
-    sakit: 1,
-    pergi_izin: 3,
-    pergi_tidak_izin: 3,
-    pulang_izin: 2,
-    pulang_tidak_izin: 2,
+    sakit: 0,
+    pergi_izin: 0,
+    pergi_tidak_izin: 0,
+    pulang_izin: 0,
+    pulang_tidak_izin: 0,
   },
 
-  catatan: 'Kondisi kegiatan belajar mengajar berjalan kondusif.',
+  catatan: '',
 })
 
 // 2. Sesuaikan fungsi handleSubmitLaporan
@@ -135,7 +142,7 @@ const handleSubmitLaporan = async () => {
       toast('Laporan berhasil diperbarui!', { type: 'success' })
     }
 
-    router.push('/rekap') // Sesuaikan dengan path halaman Rekap Anda
+    router.push('/laporan') // Sesuaikan dengan path halaman Rekap Anda
   } catch (error) {
     toast(error.message || 'Gagal menyimpan laporan.', { type: 'error' })
   } finally {
@@ -351,17 +358,22 @@ const handleSubmitLaporan = async () => {
                 </h2>
 
                 <div class="grid grid-cols-1 gap-2.5">
-                  <label class="block">
+                  <!-- <label class="block">
                     <span class="field-label">Mengajar Al-Qur'an</span>
                     <select
                       v-model="laporan.kegiatan_tambahan.quran"
                       class="select select-sm field-select bg-base-100 w-full"
                     >
                       <option value="" disabled>-- Pilih --</option>
-                      <option value="Aktif">Ya</option>
-                      <option value="Tidak Aktif">Tidak</option>
+                      <option value="Ya">Ya</option>
+                      <option value="Tidak">Tidak</option>
                     </select>
-                  </label>
+                  </label> -->
+                  <OpsiLaporanKegiatan
+                    v-model="laporan.kegiatan_tambahan.quran"
+                    label="Mengajar al-Quran"
+                    :options="options"
+                  />
 
                   <label class="block">
                     <span class="field-label">Mengajar Kitab</span>
@@ -370,8 +382,8 @@ const handleSubmitLaporan = async () => {
                       class="select select-sm field-select bg-base-100 w-full"
                     >
                       <option value="" disabled>-- Pilih --</option>
-                      <option value="Aktif">Ya</option>
-                      <option value="Tidak Aktif">Tidak</option>
+                      <option value="Ya">Ya</option>
+                      <option value="Tidak">Tidak</option>
                     </select>
                   </label>
 
@@ -382,8 +394,8 @@ const handleSubmitLaporan = async () => {
                       class="select select-sm field-select bg-base-100 w-full"
                     >
                       <option value="" disabled>-- Pilih --</option>
-                      <option value="Sering">Ya</option>
-                      <option value="Tidak Pernah">Tidak</option>
+                      <option value="Ya">Ya</option>
+                      <option value="Tidak ">Tidak</option>
                     </select>
                   </label>
 
@@ -394,8 +406,8 @@ const handleSubmitLaporan = async () => {
                       class="select select-sm field-select bg-base-100 w-full"
                     >
                       <option value="" disabled>-- Pilih --</option>
-                      <option value="Sering">Ya</option>
-                      <option value="Tidak Pernah">Tidak</option>
+                      <option value="Ya">Ya</option>
+                      <option value="Tidak ">Tidak</option>
                     </select>
                   </label>
                 </div>

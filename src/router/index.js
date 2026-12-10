@@ -51,15 +51,13 @@ const router = createRouter({
           component: Sertifikat,
         },
         {
-          path: '/rekap',
-          name: 'rekap',
+          path: '/laporan',
+          name: 'laporan',
           component: Rekap,
         },
         {
-          // Tambahkan :id agar rute bersifat dinamis
-          // Tanda '?' membuat parameter id bersifat opsional
-          path: '/laporan/:id?',
-          name: 'detail-laporan',
+          path: '/laporan/:id',
+          name: 'laporan-by-id',
           component: Laporan,
         },
       ],
@@ -81,6 +79,7 @@ const router = createRouter({
         },
       ],
     },
+    { path: '/:pathMatch(.*)*', name: 'NotFound', component: import('../pages/NotFoundPage.vue') },
   ],
 })
 router.beforeEach((to) => {

@@ -95,7 +95,7 @@ onMounted(async () => {
           <LoadingIndicator v-if="loading" />
           <!-- Kartu Utama Kuning -->
           <RouterLink
-            to="/rekap"
+            to="/laporan"
             class="relative overflow-hidden flex items-center justify-between rounded-[20px] bg-[#a2cb1c] p-5 text-left shadow-md transition-transform active:scale-95"
           >
             <img
