@@ -7,6 +7,8 @@ import { createPinia } from 'pinia'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { faUser } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
+
 import {
   faClipboardList,
   faChartLine,
@@ -36,6 +38,7 @@ library.add(
 
 const app = createApp(App)
 const pinia = createPinia()
+pinia.use(piniaPluginPersistedstate)
 
 app.use(router)
 app.component('font-awesome-icon', FontAwesomeIcon)
