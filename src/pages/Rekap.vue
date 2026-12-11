@@ -1,19 +1,47 @@
 <script setup>
 import { useRekapLaporan } from '../stores/rekap'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { onMounted, ref } from 'vue'
 import { formatTanggal } from '@/utils/format'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'
 import TombolKembali from '@/components/TombolKembali.vue'
+import { storeToRefs } from 'pinia'
 
 const rekapStore = useRekapLaporan()
+const { loading } = storeToRefs(rekapStore)
 const router = useRouter()
-const loading = ref(false) // Tambahkan state loading untuk menampilkan indikator saat memuat data
+const route = useRoute()
+// const loading = ref(false) // Tambahkan state loading untuk menampilkan indikator saat memuat data
+
+const getBadgeColor = (item) => {
+  // 1. Jika id = null (belum melapor), cek berdasarkan status
+  if (item.id === null) {
+    if (item.status === 'not yet') return 'bg-gray-500'
+    if (item.status === 'open') return 'bg-yellow-400'
+    if (item.status === 'passed') return 'bg-red-500'
+    return 'bg-gray-500' // fallback jika ada status lain
+  }
+
+  // 2. Jika id !== null (sudah melapor), cek berdasarkan locked
+  return item.locked ? 'bg-green-800' : 'bg-green-600'
+}
 
 onMounted(async () => {
-  loading.value = true // Tampilkan indikator loading saat memuat data
   await rekapStore.getTotalLaporan()
-  loading.value = false // Sembunyikan indikator loading setelah selesai
+
+  // 2. Jika mode tambah, cari item berdasarkan config_id dari URL (misal: '1447-1448-03')
+  if (route.query.mode === 'tambah') {
+    const targetItem = rekapStore.daftarLaporan.find((item) => item.config_id === route.params.id)
+
+    if (targetItem) {
+      // Sesuaikan dengan v-model pada input/select Laporan Bulan di Form.vue Anda:
+      // Jika v-model menyimpan nama bulan (misal "Safar"):
+      form.bulan = targetItem.bulan_hijri // atau targetItem.bulan
+
+      // ATAU jika v-model <select> menyimpan nomor bulan (misal 2):
+      // form.bulan = targetItem.no_bulan; // sesuaikan nama properti nomor di daftarLaporan
+    }
+  }
 })
 </script>
 
@@ -69,22 +97,14 @@ onMounted(async () => {
             >
               <!-- Badge Angka Index/ID -->
               <div
-                :class="
-                  item.id == null && item.locked === true
-                    ? 'bg-red-500'
-                    : item.id == null
-                      ? 'bg-yellow-500'
-                      : item.locked === true && item.id !== null
-                        ? 'bg-green-900'
-                        : 'bg-green-600'
-                "
+                :class="getBadgeColor(item)"
                 class="w-[12%] max-w-[56px] min-w-[40px] text-white flex items-center justify-center font-bold text-[clamp(14px,3cqw,18px)] flex-shrink-0"
               >
                 {{ item.laporan_ke }}
               </div>
 
               <!-- Isi Konten Laporan -->
-              <div class="flex-1 p-3 flex justify-between items-center bg-base-100 min-w-0">
+              <div class="flex-1 p-3 flex justify-between items-center min-w-0">
                 <div class="truncate pr-4">
                   <h3 class="font-bold text-base-content text-[clamp(12px,2.5cqw,16px)] truncate">
                     Laporan Bulan: {{ item.bulan_hijri }}
@@ -97,7 +117,7 @@ onMounted(async () => {
                   <!-- Tombol Edit -->
                   <RouterLink
                     v-if="item.locked === false && item.id"
-                    :to="`/form/${item.id}`"
+                    :to="`/lapor/${item.id}`"
                     class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
                   >
                     Edit
@@ -112,8 +132,8 @@ onMounted(async () => {
                   </RouterLink>
                   <!-- Tombol Tambah -->
                   <RouterLink
-                    :to="`/form/${item.config_id}?mode=tambah`"
-                    v-if="item.id === null && item.locked === false"
+                    :to="`/lapor/${item.config_id}?mode=tambah`"
+                    v-if="item.id === null && item.locked === false && item.status === 'open'"
                     class="bg-base-300 hover:bg-gray-300 text-base-content font-semibold text-[clamp(10px,2cqw,12px)] px-4 py-2 rounded-lg transition-colors"
                   >
                     Tambah
@@ -129,10 +149,11 @@ onMounted(async () => {
             <ul
               class="list-disc list-inside text-[clamp(10px,2cqw,12px)] text-gray-500 font-medium mt-1"
             >
-              <li class="text-green-900">HIJAU TUA : sudah dilaporkan & sudah terkunci</li>
-              <li class="text-green-600">HIJAU MUDA : sudah dilaporkan & belum terkunci</li>
-              <li class="text-yellow-500">KUNING : belum dilaporkan & belum terkunci</li>
-              <li class="text-red-500">MERAH : belum dilaporkan & sudah terkunci</li>
+              <li class="text-green-900">HIJAU TUA : sudah lapor & terkunci</li>
+              <li class="text-green-600">HIJAU MUDA : sudah lapor & belum terkunci</li>
+              <li class="text-yellow-500">KUNING : belum lapor & belum terkunci</li>
+              <li class="text-red-500">MERAH : belum lapor & terkunci</li>
+              <li class="text-gray-500">ABU-ABU : belum waktunya lapor & masih terkunci</li>
             </ul>
           </div>
         </div>

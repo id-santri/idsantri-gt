@@ -95,7 +95,7 @@ onMounted(async () => {
           <LoadingIndicator v-if="loading" />
           <!-- Kartu Utama Kuning -->
           <RouterLink
-            to="/rekap"
+            to="/laporan"
             class="relative overflow-hidden flex items-center justify-between rounded-[20px] bg-[#a2cb1c] p-5 text-left shadow-md transition-transform active:scale-95"
           >
             <img
@@ -183,7 +183,7 @@ onMounted(async () => {
           <CardGT />
         </div>
         <div class="flex justify-between items-center gap-2 pt-5 px-4">
-          <DashboardNavigation to="/form" icon="clipboard-list" label="Form" />
+          <DashboardNavigation to="/lapor" icon="clipboard-list" label="Form" />
           <DashboardNavigation to="/laporan" icon="chart-line" label="Detail Laporan" />
           <DashboardNavigation to="/sertifikat" icon="briefcase" label="Sertifikat" />
         </div>

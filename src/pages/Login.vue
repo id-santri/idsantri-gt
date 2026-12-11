@@ -4,7 +4,7 @@ import Profile from '@/model/Profile'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue3-toastify'
-import { dataGuruTugas } from '@/stores/data' // 1. Import store Anda
+import { dataGuruTugas } from '@/stores/guru' // 1. Import store Anda
 import config from '@/config'
 import LoadingCard from '@/components/LoadingCard.vue'
 import InstallApp from '@/components/InstallApp.vue'
@@ -173,7 +173,7 @@ const handleLogin = async () => {
     <div
       class="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-4 text-center text-white"
     >
-      <InstallApp />
+      <!-- <InstallApp /> -->
       <!-- Logo dalam Glass Badge -->
       <div
         class="mb-4 flex h-24 w-24 items-center justify-center rounded-3xl border border-white/25 bg-white/15 p-3 shadow-lg backdrop-blur-md"
@@ -209,7 +209,7 @@ const handleLogin = async () => {
       <form @submit.prevent="handleLogin" class="space-y-4">
         <!-- Input Email (Tetap memakai v-show="!isEmailSent") -->
         <div v-show="!isEmailSent">
-          <label class="mb-2 block text-left text-sm font-bold text-base-content">
+          <label class="mb-2 block text-center text-sm font-bold text-base-content">
             Masukkan Alamat Email
           </label>
           <div class="relative flex items-center">
@@ -235,14 +235,14 @@ const handleLogin = async () => {
               type="email"
               :required="!isEmailSent"
               placeholder="nama@email.com"
-              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 pr-4 pl-12 text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
+              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 text-center text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
             />
           </div>
         </div>
 
         <!-- Input Kode OTP (Tetap memakai v-show="isEmailSent") -->
         <div v-show="isEmailSent">
-          <label class="mb-2 block text-left text-sm font-bold text-base-content">
+          <label class="mb-2 block text-center text-sm font-bold text-base-content">
             Masukkan Kode OTP
           </label>
           <div class="relative flex items-center">
@@ -271,7 +271,7 @@ const handleLogin = async () => {
               @input="otp_verify = otp_verify.replace(/\D/g, '')"
               :required="isEmailSent"
               placeholder="Masukkan 6 digit kode OTP"
-              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 pr-4 pl-12 text-sm tracking-widest text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
+              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 text-center text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
             />
           </div>
         </div>

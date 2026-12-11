@@ -1,7 +1,7 @@
 <script setup>
 // // BARU
 import { ref, reactive, computed, onMounted } from 'vue'
-import { dataGuruTugas } from '@/stores/data'
+import { dataGuruTugas } from '@/stores/guru'
 import { useLaporanStore } from '@/stores/laporan'
 import { toast } from 'vue3-toastify'
 import FormTingkatKelas from '@/components/FormTingkatKelas.vue'
@@ -10,6 +10,8 @@ import RatingBintang from '@/components/RatingBintang.vue'
 import { useRouter, useRoute } from 'vue-router'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'
 import TombolKembali from '@/components/TombolKembali.vue'
+import OpsiLaporanKegiatan from '@/components/OpsiLaporanKegiatan.vue'
+import LaporanAbsensi from '@/components/LaporanAbsensi.vue'
 
 const laporanStore = useLaporanStore()
 const guruStore = dataGuruTugas()
@@ -20,40 +22,13 @@ const loading = ref(false) // Tambahkan state loading untuk menampilkan indikato
 // Kunci dropdown jika ada parameter ID di URL (baik mode Tambah dari Rekap maupun Edit)
 const isConfigLocked = computed(() => Boolean(route.params.id))
 
-// 1. Ambil data laporan lama saat halaman dibuka jika ada parameter :id
-onMounted(async () => {
-  // 1. Pastikan detailData guru (untuk th_ajaran_h) sudah terisi
-  if (!guruStore.detailData?.th_ajaran_h) {
-    await guruStore.getProfileGuru()
-  }
-
-  const paramId = route.params.id
-  const isTambah = route.query.mode === 'tambah'
-
-  if (isTambah && paramId && paramId !== 'undefined') {
-    // MODE TAMBAH: Isi config_id dari parameter URL, biarkan input lain kosong
-    laporan.config_id = paramId
-  } else if (paramId && paramId !== 'undefined') {
-    // MODE EDIT: Ambil data laporan lama berdasarkan item.id
-    try {
-      loading.value = true // Tampilkan indikator loading saat memuat data
-      const dataLama = await laporanStore.getLaporanById(paramId)
-      if (dataLama) {
-        Object.assign(laporan, dataLama)
-      }
-    } catch (error) {
-      toast('Gagal memuat data laporan untuk diedit', { type: 'error' })
-    } finally {
-      loading.value = false // Sembunyikan indikator loading setelah selesai
-    }
-  }
-})
-
 const data = dataGuruTugas()
 const waliKelas = ref(data.waliKelas)
 const guruFan = ref(data.guruFan)
 const bulanHijri = ref(data.bulanHijri)
 const detailData = ref(data.detailData)
+
+const options = ['Ya', 'Tidak', 'Sesekali']
 console.log(waliKelas.value)
 console.log(guruFan.value)
 console.log(bulanHijri.value)
@@ -98,24 +73,53 @@ const laporan = reactive({
     imam_jumat: '',
   },
   fasilitas: {
-    mck: 0,
-    makan: 0,
-    kamar: 0,
+    mck: 3,
+    makan: 3,
+    kamar: 3,
   },
   hubungan: {
-    pjgt: 5, // 1-5 => rating
+    pjgt: 3, // 1-5 => rating
     guru: 3, // 1-5 => rating
-    tuan_rumah: 4, // 1-5 => rating
+    tuan_rumah: 3, // 1-5 => rating
   },
   absensi: {
-    sakit: 1,
-    pergi_izin: 3,
-    pergi_tidak_izin: 3,
-    pulang_izin: 2,
-    pulang_tidak_izin: 2,
+    sakit: 0,
+    pergi_izin: 0,
+    pergi_tidak_izin: 0,
+    pulang_izin: 0,
+    pulang_tidak_izin: 0,
   },
 
-  catatan: 'Kondisi kegiatan belajar mengajar berjalan kondusif.',
+  catatan: '',
+})
+
+// 1. Ambil data laporan lama saat halaman dibuka jika ada parameter :id
+onMounted(async () => {
+  // 1. Pastikan detailData guru (untuk th_ajaran_h) sudah terisi
+  if (!guruStore.detailData?.th_ajaran_h) {
+    await guruStore.getProfileGuru()
+  }
+
+  const paramId = route.params.id
+  const isTambah = route.query.mode === 'tambah'
+
+  if (isTambah && paramId && paramId !== 'undefined') {
+    // MODE TAMBAH: Isi config_id dari parameter URL, biarkan input lain kosong
+    laporan.config_id = paramId
+  } else if (paramId && paramId !== 'undefined') {
+    // MODE EDIT: Ambil data laporan lama berdasarkan item.id
+    try {
+      loading.value = true // Tampilkan indikator loading saat memuat data
+      const dataLama = await laporanStore.getLaporanById(paramId)
+      if (dataLama) {
+        Object.assign(laporan, dataLama)
+      }
+    } catch (error) {
+      toast('Gagal memuat data laporan untuk diedit', { type: 'error' })
+    } finally {
+      loading.value = false // Sembunyikan indikator loading setelah selesai
+    }
+  }
 })
 
 // 2. Sesuaikan fungsi handleSubmitLaporan
@@ -135,7 +139,7 @@ const handleSubmitLaporan = async () => {
       toast('Laporan berhasil diperbarui!', { type: 'success' })
     }
 
-    router.push('/rekap') // Sesuaikan dengan path halaman Rekap Anda
+    router.push('/laporan') // Sesuaikan dengan path halaman Rekap Anda
   } catch (error) {
     toast(error.message || 'Gagal menyimpan laporan.', { type: 'error' })
   } finally {
@@ -279,55 +283,20 @@ const handleSubmitLaporan = async () => {
                 </h2>
 
                 <div class="grid grid-cols-2 gap-3">
-                  <label class="block">
-                    <span class="field-label">Sakit</span>
-                    <input
-                      v-model.number="laporan.absensi.sakit"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Pergi Izin</span>
-                    <input
-                      v-model.number="laporan.absensi.pergi_izin"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Pergi Tanpa Izin</span>
-                    <input
-                      v-model.number="laporan.absensi.pergi_tidak_izin"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Pulang Izin</span>
-                    <input
-                      v-model.number="laporan.absensi.pulang_izin"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Pulang Tanpa Izin</span>
-                    <input
-                      v-model.number="laporan.absensi.pulang_tidak_izin"
-                      type="number"
-                      min="0"
-                      class="input input-sm field bg-base-100 w-full"
-                    />
-                  </label>
+                  <LaporanAbsensi label="Sakit" v-model.number="laporan.absensi.sakit" />
+                  <LaporanAbsensi label="Pergi Izin" v-model.number="laporan.absensi.pergi_izin" />
+                  <LaporanAbsensi
+                    label="Pergi Tanpa Izin"
+                    v-model.number="laporan.absensi.pergi_tidak_izin"
+                  />
+                  <LaporanAbsensi
+                    label="Pulang Izin"
+                    v-model.number="laporan.absensi.pulang_izin"
+                  />
+                  <LaporanAbsensi
+                    label="Pulang Tanpa Izin"
+                    v-model.number="laporan.absensi.pulang_tidak_izin"
+                  />
                 </div>
               </div>
 
@@ -351,53 +320,27 @@ const handleSubmitLaporan = async () => {
                 </h2>
 
                 <div class="grid grid-cols-1 gap-2.5">
-                  <label class="block">
-                    <span class="field-label">Mengajar Al-Qur'an</span>
-                    <select
-                      v-model="laporan.kegiatan_tambahan.quran"
-                      class="select select-sm field-select bg-base-100 w-full"
-                    >
-                      <option value="" disabled>-- Pilih --</option>
-                      <option value="Aktif">Ya</option>
-                      <option value="Tidak Aktif">Tidak</option>
-                    </select>
-                  </label>
+                  <OpsiLaporanKegiatan
+                    v-model="laporan.kegiatan_tambahan.quran"
+                    label="Mengajar al-Quran"
+                    :options="options"
+                  />
 
-                  <label class="block">
-                    <span class="field-label">Mengajar Kitab</span>
-                    <select
-                      v-model="laporan.kegiatan_tambahan.kitab"
-                      class="select select-sm field-select bg-base-100 w-full"
-                    >
-                      <option value="" disabled>-- Pilih --</option>
-                      <option value="Aktif">Ya</option>
-                      <option value="Tidak Aktif">Tidak</option>
-                    </select>
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Imam Maktubah</span>
-                    <select
-                      v-model="laporan.kegiatan_tambahan.imam_maktubah"
-                      class="select select-sm field-select bg-base-100 w-full"
-                    >
-                      <option value="" disabled>-- Pilih --</option>
-                      <option value="Sering">Ya</option>
-                      <option value="Tidak Pernah">Tidak</option>
-                    </select>
-                  </label>
-
-                  <label class="block">
-                    <span class="field-label">Imam Jumat</span>
-                    <select
-                      v-model="laporan.kegiatan_tambahan.imam_jumat"
-                      class="select select-sm field-select bg-base-100 w-full"
-                    >
-                      <option value="" disabled>-- Pilih --</option>
-                      <option value="Sering">Ya</option>
-                      <option value="Tidak Pernah">Tidak</option>
-                    </select>
-                  </label>
+                  <OpsiLaporanKegiatan
+                    v-model="laporan.kegiatan_tambahan.kitab"
+                    label="Mengajar Kitab"
+                    :options="options"
+                  />
+                  <OpsiLaporanKegiatan
+                    v-model="laporan.kegiatan_tambahan.imam_maktubah"
+                    label="Imam Maktubah"
+                    :options="options"
+                  />
+                  <OpsiLaporanKegiatan
+                    v-model="laporan.kegiatan_tambahan.imam_jumat"
+                    label="Imam Jumat"
+                    :options="options"
+                  />
                 </div>
               </div>
             </div>
