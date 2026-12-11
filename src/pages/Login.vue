@@ -214,7 +214,7 @@ const handleLogin = async () => {
           </label>
           <div class="relative flex items-center">
             <!-- Ikon Amplop -->
-            <span class="pointer-events-none absolute item left-4 text-gray-400">
+            <span class="pointer-events-none absolute left-4 text-gray-400">
               <svg
                 xmlns="http://w3.org"
                 class="h-5 w-5"
@@ -235,14 +235,14 @@ const handleLogin = async () => {
               type="email"
               :required="!isEmailSent"
               placeholder="nama@email.com"
-              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 pr-4 pl-12 text-center text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
+              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 text-center text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
             />
           </div>
         </div>
 
         <!-- Input Kode OTP (Tetap memakai v-show="isEmailSent") -->
         <div v-show="isEmailSent">
-          <label class="mb-2 block text-left text-sm font-bold text-base-content">
+          <label class="mb-2 block text-center text-sm font-bold text-base-content">
             Masukkan Kode OTP
           </label>
           <div class="relative flex items-center">
@@ -271,7 +271,7 @@ const handleLogin = async () => {
               @input="otp_verify = otp_verify.replace(/\D/g, '')"
               :required="isEmailSent"
               placeholder="Masukkan 6 digit kode OTP"
-              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 pr-4 pl-12 text-sm tracking-widest text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
+              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 text-center text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
             />
           </div>
         </div>

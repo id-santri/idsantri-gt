@@ -69,7 +69,7 @@ const installPwa = async () => {
 </script>
 
 <template>
-  <div v-if="!showInstallBanner" class="flex items-center">
+  <div v-if="showInstallBanner" class="flex items-center">
     <!-- Tombol Instal untuk Android / Desktop -->
     <button
       v-if="isAndroid()"
@@ -95,7 +95,7 @@ const installPwa = async () => {
     <!-- Pop-up / Modal Panduan Khusus Pengguna iOS -->
     <Teleport to="body">
       <div
-        v-if="!showIosComp"
+        v-if="showIosComp"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
         @click.self="showIosComp = false"
       >
