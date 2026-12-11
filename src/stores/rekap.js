@@ -8,7 +8,7 @@ export const useRekapLaporan = defineStore(
   () => {
     const loading = ref(false)
 
-    const daftarLaporan = ref(JSON.parse(localStorage.getItem('daftarLaporan')) || [])
+    const daftarLaporan = ref([])
     const detailLaporan = ref(null)
     const getTotalLaporan = async () => {
       try {
@@ -16,8 +16,7 @@ export const useRekapLaporan = defineStore(
         const response = await Laporan.getAll() // Sesuaikan nama fungsi API profile Anda
         const dataApi = response.data?.laporan || [] // Sesuaikan dengan struktur JSON backend Anda
         daftarLaporan.value = dataApi
-        // Simpan ke localStorage agar data tidak hilang saat halaman di-refresh (F5)
-        localStorage.setItem('daftarLaporan', JSON.stringify(dataApi))
+
         console.log('Daftar Laporan berhasil diperbarui:', dataApi)
       } catch (error) {
         console.error('Error fetching laporan data:', error)
