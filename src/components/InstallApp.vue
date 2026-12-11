@@ -69,8 +69,94 @@ const installPwa = async () => {
 </script>
 
 <template>
+  <div v-if="!showInstallBanner" class="flex items-center">
+    <!-- Tombol Instal untuk Android / Desktop -->
+    <button
+      v-if="isAndroid()"
+      type="button"
+      class="btn btn-sm h-8.75 min-h-8.75 bg-[#166534]/80 hover:bg-[#166534] text-white border border-white/20 rounded-2xl px-3 gap-1.5 normal-case font-medium text-xs"
+      @click="installPwa"
+    >
+      <FontAwesomeIcon :icon="faMobileScreenButton" class="w-3.5 h-3.5 text-warning" />
+      <span>Instal</span>
+    </button>
+
+    <!-- Tombol Panduan Instal untuk iOS -->
+    <button
+      v-if="isIos()"
+      type="button"
+      class="btn btn-sm h-8.75 min-h-8.75 bg-[#166534]/80 hover:bg-[#166534] text-white border border-white/20 rounded-2xl px-3 gap-1.5 normal-case font-medium text-xs"
+      @click="showIosComp = !showIosComp"
+    >
+      <FontAwesomeIcon :icon="faMobileScreenButton" class="w-3.5 h-3.5 text-warning" />
+      <span>Instal</span>
+      <FontAwesomeIcon :icon="showIosComp ? faCaretUp : faCaretDown" class="w-3 h-3 opacity-80" />
+    </button>
+    <!-- Pop-up / Modal Panduan Khusus Pengguna iOS -->
+    <Teleport to="body">
+      <div
+        v-if="!showIosComp"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+        @click.self="showIosComp = false"
+      >
+        <div
+          class="w-full max-w-sm rounded-2xl bg-gradient-to-br from-[#166534] to-[#14532d] text-white p-5 shadow-2xl border border-lime-400/30"
+        >
+          <div class="flex items-center justify-between mb-3.5 pb-2.5 border-b border-white/15">
+            <h3 class="font-bold text-base flex items-center gap-2 text-lime-300">
+              <FontAwesomeIcon :icon="faCircleInfo" class="w-5 h-5 text-lime-400" />
+              <span>Bagi Pengguna iOS!</span>
+            </h3>
+            <button
+              type="button"
+              class="btn btn-xs btn-circle btn-ghost text-white/80 hover:bg-white/15 hover:text-white"
+              @click="showIosComp = false"
+            >
+              ✕
+            </button>
+          </div>
+
+          <ol
+            class="ml-4 text-sm space-y-2.5 list-decimal list-outside text-white/95 leading-relaxed"
+          >
+            <li>
+              Pastikan Anda menggunakan browser
+              <span class="font-semibold text-lime-300">Safari</span>.
+            </li>
+            <li>
+              Ketuk ikon <span class="font-semibold text-lime-300">Bagikan</span> (kotak dengan
+              panah ke atas di bagian bawah layar).
+            </li>
+            <li>
+              Gulir ke bawah dalam menu bagikan dan pilih opsi
+              <span class="font-semibold text-lime-300">&ldquo;Tambahkan ke Layar Utama&rdquo;</span
+              >.
+            </li>
+            <li>Anda mungkin akan diminta untuk memberikan nama dan mengonfigurasi ikon.</li>
+            <li>
+              Ketuk <span class="font-semibold text-lime-300">&ldquo;Tambah&rdquo;</span> di pojok
+              kanan atas layar untuk menyelesaikan proses.
+            </li>
+          </ol>
+
+          <div class="mt-5 flex justify-end">
+            <button
+              type="button"
+              class="btn btn-sm bg-gradient-to-r from-lime-400 to-lime-500 hover:from-lime-300 hover:to-lime-400 text-[#14532d] font-bold border-none rounded-full px-6 shadow-md normal-case"
+              @click="showIosComp = false"
+            >
+              Mengerti
+            </button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+  </div>
+</template>
+
+<!-- <template>
   <div
-    v-if="showInstallBanner"
+    v-if="!showInstallBanner"
     role="alert"
     class="p-2 mb-2 rounded-md card bg-success text-success-content"
   >
@@ -120,4 +206,4 @@ const installPwa = async () => {
       </div>
     </template>
   </div>
-</template>
+</template> -->

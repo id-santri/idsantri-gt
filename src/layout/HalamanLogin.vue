@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useThemeStore } from '@/stores/theme'
+import InstallApp from '@/components/InstallApp.vue'
 const themeStore = useThemeStore()
 
 onMounted(() => {
@@ -15,6 +16,7 @@ onMounted(() => {
     class="flex h-20 fixed max-w-109.5 top-0 z-20 items-center justify-between text-base-300 px-5.5 py-7 left-1/2 -translate-x-1/2 w-full"
   >
     <div class="flex items-center gap-2">
+      <InstallApp />
       <!-- <div class="flex items-center gap-2">
         <img
           src="../assets/logo-c.png"

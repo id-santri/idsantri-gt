@@ -173,7 +173,7 @@ const handleLogin = async () => {
     <div
       class="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-4 text-center text-white"
     >
-      <InstallApp />
+      <!-- <InstallApp /> -->
       <!-- Logo dalam Glass Badge -->
       <div
         class="mb-4 flex h-24 w-24 items-center justify-center rounded-3xl border border-white/25 bg-white/15 p-3 shadow-lg backdrop-blur-md"
@@ -209,12 +209,12 @@ const handleLogin = async () => {
       <form @submit.prevent="handleLogin" class="space-y-4">
         <!-- Input Email (Tetap memakai v-show="!isEmailSent") -->
         <div v-show="!isEmailSent">
-          <label class="mb-2 block text-left text-sm font-bold text-base-content">
+          <label class="mb-2 block text-center text-sm font-bold text-base-content">
             Masukkan Alamat Email
           </label>
           <div class="relative flex items-center">
             <!-- Ikon Amplop -->
-            <span class="pointer-events-none absolute left-4 text-gray-400">
+            <span class="pointer-events-none absolute item left-4 text-gray-400">
               <svg
                 xmlns="http://w3.org"
                 class="h-5 w-5"
@@ -235,7 +235,7 @@ const handleLogin = async () => {
               type="email"
               :required="!isEmailSent"
               placeholder="nama@email.com"
-              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 pr-4 pl-12 text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
+              class="w-full rounded-2xl border border-transparent bg-base-300 py-3.5 pr-4 pl-12 text-center text-sm text-gray-800 placeholder-gray-400 transition-all focus:border-[#10b981] focus:bg-white focus:ring-4 focus:ring-[#10b981]/15 focus:outline-none"
             />
           </div>
         </div>
