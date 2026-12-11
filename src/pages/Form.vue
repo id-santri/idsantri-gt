@@ -1,7 +1,7 @@
 <script setup>
 // // BARU
 import { ref, reactive, computed, onMounted } from 'vue'
-import { dataGuruTugas } from '@/stores/data'
+import { dataGuruTugas } from '@/stores/guru'
 import { useLaporanStore } from '@/stores/laporan'
 import { toast } from 'vue3-toastify'
 import FormTingkatKelas from '@/components/FormTingkatKelas.vue'
@@ -21,35 +21,6 @@ const loading = ref(false) // Tambahkan state loading untuk menampilkan indikato
 
 // Kunci dropdown jika ada parameter ID di URL (baik mode Tambah dari Rekap maupun Edit)
 const isConfigLocked = computed(() => Boolean(route.params.id))
-
-// 1. Ambil data laporan lama saat halaman dibuka jika ada parameter :id
-onMounted(async () => {
-  // 1. Pastikan detailData guru (untuk th_ajaran_h) sudah terisi
-  if (!guruStore.detailData?.th_ajaran_h) {
-    await guruStore.getProfileGuru()
-  }
-
-  const paramId = route.params.id
-  const isTambah = route.query.mode === 'tambah'
-
-  if (isTambah && paramId && paramId !== 'undefined') {
-    // MODE TAMBAH: Isi config_id dari parameter URL, biarkan input lain kosong
-    laporan.config_id = paramId
-  } else if (paramId && paramId !== 'undefined') {
-    // MODE EDIT: Ambil data laporan lama berdasarkan item.id
-    try {
-      loading.value = true // Tampilkan indikator loading saat memuat data
-      const dataLama = await laporanStore.getLaporanById(paramId)
-      if (dataLama) {
-        Object.assign(laporan, dataLama)
-      }
-    } catch (error) {
-      toast('Gagal memuat data laporan untuk diedit', { type: 'error' })
-    } finally {
-      loading.value = false // Sembunyikan indikator loading setelah selesai
-    }
-  }
-})
 
 const data = dataGuruTugas()
 const waliKelas = ref(data.waliKelas)
@@ -120,6 +91,35 @@ const laporan = reactive({
   },
 
   catatan: '',
+})
+
+// 1. Ambil data laporan lama saat halaman dibuka jika ada parameter :id
+onMounted(async () => {
+  // 1. Pastikan detailData guru (untuk th_ajaran_h) sudah terisi
+  if (!guruStore.detailData?.th_ajaran_h) {
+    await guruStore.getProfileGuru()
+  }
+
+  const paramId = route.params.id
+  const isTambah = route.query.mode === 'tambah'
+
+  if (isTambah && paramId && paramId !== 'undefined') {
+    // MODE TAMBAH: Isi config_id dari parameter URL, biarkan input lain kosong
+    laporan.config_id = paramId
+  } else if (paramId && paramId !== 'undefined') {
+    // MODE EDIT: Ambil data laporan lama berdasarkan item.id
+    try {
+      loading.value = true // Tampilkan indikator loading saat memuat data
+      const dataLama = await laporanStore.getLaporanById(paramId)
+      if (dataLama) {
+        Object.assign(laporan, dataLama)
+      }
+    } catch (error) {
+      toast('Gagal memuat data laporan untuk diedit', { type: 'error' })
+    } finally {
+      loading.value = false // Sembunyikan indikator loading setelah selesai
+    }
+  }
 })
 
 // 2. Sesuaikan fungsi handleSubmitLaporan

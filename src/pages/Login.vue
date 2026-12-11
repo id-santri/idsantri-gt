@@ -4,7 +4,7 @@ import Profile from '@/model/Profile'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue3-toastify'
-import { dataGuruTugas } from '@/stores/data' // 1. Import store Anda
+import { dataGuruTugas } from '@/stores/guru' // 1. Import store Anda
 import config from '@/config'
 import LoadingCard from '@/components/LoadingCard.vue'
 import LoadingIndicator from '@/components/LoadingIndicator.vue'

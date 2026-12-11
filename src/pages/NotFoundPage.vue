@@ -50,7 +50,7 @@ const kembali = () => {
 
       <!-- Angka & Judul Error -->
       <span
-        class="inline-block px-3.5 py-1 mb-3 text-xs font-semibold tracking-wider uppercase rounded-full bg-[#eef4ef] text-[#274837]"
+        class="inline-block px-3.5 py-1 mb-3 text-[30px] font-extrabold tracking-wider uppercase rounded-full bg-[#eef4ef] text-[#274837]"
       >
         Error 404
       </span>
