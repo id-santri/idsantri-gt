@@ -7,7 +7,7 @@ import { toast } from 'vue3-toastify'
 import { dataGuruTugas } from '@/stores/data' // 1. Import store Anda
 import config from '@/config'
 import LoadingCard from '@/components/LoadingCard.vue'
-import LoadingIndicator from '@/components/LoadingIndicator.vue'
+import InstallApp from '@/components/InstallApp.vue'
 
 const guruStore = dataGuruTugas() // 2. Inisialisasi store
 
@@ -169,11 +169,11 @@ const handleLogin = async () => {
       <!-- Lengkungan Hijau Gelap Bawah Kanan -->
       <div class="absolute top-36 -right-14 h-44 w-44 rounded-full bg-green-950/30"></div>
     </div>
-
     <!-- Bagian Atas / Header Hijau (Proporsional & Fleksibel) -->
     <div
       class="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-4 text-center text-white"
     >
+      <InstallApp />
       <!-- Logo dalam Glass Badge -->
       <div
         class="mb-4 flex h-24 w-24 items-center justify-center rounded-3xl border border-white/25 bg-white/15 p-3 shadow-lg backdrop-blur-md"
