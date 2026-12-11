@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { dataGuruTugas } from '../stores/data'
+import { dataGuruTugas } from '../stores/guru'
 import QrcodeVue from 'qrcode.vue'
 import TombolKembali from '@/components/TombolKembali.vue'
 

@@ -23,14 +23,6 @@ export const dataGuruTugas = defineStore('guru', () => {
 
   const bulanHijri = [
     {
-      bulan: 'Dzul Qadah',
-      no: 11,
-    },
-    {
-      bulan: 'Dzul Hijjah',
-      no: 12,
-    },
-    {
       bulan: 'Muharram',
       no: 1,
     },
@@ -40,11 +32,19 @@ export const dataGuruTugas = defineStore('guru', () => {
     },
     {
       bulan: 'Rabiul Awal',
-      no: 15,
+      no: 3,
     },
     {
       bulan: 'Jumadal Akhirah',
       no: 6,
+    },
+    {
+      bulan: 'Dzul Qadah',
+      no: 11,
+    },
+    {
+      bulan: 'Dzul Hijjah',
+      no: 12,
     },
   ]
   // Tambahkan optional chaining (?.) agar tidak error saat detailData masih kosong

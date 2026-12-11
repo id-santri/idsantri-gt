@@ -24,6 +24,7 @@
     "@vue/devtools-api": "^8.2.1",
     "date-fns": "^4.4.0",
     "pinia": "^4.1.0",
+    "pinia-plugin-persistedstate": "^4.7.1",
     "postcss": "^8.5.31",
     "qrcode-vue": "^1.2.0",
     "qrcode.vue": "^3.11.0",

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { dataGuruTugas } from '../stores/data'
+import { dataGuruTugas } from '../stores/guru'
 import defaultAvatar from '../assets/me.jpg' // Ganti dengan path ke gambar default Anda
 // import { ref } from 'vue'
 
