@@ -1,11 +1,10 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { dataGuruTugas } from '../stores/guru'
-import defaultAvatar from '../assets/me.jpg' // Ganti dengan path ke gambar default Anda
-// import { ref } from 'vue'
+import defaultAvatar from '../assets/me.jpg'
+import config from '@/config'
 
-// Variabel reaktif untuk menyimpan URL gambar (sesuaikan jika sudah ada sebelumnya)
-// const img = ref('')
+//
 const fileInput = ref(null)
 
 // 1. Memicu klik pada input file tersembunyi saat lingkaran foto diklik
@@ -58,7 +57,9 @@ const avatarUrl = ref(defaultImage)
           GURU TUGAS
         </h2>
         <p class="text-[clamp(6px,2cqw,8px)] mt-1 border-b border-white/50">
-          Pondok Pesantren Syaichona Moh. Cholil Bangkalan
+          <span>{{ config.LEMBAGA }}</span>
+
+          <span class="ml-2">{{ config.NAME_LEMBAGA }}</span>
         </p>
       </div>
     </div>

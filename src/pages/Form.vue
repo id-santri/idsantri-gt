@@ -5,6 +5,7 @@ import { dataGuruTugas } from '@/stores/guru'
 import { useLaporanStore } from '@/stores/laporan'
 import { toast } from 'vue3-toastify'
 import FormTingkatKelas from '@/components/FormTingkatKelas.vue'
+import FormKegiatan from '@/components/FormKegiatan.vue'
 import Bisyarah from '@/components/BisyarahInput.vue'
 import RatingBintang from '@/components/RatingBintang.vue'
 import { useRouter, useRoute } from 'vue-router'
@@ -66,12 +67,13 @@ const laporan = reactive({
     tgl_terima: '',
   },
 
-  kegiatan_tambahan: {
-    quran: '',
-    kitab: '',
-    imam_maktubah: '',
-    imam_jumat: '',
-  },
+  kegiatan: [
+    {
+      id: 0,
+      nama: '',
+      siklus: '',
+    },
+  ],
   fasilitas: {
     mck: 3,
     makan: 3,
@@ -112,7 +114,14 @@ onMounted(async () => {
       loading.value = true // Tampilkan indikator loading saat memuat data
       const dataLama = await laporanStore.getLaporanById(paramId)
       if (dataLama) {
-        Object.assign(laporan, dataLama)
+        Object.assign(laporan, {
+          ...dataLama,
+          kegiatan: Array.isArray(dataLama.kegiatan) ? dataLama.kegiatan : [],
+          diniyah_mengajar: Array.isArray(dataLama.diniyah_mengajar)
+            ? dataLama.diniyah_mengajar
+            : [],
+          formal_mengajar: Array.isArray(dataLama.formal_mengajar) ? dataLama.formal_mengajar : [],
+        })
       }
     } catch (error) {
       toast('Gagal memuat data laporan untuk diedit', { type: 'error' })
@@ -126,7 +135,8 @@ onMounted(async () => {
 const handleSubmitLaporan = async () => {
   const paramId = route.params.id
   const isTambah = route.query.mode === 'tambah'
-
+  // console.log(laporan)
+  // return
   try {
     loading.value = true // Tampilkan indikator loading
     if (isTambah || !paramId) {
@@ -316,31 +326,11 @@ const handleSubmitLaporan = async () => {
               <!-- KARTU KEGIATAN TAMBAHAN -->
               <div class="card p-3.5 bg-base-200 shadow-sm space-y-3">
                 <h2 class="section-title text-primary border-b border-base-300 pb-2">
-                  5. Kegiatan Tambahan
+                  5. Kegiatan
                 </h2>
 
                 <div class="grid grid-cols-1 gap-2.5">
-                  <OpsiLaporanKegiatan
-                    v-model="laporan.kegiatan_tambahan.quran"
-                    label="Mengajar al-Quran"
-                    :options="options"
-                  />
-
-                  <OpsiLaporanKegiatan
-                    v-model="laporan.kegiatan_tambahan.kitab"
-                    label="Mengajar Kitab"
-                    :options="options"
-                  />
-                  <OpsiLaporanKegiatan
-                    v-model="laporan.kegiatan_tambahan.imam_maktubah"
-                    label="Imam Maktubah"
-                    :options="options"
-                  />
-                  <OpsiLaporanKegiatan
-                    v-model="laporan.kegiatan_tambahan.imam_jumat"
-                    label="Imam Jumat"
-                    :options="options"
-                  />
+                  <FormKegiatan v-model="laporan.kegiatan" />
                 </div>
               </div>
             </div>
