@@ -11,6 +11,7 @@ import Register from '@/pages/Register.vue'
 import HalamanUtama from '@/layout/HalamanUtama.vue'
 import HalamanLogin from '@/layout/HalamanLogin.vue'
 import Auth from '@/model/Auth.js'
+import Tatib from '@/pages/Tatib.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -49,6 +50,11 @@ const router = createRouter({
           path: '/sertifikat',
           name: 'sertifikat',
           component: Sertifikat,
+        },
+        {
+          path: '/tatib',
+          name: 'tatib',
+          component: Tatib,
         },
         {
           path: '/laporan',

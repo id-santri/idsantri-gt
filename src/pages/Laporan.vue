@@ -230,20 +230,20 @@ const formatTanggal = (tanggal) => {
                   <div class="flex justify-between items-center">
                     <span class="flex font-medium">Status: </span>
                     <p>
-                      {{ wk.status }}
+                      {{ wk?.status }}
                     </p>
                   </div>
                   <div class="flex justify-between items-center">
                     <span class="font-medium">Tingkat: </span>
-                    <p>{{ wk.tingkat }}</p>
+                    <p>{{ wk?.tingkat }}</p>
                   </div>
                   <div class="flex justify-between items-center">
                     <span class="font-medium">Kelas: </span>
-                    <p>{{ wk.kelas }}</p>
+                    <p>{{ wk?.kelas }}</p>
                   </div>
                   <div class="flex justify-between items-center">
                     <span class="font-medium"> Jenis Kelamin Murid: </span>
-                    <p>{{ wk.sex_murid }}</p>
+                    <p>{{ wk?.sex_murid }}</p>
                   </div>
                 </div>
               </div>
@@ -289,15 +289,29 @@ const formatTanggal = (tanggal) => {
               <p class="text-xs font-semibold text-gray-500 mb-1">Kegiatan:</p>
               <div class="space-y-1">
                 <div
+                v-for="(kg, index) in detail.kegiatan"
                   class="text-xs gap-2 bg-base-200 px-3 py-1.5 rounded-lg flex flex-col justify-between"
                 >
-                  <div class="flex justify-between items-center">
+                <div class="flex justify-between items-center">
+                    <span class="flex font-medium">Nama: </span>
+                    <p>
+                      {{ kg?.nama }}
+                    </p>
+                  </div>
+                <div class="flex justify-between items-center">
+                    <span class="flex font-medium">Siklus: </span>
+                    <p>
+                      {{ kg?.siklus }}
+                    </p>
+                  </div>
+                <!-- <pre>{{ detail.kegiatan }}</pre> -->
+                  <!-- <div class="flex justify-between items-center">
                     <span class="font-medium">Quran: </span>
-                    <p>{{ detail.kegiatan_tambahan.quran }}</p>
+                    <p>{{ kg }}</p>
                   </div>
                   <div class="flex justify-between items-center">
                     <span class="font-medium">Kitab: </span>
-                    <p>{{ detail.kegiatan_tambahan.kitab }}</p>
+                    <p>{{ kg }}</p>
                   </div>
                   <div class="flex justify-between items-center">
                     <span class="font-medium">Imam Maktubah: </span>
@@ -306,7 +320,7 @@ const formatTanggal = (tanggal) => {
                   <div class="flex justify-between items-center">
                     <span class="font-medium">Imam Jumat: </span>
                     <p>{{ detail.kegiatan_tambahan.imam_jumat }}</p>
-                  </div>
+                  </div> -->
                 </div>
               </div>
             </div>
@@ -323,15 +337,15 @@ const formatTanggal = (tanggal) => {
                 >
                   <div class="flex justify-between items-center">
                     <span class="font-medium">MCK: </span>
-                    <p>{{ detail.fasilitas.mck }}</p>
+                    <p>{{ detail.fasilitas?.mck }}</p>
                   </div>
                   <div class="flex justify-between items-center">
                     <span class="font-medium">Makan: </span>
-                    <p>{{ detail.fasilitas.makan }}</p>
+                    <p>{{ detail.fasilitas?.makan }}</p>
                   </div>
                   <div class="flex justify-between items-center">
                     <span class="font-medium">Kamar: </span>
-                    <p>{{ detail.fasilitas.kamar }}</p>
+                    <p>{{ detail.fasilitas?.kamar }}</p>
                   </div>
                 </div>
               </div>
